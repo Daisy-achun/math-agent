@@ -1,9 +1,6 @@
-"""Vercel Serverless Function entry point for FastAPI.
+"""Vercel Serverless Function entry point for FastAPI. TEMP DEBUG VERSION."""
+import json
 
-Vercel 的内部 rewrite 会把请求路径改成目标函数路径（构建日志里有 WARNING 提示），
-所以进到这里的 scope["path"] 会变成 /api/index.py/<原始路径>。
-这里把它剥掉前缀还原成原始路径，FastAPI 才能匹配到 /、/api/health 等路由。
-"""
 from app.main import app as _fastapi_app
 
 _PREFIXES = ("/api/index.py", "/api/index")
@@ -17,7 +14,23 @@ async def app(scope, receive, send):
                 headers[key.decode("latin-1").lower()] = value.decode("latin-1")
             except Exception:
                 continue
-        path = scope.get("path") or ""
+        raw_path = scope.get("path") or ""
+        if "__scope_debug__" in raw_path:
+            body = json.dumps({
+                "path": raw_path,
+                "raw_path": (scope.get("raw_path") or b"").decode("utf-8", "replace"),
+                "root_path": scope.get("root_path"),
+                "query_string": (scope.get("query_string") or b"").decode("utf-8", "replace"),
+                "method": scope.get("method"),
+                "headers": headers,
+            }).encode()
+            await send({"type": "http.response.start", "status": 200, "headers": [
+                [b"content-type", b"application/json"],
+                [b"content-length", str(len(body)).encode()],
+            ]})
+            await send({"type": "http.response.body", "body": body})
+            return
+        path = raw_path
         matched = headers.get("x-matched-path") or ""
         if matched.startswith("/") and not matched.startswith(_PREFIXES):
             path = matched.split("?", 1)[0]
