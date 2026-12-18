@@ -15,7 +15,9 @@ from .base import Emit, ProviderError, TurnResult
 
 # 两次收到数据之间最多等多久。SDK 默认是 600 秒：上游连接一旦卡住，学生要干等 10 分钟才看到报错。
 # 实测 DeepSeek 流式输出（含思考、工具参数）的最长空档不到 20 秒，90 秒足够宽裕。
-STREAM_TIMEOUT = httpx.Timeout(90.0, connect=15.0)
+# 注意：这里必须传纯数字（秒），不能传 httpx.Timeout 对象——新版 openai SDK 内部换成了 httpx2，
+# 会拒绝 httpx.Timeout 类型直接抛 TypeError（线上 Vercel 实测踩过这个坑）。数字在所有版本都通用。
+STREAM_TIMEOUT = 90.0
 
 
 class _StalledBeforeOutput(Exception):
@@ -86,8 +88,9 @@ class OpenAIProvider:
             kwargs["base_url"] = settings["openai_base_url"]
         try:
             self.client = openai.AsyncOpenAI(**kwargs)
-        except openai.OpenAIError as e:
-            raise ProviderError("OpenAI 兼容接口没有配置 API Key。", hint="在“设置”里填 API Key，或设置环境变量 OPENAI_API_KEY。") from e
+        except Exception as e:
+            raise ProviderError("OpenAI 兼容接口初始化失败。",
+                                hint=f"请检查 API Key、接口地址和模型名配置。原始信息：{type(e).__name__}: {e}") from e
         self.model = settings["openai_model"]
         self._usage_ok = True
 
