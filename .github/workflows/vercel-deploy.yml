@@ -1,0 +1,23 @@
+# 在 GitHub 云端部署到 Vercel（不依赖你本机能否访问 api.vercel.com）
+# 先在仓库 Settings → Secrets → Actions 添加 VERCEL_TOKEN（Vercel 账号 → Settings → Tokens）
+name: Deploy to Vercel
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  VERCEL_ORG_ID: team_0auZhXXAEzmITHdg2e1rcKx0
+  VERCEL_PROJECT_ID: prj_TVrkIU8bfpdTU5pvE4jsVBdGpdpg
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install -g vercel@latest
+      - name: Deploy production
+        run: vercel deploy --prod --yes --token "${{ secrets.VERCEL_TOKEN }}"
