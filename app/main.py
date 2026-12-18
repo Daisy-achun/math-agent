@@ -74,17 +74,10 @@ def _is_token_endpoint(path: str) -> bool:
 @app.middleware("http")
 async def guard(request: Request, call_next):
     """拒绝来自其它来源（包括沙箱页面的 null 来源）的写请求：交互页面里的脚本不能调用主界面的接口。"""
-    # TEMP DEBUG（部署调试完即删）：打印作用域信息，定位 Vercel 改写后的路径形状。
-    _scope = request.scope
-    _hay = (_scope.get("path") or "") + "?" + (_scope.get("query_string") or b"").decode("utf-8", "replace") + "".join(request.headers.values())
-    if "__scope_debug__" in _hay:
-        return JSONResponse({
-            "path": _scope.get("path"), "raw_path": (_scope.get("raw_path") or b"").decode("utf-8", "replace"),
-            "root_path": _scope.get("root_path"),
-            "query_string": (_scope.get("query_string") or b"").decode("utf-8", "replace"),
-            "headers": dict(request.headers),
-        })
     path = request.url.path
+    # Vercel 内部 rewrite 后的路径带 /api/index.py 前缀（root_path 已让路由匹配剥掉它，这里再剥一次给下面的检查用）。
+    if path == "/api/index.py" or path.startswith("/api/index.py/"):
+        path = path[len("/api/index.py"):] or "/"
     if PRODUCT_MODE and _debug_only(path):
         return JSONResponse({"error": "not found"}, status_code=404)
     new_uid = None
