@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import re
 import secrets
 from pathlib import Path
@@ -20,7 +21,9 @@ import asyncio
 from . import agent, artifacts, covers, kb, materials, planner, practice, prompts, providers, storage, tools, validator
 from .config import PRODUCT_MODE, WEB_DIR, get_settings, product_config_error, public_settings, update_settings
 
-app = FastAPI(title="数学系学习助手", docs_url=None, redoc_url=None)
+# 在 Vercel 上运行时，内部 rewrite 会把路径变成 /api/index.py/<原始路径>，用 root_path 让路由匹配时剥掉此前缀。
+app = FastAPI(title="数学系学习助手", docs_url=None, redoc_url=None,
+              root_path="/api/index.py" if os.environ.get("VERCEL") else "")
 
 mimetypes.add_type("font/woff2", ".woff2")
 mimetypes.add_type("text/javascript", ".js")
@@ -71,6 +74,16 @@ def _is_token_endpoint(path: str) -> bool:
 @app.middleware("http")
 async def guard(request: Request, call_next):
     """拒绝来自其它来源（包括沙箱页面的 null 来源）的写请求：交互页面里的脚本不能调用主界面的接口。"""
+    # TEMP DEBUG（部署调试完即删）：打印作用域信息，定位 Vercel 改写后的路径形状。
+    _scope = request.scope
+    _hay = (_scope.get("path") or "") + "?" + (_scope.get("query_string") or b"").decode("utf-8", "replace") + "".join(request.headers.values())
+    if "__scope_debug__" in _hay:
+        return JSONResponse({
+            "path": _scope.get("path"), "raw_path": (_scope.get("raw_path") or b"").decode("utf-8", "replace"),
+            "root_path": _scope.get("root_path"),
+            "query_string": (_scope.get("query_string") or b"").decode("utf-8", "replace"),
+            "headers": dict(request.headers),
+        })
     path = request.url.path
     if PRODUCT_MODE and _debug_only(path):
         return JSONResponse({"error": "not found"}, status_code=404)
