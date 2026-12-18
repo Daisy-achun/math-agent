@@ -1,0 +1,147 @@
+<style>
+.wb-ground { --wb-blue: #6aa2ec; --wb-sky: #a8cffd; --wb-mist: #eef5ff; --wb-cream: #fffaf1; --wb-ink: #2f3e55; --wb-soft: #6b7a90; --wb-green: #8cc9a8;
+  max-width: 520px; margin: 0 auto; color: var(--wb-ink); background: var(--wb-cream); border-radius: 22px; padding: 22px 18px 20px; box-shadow: 0 2px 14px rgba(106,162,236,.12); }
+.wb-ground * { box-sizing: border-box; }
+.wb-ground h2 { margin: 0 0 4px; font-size: 1.2rem; text-align: center; }
+.wb-ground .wb-sub { margin: 0 0 14px; text-align: center; color: var(--wb-soft); font-size: .92rem; }
+.wb-ground .wb-dots { display: flex; justify-content: center; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+.wb-ground .wb-dots li { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: .95rem; background: #fff; border: 2px solid var(--wb-sky); color: var(--wb-soft); margin: 0; }
+.wb-ground .wb-dots li.wb-on { background: var(--wb-blue); border-color: var(--wb-blue); color: #fff; }
+.wb-ground .wb-dots li.wb-past { background: var(--wb-mist); border-color: var(--wb-green); color: var(--wb-ink); }
+.wb-ground .wb-card { background: #fff; border-radius: 18px; padding: 18px 16px; border: 1.5px solid var(--wb-mist); animation: wbGroundIn .45s ease; }
+.wb-ground .wb-num { font-size: 2.4rem; line-height: 1; font-weight: 700; color: var(--wb-blue); text-align: center; margin: 0 0 6px; }
+.wb-ground .wb-q { font-size: 1.12rem; text-align: center; margin: 0 0 4px; }
+.wb-ground .wb-hint { color: var(--wb-soft); font-size: .88rem; text-align: center; margin: 0 0 12px; }
+.wb-ground .wb-inputs { display: grid; gap: 8px; }
+.wb-ground .wb-inputs input { font: inherit; font-size: 1rem; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--wb-sky); background: var(--wb-cream); color: var(--wb-ink); }
+.wb-ground .wb-inputs input:focus { outline: none; border-color: var(--wb-blue); background: #fff; }
+.wb-ground .wb-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0 0; }
+.wb-ground .wb-btn { font: inherit; font-size: 1rem; min-height: 48px; min-width: 120px; padding: 10px 22px; border-radius: 999px; border: 0; background: var(--wb-blue); color: #fff; cursor: pointer; }
+.wb-ground .wb-btn.wb-ghost { background: #fff; color: var(--wb-ink); border: 1.5px solid var(--wb-sky); }
+.wb-ground .wb-btn[disabled] { opacity: .4; cursor: default; }
+.wb-ground .wb-btn:focus-visible { outline: 3px solid var(--wb-green); outline-offset: 2px; }
+.wb-ground .wb-tip { text-align: center; color: var(--wb-soft); font-size: .82rem; margin: 10px 0 0; }
+.wb-ground .wb-list { margin: 10px 0 0; padding: 0; list-style: none; }
+.wb-ground .wb-list li { margin: 6px 0; padding: 8px 12px; background: var(--wb-mist); border-radius: 12px; font-size: .92rem; }
+.wb-ground .wb-list b { color: var(--wb-blue); margin-right: 6px; }
+.wb-ground .wb-close { text-align: center; color: var(--wb-soft); font-size: .9rem; margin: 16px 0 0; }
+@keyframes wbGroundIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wb-ground .wb-card { animation: none; } }
+</style>
+
+<div class="wb-ground" id="wb-ground">
+  <h2>5-4-3-2-1 回到此刻</h2>
+  <p class="wb-sub">慌的时候，脑子会跑到“以后”。用五种感官，把自己带回现在这个房间。</p>
+  <ol class="wb-dots" aria-label="进度" data-role="dots"></ol>
+  <div data-role="body" aria-live="polite"></div>
+  <p class="wb-close">做完之后，回到聊天里跟 Coco 说说：你现在感觉怎么样？</p>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('wb-ground');
+  if (!root) return;
+  function $(r) { return root.querySelector('[data-role="' + r + '"]'); }
+
+  var STEPS = [
+    { n: 5, sense: '看到', q: '看看四周，找出 5 样你能看到的东西', hint: '可以很普通：台灯、书脊上的字、窗外的一片叶子。留意它们的颜色和形状。', ph: '我看到……' },
+    { n: 4, sense: '摸到', q: '感觉 4 样你能摸到、碰到的东西', hint: '脚踩在地上的感觉、椅背、笔的温度、衣服袖口。', ph: '我感觉到……' },
+    { n: 3, sense: '听到', q: '安静几秒，听出 3 种声音', hint: '远处的车、空调的嗡嗡声、自己的呼吸都算。', ph: '我听到……' },
+    { n: 2, sense: '闻到', q: '找 2 种气味', hint: '闻不到也没关系，可以凑近袖子、水杯，或者想一种你喜欢的味道。', ph: '我闻到……' },
+    { n: 1, sense: '尝到', q: '注意 1 种味道', hint: '嘴里此刻的味道，或者喝一口水，慢慢感受它。', ph: '我尝到……' }
+  ];
+  var answers = STEPS.map(function () { return []; });
+  var cur = 0;
+
+  function renderDots() {
+    var dots = $('dots');
+    dots.innerHTML = '';
+    STEPS.forEach(function (s, i) {
+      var li = document.createElement('li');
+      li.textContent = s.n;
+      if (i === cur) { li.className = 'wb-on'; li.setAttribute('aria-current', 'step'); }
+      else if (i < cur || cur >= STEPS.length) li.className = 'wb-past';
+      li.setAttribute('aria-label', s.n + ' 样' + s.sense + '的');
+      dots.appendChild(li);
+    });
+  }
+
+  function saveInputs() {
+    if (cur >= STEPS.length) return;
+    var vals = [];
+    root.querySelectorAll('.wb-inputs input').forEach(function (inp) { vals.push(inp.value.trim()); });
+    answers[cur] = vals;
+  }
+
+  function btn(text, ghost, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'wb-btn' + (ghost ? ' wb-ghost' : ''); b.textContent = text;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function renderStep() {
+    var body = $('body');
+    body.innerHTML = '';
+    renderDots();
+    if (cur >= STEPS.length) return renderDone();
+    var s = STEPS[cur];
+    var card = document.createElement('div'); card.className = 'wb-card';
+    var num = document.createElement('p'); num.className = 'wb-num'; num.textContent = s.n;
+    var q = document.createElement('p'); q.className = 'wb-q'; q.textContent = s.q;
+    var hint = document.createElement('p'); hint.className = 'wb-hint'; hint.textContent = s.hint;
+    var box = document.createElement('div'); box.className = 'wb-inputs';
+    for (var i = 0; i < s.n; i++) {
+      var inp = document.createElement('input');
+      inp.type = 'text'; inp.maxLength = 40; inp.placeholder = s.ph;
+      inp.setAttribute('aria-label', s.sense + '的第 ' + (i + 1) + ' 样');
+      inp.value = answers[cur][i] || '';
+      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); next(); } });
+      box.appendChild(inp);
+    }
+    card.appendChild(num); card.appendChild(q); card.appendChild(hint); card.appendChild(box);
+    var row = document.createElement('div'); row.className = 'wb-row';
+    var back = btn('上一步', true, function () { saveInputs(); cur--; renderStep(); });
+    if (cur === 0) back.disabled = true;
+    row.appendChild(back);
+    row.appendChild(btn(cur === STEPS.length - 1 ? '完成' : '下一步', false, next));
+    card.appendChild(row);
+    var tip = document.createElement('p'); tip.className = 'wb-tip';
+    tip.textContent = '可以不写，在心里说出来也行。每一样都多停留一两秒，慢慢地呼吸。';
+    card.appendChild(tip);
+    body.appendChild(card);
+  }
+
+  function next() { saveInputs(); cur++; renderStep(); }
+
+  function renderDone() {
+    var body = $('body');
+    var card = document.createElement('div'); card.className = 'wb-card';
+    var t = document.createElement('p'); t.className = 'wb-q'; t.textContent = '你回到这里了。';
+    var h = document.createElement('p'); h.className = 'wb-hint';
+    h.textContent = '刚才这几分钟，你的注意力一直在此刻的房间里。慌乱的感觉可能还在，但它已经不是全部了。';
+    card.appendChild(t); card.appendChild(h);
+    var filled = [];
+    STEPS.forEach(function (s, i) {
+      var v = answers[i].filter(Boolean);
+      if (v.length) filled.push({ s: s, v: v });
+    });
+    if (filled.length) {
+      var ul = document.createElement('ul'); ul.className = 'wb-list';
+      filled.forEach(function (f) {
+        var li = document.createElement('li');
+        var b = document.createElement('b'); b.textContent = f.s.sense;
+        li.appendChild(b); li.appendChild(document.createTextNode(f.v.join('、')));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+    var row = document.createElement('div'); row.className = 'wb-row';
+    row.appendChild(btn('再做一遍', true, function () { answers = STEPS.map(function () { return []; }); cur = 0; renderStep(); }));
+    card.appendChild(row);
+    body.appendChild(card);
+  }
+
+  renderStep();
+})();
+</script>

@@ -1,0 +1,248 @@
+<style>
+.wb-worry { --wb-blue: #6aa2ec; --wb-sky: #a8cffd; --wb-mist: #eef5ff; --wb-cream: #fffaf1; --wb-ink: #2f3e55; --wb-soft: #6b7a90; --wb-green: #8cc9a8; --wb-paper: #fff6dc;
+  max-width: 520px; margin: 0 auto; color: var(--wb-ink); background: var(--wb-cream); border-radius: 22px; padding: 22px 18px 20px; box-shadow: 0 2px 14px rgba(106,162,236,.12); }
+.wb-worry * { box-sizing: border-box; }
+.wb-worry h2 { margin: 0 0 4px; font-size: 1.2rem; text-align: center; }
+.wb-worry h3 { margin: 18px 0 8px; font-size: 1rem; }
+.wb-worry .wb-sub { margin: 0 0 14px; text-align: center; color: var(--wb-soft); font-size: .92rem; }
+.wb-worry .wb-card { background: #fff; border-radius: 18px; padding: 16px; border: 1.5px solid var(--wb-mist); }
+.wb-worry .wb-q { font-size: 1.05rem; margin: 0 0 8px; }
+.wb-worry .wb-hint { color: var(--wb-soft); font-size: .86rem; margin: 0 0 10px; }
+.wb-worry textarea, .wb-worry input[type="text"] { font: inherit; font-size: 1rem; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--wb-sky); background: var(--wb-cream); color: var(--wb-ink); }
+.wb-worry textarea { min-height: 96px; resize: vertical; }
+.wb-worry input[type="text"] { min-height: 44px; }
+.wb-worry textarea:focus, .wb-worry input[type="text"]:focus { outline: none; border-color: var(--wb-blue); background: #fff; }
+.wb-worry .wb-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0 0; }
+.wb-worry .wb-btn { font: inherit; font-size: 1rem; min-height: 48px; min-width: 120px; padding: 10px 20px; border-radius: 999px; border: 0; background: var(--wb-blue); color: #fff; cursor: pointer; }
+.wb-worry .wb-btn.wb-ghost { background: #fff; color: var(--wb-ink); border: 1.5px solid var(--wb-sky); }
+.wb-worry .wb-btn.wb-small { min-height: 40px; min-width: 0; padding: 6px 14px; font-size: .9rem; }
+.wb-worry .wb-btn[disabled] { opacity: .45; cursor: default; }
+.wb-worry .wb-btn:focus-visible, .wb-worry .wb-chip:focus-visible { outline: 3px solid var(--wb-green); outline-offset: 2px; }
+.wb-worry .wb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.wb-worry .wb-chip { font: inherit; font-size: .92rem; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--wb-sky); background: #fff; color: var(--wb-ink); cursor: pointer; }
+.wb-worry .wb-chip[aria-pressed="true"] { background: var(--wb-blue); border-color: var(--wb-blue); color: #fff; }
+.wb-worry .wb-quote { background: var(--wb-paper); border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; font-size: .95rem; white-space: pre-wrap; word-break: break-word; }
+.wb-worry .wb-stage { position: relative; height: 170px; margin: 6px auto 0; width: 220px; }
+.wb-worry .wb-note { position: absolute; left: 50%; top: 0; width: 150px; height: 92px; margin-left: -75px; background: var(--wb-paper); border-radius: 6px; box-shadow: 0 3px 10px rgba(47,62,85,.15); padding: 8px 10px; font-size: .78rem; line-height: 1.4; overflow: hidden; color: var(--wb-ink); transform-origin: 50% 50%; z-index: 1; }
+.wb-worry .wb-note.wb-go { animation: wbWorryFold 1.6s ease-in forwards; }
+@keyframes wbWorryFold {
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(0) scale(1, .5) rotate(-3deg); }
+  55% { transform: translateY(10px) scale(.55, .35) rotate(4deg); }
+  100% { transform: translateY(96px) scale(.4, .25); opacity: 0; }
+}
+.wb-worry .wb-box { position: absolute; left: 50%; bottom: 0; width: 150px; height: 64px; margin-left: -75px; z-index: 2; }
+.wb-worry .wb-box .wb-front { position: absolute; inset: 14px 0 0 0; background: linear-gradient(180deg, var(--wb-sky), var(--wb-blue)); border-radius: 0 0 12px 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .85rem; letter-spacing: .1em; }
+.wb-worry .wb-box .wb-lid { position: absolute; left: -6px; right: -6px; top: 0; height: 16px; background: #5b90d6; border-radius: 6px; transform-origin: 8% 100%; transition: transform .5s ease; }
+.wb-worry .wb-box.wb-open .wb-lid { transform: translate(-78px, -10px) rotate(-10deg); }
+.wb-worry .wb-list { list-style: none; margin: 0; padding: 0; }
+.wb-worry .wb-list li { background: #fff; border: 1.5px solid var(--wb-mist); border-radius: 14px; padding: 10px 12px; margin: 0 0 8px; }
+.wb-worry .wb-list .wb-text { white-space: pre-wrap; word-break: break-word; }
+.wb-worry .wb-list .wb-meta { color: var(--wb-soft); font-size: .82rem; margin: 4px 0 6px; }
+.wb-worry .wb-list .wb-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.wb-worry .wb-list li.wb-did .wb-step { text-decoration: line-through; color: var(--wb-soft); }
+.wb-worry .wb-empty { color: var(--wb-soft); font-size: .88rem; }
+.wb-worry .wb-close { text-align: center; color: var(--wb-soft); font-size: .9rem; margin: 16px 0 0; }
+@media (prefers-reduced-motion: reduce) { .wb-worry .wb-note.wb-go { animation: none; opacity: 0; } .wb-worry .wb-box .wb-lid { transition: none; } }
+</style>
+
+<div class="wb-worry" id="wb-worry">
+  <h2>担心盒子</h2>
+  <p class="wb-sub">把脑子里转个不停的那件事写下来。能做点什么就定一小步，做不了就先放进盒子，约个时间再来想。</p>
+  <div data-role="flow" aria-live="polite"></div>
+  <h3>小动作</h3>
+  <ul class="wb-list" data-role="actions"></ul>
+  <h3>盒子里的担心</h3>
+  <ul class="wb-list" data-role="boxed"></ul>
+  <p class="wb-close">写完了？回到聊天里跟 Coco 说说：你现在感觉怎么样？</p>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('wb-worry');
+  if (!root) return;
+  function $(r) { return root.querySelector('[data-role="' + r + '"]'); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function btn(text, cls, onClick) { var b = el('button', 'wb-btn' + (cls ? ' ' + cls : ''), text); b.type = 'button'; b.addEventListener('click', onClick); return b; }
+
+  var reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  // 数据：只在内存里；如果页面环境支持 MK.store，就顺便保存（失败也不影响使用）
+  var data = { boxed: [], actions: [] };
+  var STORE_KEY = 'wb_worry_box';
+  var dirty = false;
+  function save() {
+    dirty = true;
+    try { if (window.MK && MK.store) MK.store.set(STORE_KEY, data).catch(function () {}); } catch (e) {}
+  }
+  function load() {
+    try {
+      if (window.MK && MK.store) {
+        MK.store.get(STORE_KEY, null).then(function (v) {
+          if (!dirty && v && Array.isArray(v.boxed) && Array.isArray(v.actions)) { data = v; renderLists(); }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  var TIMES = ['今晚 8 点', '明天午饭后', '周末上午', '考完试以后'];
+  var draft = { text: '', step: '', when: '', time: TIMES[0] };
+  var flow = $('flow');
+
+  function stepWrite() {
+    flow.innerHTML = '';
+    var card = el('div', 'wb-card');
+    card.appendChild(el('p', 'wb-q', '现在在担心什么？'));
+    card.appendChild(el('p', 'wb-hint', '随便写，不用写得通顺。比如：“期末数分要挂了怎么办”。'));
+    var ta = el('textarea'); ta.maxLength = 300; ta.value = draft.text; ta.setAttribute('aria-label', '写下你的担心');
+    card.appendChild(ta);
+    var row = el('div', 'wb-row');
+    var go = btn('写好了', '', function () { draft.text = ta.value.trim(); if (draft.text) stepDecide(); });
+    go.disabled = !ta.value.trim();
+    ta.addEventListener('input', function () { go.disabled = !ta.value.trim(); });
+    row.appendChild(go); card.appendChild(row);
+    flow.appendChild(card);
+  }
+
+  function quote() { return el('p', 'wb-quote', draft.text); }
+
+  function stepDecide() {
+    flow.innerHTML = '';
+    var card = el('div', 'wb-card');
+    card.appendChild(quote());
+    card.appendChild(el('p', 'wb-q', '对这件事，现在能做点什么吗？'));
+    card.appendChild(el('p', 'wb-hint', '哪怕很小：发一条消息、打开一本书、把要问的问题列出来。'));
+    var row = el('div', 'wb-row');
+    row.appendChild(btn('能，做一小步', '', stepAction));
+    row.appendChild(btn('现在做不了什么', 'wb-ghost', stepBox));
+    card.appendChild(row);
+    var back = el('div', 'wb-row'); back.appendChild(btn('改一下', 'wb-ghost wb-small', stepWrite)); card.appendChild(back);
+    flow.appendChild(card);
+  }
+
+  function stepAction() {
+    flow.innerHTML = '';
+    var card = el('div', 'wb-card');
+    card.appendChild(quote());
+    card.appendChild(el('p', 'wb-q', '最小的一步是什么？'));
+    card.appendChild(el('p', 'wb-hint', '小到 5 分钟内就能开始。“复习数分”太大，“把第三章的定理列在一张纸上”刚好。'));
+    var inp = el('input'); inp.type = 'text'; inp.maxLength = 80; inp.placeholder = '我可以先……'; inp.setAttribute('aria-label', '最小的一步');
+    card.appendChild(inp);
+    var when = el('input'); when.type = 'text'; when.maxLength = 30; when.placeholder = '什么时候做？（可选，比如：今晚 9 点）'; when.setAttribute('aria-label', '什么时候做');
+    when.style.marginTop = '8px';
+    card.appendChild(when);
+    var row = el('div', 'wb-row');
+    var ok = btn('就这么定', '', function () {
+      var s = inp.value.trim(); if (!s) return;
+      data.actions.unshift({ worry: draft.text, step: s, when: when.value.trim(), done: false, at: Date.now() });
+      save(); renderLists();
+      draft = { text: '', step: '', when: '', time: TIMES[0] };
+      doneMsg('定好了。到时候只做这一小步就够，做完了在下面点一下“做完了”。');
+    });
+    ok.disabled = true;
+    inp.addEventListener('input', function () { ok.disabled = !inp.value.trim(); });
+    row.appendChild(btn('返回', 'wb-ghost', stepDecide)); row.appendChild(ok);
+    card.appendChild(row);
+    flow.appendChild(card);
+    inp.focus();
+  }
+
+  function stepBox() {
+    flow.innerHTML = '';
+    var card = el('div', 'wb-card');
+    card.appendChild(quote());
+    card.appendChild(el('p', 'wb-q', '那就先放进盒子，约一个“担心时间”。'));
+    card.appendChild(el('p', 'wb-hint', '到了那个时间，再拿出来认真想 15 分钟。在那之前它又冒出来，就告诉自己：已经放进盒子了，到时候再说。'));
+    var chips = el('div', 'wb-chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', '担心时间');
+    var custom = el('input'); custom.type = 'text'; custom.maxLength = 30; custom.placeholder = '或者自己写一个时间'; custom.setAttribute('aria-label', '自定义担心时间');
+    function drawChips() {
+      chips.innerHTML = '';
+      TIMES.forEach(function (t) {
+        var c = el('button', 'wb-chip', t); c.type = 'button';
+        c.setAttribute('aria-pressed', (!custom.value.trim() && draft.time === t) ? 'true' : 'false');
+        c.addEventListener('click', function () { draft.time = t; custom.value = ''; drawChips(); });
+        chips.appendChild(c);
+      });
+    }
+    custom.addEventListener('input', drawChips);
+    drawChips();
+    card.appendChild(chips); card.appendChild(custom);
+    var row = el('div', 'wb-row');
+    row.appendChild(btn('返回', 'wb-ghost', stepDecide));
+    row.appendChild(btn('放进盒子', '', function () {
+      var t = custom.value.trim() || draft.time;
+      putInBox(draft.text, t);
+    }));
+    card.appendChild(row);
+    flow.appendChild(card);
+  }
+
+  function putInBox(text, time) {
+    flow.innerHTML = '';
+    var card = el('div', 'wb-card');
+    var stage = el('div', 'wb-stage'); stage.setAttribute('aria-hidden', 'true');
+    var note = el('div', 'wb-note', text);
+    var box = el('div', 'wb-box wb-open');
+    box.appendChild(el('div', 'wb-lid')); box.appendChild(el('div', 'wb-front', '担心盒子'));
+    stage.appendChild(note); stage.appendChild(box);
+    card.appendChild(stage);
+    flow.appendChild(card);
+    function finish() {
+      box.classList.remove('wb-open');
+      data.boxed.unshift({ text: text, time: time, at: Date.now() });
+      save(); renderLists();
+      draft = { text: '', step: '', when: '', time: TIMES[0] };
+      setTimeout(function () { doneMsg('放好了，约在「' + time + '」再打开。现在可以先把注意力放回手头的事。'); }, reduce ? 0 : 600);
+    }
+    if (reduce) { note.style.opacity = '0'; finish(); return; }
+    requestAnimationFrame(function () { note.classList.add('wb-go'); });
+    var fired = false;
+    function once() { if (!fired) { fired = true; finish(); } }
+    note.addEventListener('animationend', once);
+    setTimeout(once, 1900);
+  }
+
+  function doneMsg(text) {
+    flow.innerHTML = '';
+    var card = el('div', 'wb-card');
+    card.appendChild(el('p', 'wb-q', text));
+    var row = el('div', 'wb-row');
+    row.appendChild(btn('还有别的担心', 'wb-ghost', stepWrite));
+    card.appendChild(row);
+    flow.appendChild(card);
+  }
+
+  function renderLists() {
+    var a = $('actions'), b = $('boxed');
+    a.innerHTML = ''; b.innerHTML = '';
+    if (!data.actions.length) a.appendChild(el('li', 'wb-empty', '还没有。'));
+    data.actions.forEach(function (it, i) {
+      var li = el('li', it.done ? 'wb-did' : '');
+      li.appendChild(el('div', 'wb-text wb-step', it.step));
+      li.appendChild(el('div', 'wb-meta', '为了：' + it.worry + (it.when ? ' · ' + it.when : '')));
+      var acts = el('div', 'wb-acts');
+      acts.appendChild(btn(it.done ? '还没做完' : '做完了', 'wb-ghost wb-small', function () { it.done = !it.done; save(); renderLists(); }));
+      acts.appendChild(btn('删掉', 'wb-ghost wb-small', function () { data.actions.splice(i, 1); save(); renderLists(); }));
+      li.appendChild(acts); a.appendChild(li);
+    });
+    if (!data.boxed.length) b.appendChild(el('li', 'wb-empty', '盒子还是空的。'));
+    data.boxed.forEach(function (it, i) {
+      var li = el('li');
+      li.appendChild(el('div', 'wb-text', it.text));
+      li.appendChild(el('div', 'wb-meta', '担心时间：' + it.time));
+      var acts = el('div', 'wb-acts');
+      acts.appendChild(btn('其实不担心了', 'wb-ghost wb-small', function () { data.boxed.splice(i, 1); save(); renderLists(); }));
+      acts.appendChild(btn('现在能做点什么了', 'wb-ghost wb-small', function () {
+        data.boxed.splice(i, 1); save(); renderLists();
+        draft = { text: it.text, step: '', when: '', time: TIMES[0] }; stepAction();
+      }));
+      li.appendChild(acts); b.appendChild(li);
+    });
+  }
+
+  stepWrite();
+  renderLists();
+  load();
+})();
+</script>

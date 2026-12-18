@@ -1,0 +1,195 @@
+<style>
+.wb-medit { --wb-blue: #6aa2ec; --wb-sky: #a8cffd; --wb-mist: #eef5ff; --wb-cream: #fffaf1; --wb-ink: #2f3e55; --wb-soft: #6b7a90; --wb-green: #8cc9a8;
+  max-width: 520px; margin: 0 auto; color: var(--wb-ink); background: var(--wb-cream); border-radius: 22px; padding: 22px 18px 20px; box-shadow: 0 2px 14px rgba(106,162,236,.12); }
+.wb-medit * { box-sizing: border-box; }
+.wb-medit h2 { margin: 0 0 4px; font-size: 1.2rem; text-align: center; }
+.wb-medit .wb-sub { margin: 0 0 14px; text-align: center; color: var(--wb-soft); font-size: .92rem; }
+.wb-medit .wb-seg { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 10px; }
+.wb-medit .wb-seg button { font: inherit; font-size: .95rem; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--wb-sky); background: #fff; color: var(--wb-ink); cursor: pointer; }
+.wb-medit .wb-seg button[aria-pressed="true"] { background: var(--wb-blue); border-color: var(--wb-blue); color: #fff; }
+.wb-medit .wb-seg button[disabled] { opacity: .5; cursor: default; }
+.wb-medit .wb-ring { position: relative; width: min(220px, 64vw); height: min(220px, 64vw); margin: 10px auto 8px; }
+.wb-medit .wb-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+.wb-medit .wb-ring .wb-track { fill: none; stroke: var(--wb-mist); stroke-width: 10; }
+.wb-medit .wb-ring .wb-prog { fill: none; stroke: var(--wb-blue); stroke-width: 10; stroke-linecap: round; }
+.wb-medit .wb-time { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.wb-medit .wb-time b { font-size: 2rem; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+.wb-medit .wb-time span { color: var(--wb-soft); font-size: .85rem; }
+.wb-medit .wb-cue { min-height: 5.6em; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 1.06rem; line-height: 1.7; padding: 6px 8px; margin: 0 0 8px; background: #fff; border-radius: 16px; border: 1.5px solid var(--wb-mist); }
+.wb-medit .wb-cue span { transition: opacity 1.2s ease; }
+.wb-medit .wb-cue span.wb-fade { opacity: 0; }
+.wb-medit .wb-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.wb-medit .wb-btn { font: inherit; font-size: 1rem; min-height: 48px; min-width: 120px; padding: 10px 22px; border-radius: 999px; border: 0; background: var(--wb-blue); color: #fff; cursor: pointer; }
+.wb-medit .wb-btn.wb-ghost { background: #fff; color: var(--wb-ink); border: 1.5px solid var(--wb-sky); }
+.wb-medit .wb-btn:focus-visible, .wb-medit .wb-seg button:focus-visible { outline: 3px solid var(--wb-green); outline-offset: 2px; }
+.wb-medit .wb-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; margin: 14px 0 0; font-size: .88rem; color: var(--wb-soft); }
+.wb-medit .wb-opts label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
+.wb-medit .wb-opts input { width: 18px; height: 18px; accent-color: var(--wb-blue); }
+.wb-medit .wb-close { text-align: center; color: var(--wb-soft); font-size: .9rem; margin: 16px 0 0; }
+.wb-medit.wb-still .wb-cue span { transition: none; }
+@media (prefers-reduced-motion: reduce) { .wb-medit .wb-cue span { transition: none; } }
+</style>
+
+<div class="wb-medit" id="wb-medit">
+  <h2>几分钟的安静</h2>
+  <p class="wb-sub">不需要做对什么。跟着文字，注意力跑开了就轻轻带回来。</p>
+  <div class="wb-seg" role="group" aria-label="练习方式" data-role="modes"></div>
+  <div class="wb-seg" role="group" aria-label="时长" data-role="durs"></div>
+  <div class="wb-ring" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><circle class="wb-track" cx="100" cy="100" r="88"></circle><circle class="wb-prog" data-role="prog" cx="100" cy="100" r="88"></circle></svg>
+    <div class="wb-time"><b data-role="time">3:00</b><span data-role="state">准备开始</span></div>
+  </div>
+  <div class="wb-cue" aria-live="polite"><span data-role="cue">找一个舒服的姿势。准备好了，点“开始”。</span></div>
+  <div class="wb-row">
+    <button type="button" class="wb-btn" data-role="toggle">开始</button>
+    <button type="button" class="wb-btn wb-ghost" data-role="reset">重来</button>
+  </div>
+  <div class="wb-opts">
+    <label><input type="checkbox" data-role="still"> 静态模式（文字直接切换，没有淡入淡出）</label>
+    <label><input type="checkbox" data-role="chime"> 开始和结束时轻轻一声</label>
+  </div>
+  <p class="wb-close">结束后，回到聊天里跟 Coco 说说：你现在感觉怎么样？</p>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('wb-medit');
+  if (!root) return;
+  function $(r) { return root.querySelector('[data-role="' + r + '"]'); }
+
+  // 提示按整段时长的比例出现，1/3/5 分钟都适用
+  var MODES = {
+    count: { name: '数呼吸', cues: [
+      [0, '找一个舒服的姿势，坐着或靠着都行。可以闭上眼睛，或者看着前方某一点。'],
+      [0.08, '先不用改变呼吸，只是注意它：空气进来，空气出去。'],
+      [0.18, '开始数：一次吸气加一次呼气，算“1”。再一次，“2”……数到 10，再从 1 开始。'],
+      [0.36, '如果走神了，想到了作业、考试、刚才的事，没关系。注意到就好，轻轻回到“1”。'],
+      [0.52, '走神不是失败。每一次把注意力带回来，就是这个练习本身。'],
+      [0.68, '留意每次呼气的末尾，那一小段自然的停顿。'],
+      [0.82, '继续数着。不用数得完美。'],
+      [0.93, '慢慢把注意力放回房间里，动一动手指和脚趾。']
+    ] },
+    scan: { name: '身体扫描', cues: [
+      [0, '坐好或者躺下，让身体被椅子或床稳稳地托住。'],
+      [0.07, '先做三次稍长一点的呼气，让肩膀跟着往下落。'],
+      [0.16, '把注意力放到双脚：温度、袜子、和地面接触的地方。只是感觉，不用改变什么。'],
+      [0.28, '慢慢往上，小腿、膝盖、大腿。哪里紧，就在下一次呼气时让它松一点点。'],
+      [0.4, '来到腹部和后背。感觉呼吸时肚子轻轻地起伏。'],
+      [0.52, '肩膀和脖子，低头看书时这里最容易紧。试着让肩膀再往下沉一点。'],
+      [0.64, '手臂、手掌、手指，一根一根地感觉过去。'],
+      [0.75, '脸：额头、眉心、下巴。牙齿不用咬紧，舌头放松。'],
+      [0.85, '最后，感受整个身体一起在呼吸。'],
+      [0.94, '准备好了，就慢慢睁开眼睛，回到这里。']
+    ] }
+  };
+  var DURS = [1, 3, 5];
+  var R = 88, C = 2 * Math.PI * R;
+
+  var reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var st = { mode: 'count', min: 3, elapsed: 0, running: false, started: false, cueIdx: -1, last: 0, timer: 0 };
+
+  var prog = $('prog'), timeEl = $('time'), stateEl = $('state'), cueEl = $('cue'), toggle = $('toggle'), still = $('still'), chime = $('chime');
+  prog.setAttribute('stroke-dasharray', C.toFixed(2));
+  still.checked = reduce;
+  function applyStill() { root.classList.toggle('wb-still', still.checked); }
+  still.addEventListener('change', applyStill); applyStill();
+
+  function seg(container, items, label, isOn, onPick) {
+    container.innerHTML = '';
+    items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = label(it);
+      b.setAttribute('aria-pressed', isOn(it) ? 'true' : 'false');
+      b.addEventListener('click', function () { if (!st.running) onPick(it); });
+      container.appendChild(b);
+    });
+  }
+  function renderChoices() {
+    seg($('modes'), Object.keys(MODES), function (k) { return MODES[k].name; }, function (k) { return k === st.mode; },
+      function (k) { st.mode = k; reset(); });
+    seg($('durs'), DURS, function (m) { return m + ' 分钟'; }, function (m) { return m === st.min; },
+      function (m) { st.min = m; reset(); });
+  }
+
+  var actx = null;
+  function bell() {
+    if (!chime.checked) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = actx || new AC();
+      var t = actx.currentTime;
+      [432, 648].forEach(function (f, i) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(i ? 0.025 : 0.07, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 2.7);
+      });
+    } catch (e) {}
+  }
+
+  function showCue(text) {
+    if (still.checked) { cueEl.textContent = text; return; }
+    cueEl.classList.add('wb-fade');
+    setTimeout(function () { cueEl.textContent = text; cueEl.classList.remove('wb-fade'); }, 600);
+  }
+  function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function total() { return st.min * 60; }
+
+  function render() {
+    var frac = Math.min(1, st.elapsed / total());
+    prog.setAttribute('stroke-dashoffset', (C * (1 - frac)).toFixed(2));
+    timeEl.textContent = fmt(total() - st.elapsed);
+    stateEl.textContent = !st.started ? '准备开始' : (st.running ? '进行中' : '已暂停');
+    var cues = MODES[st.mode].cues, idx = -1;
+    if (st.started) for (var i = 0; i < cues.length; i++) if (frac >= cues[i][0]) idx = i;
+    if (idx !== st.cueIdx && idx >= 0) { st.cueIdx = idx; showCue(cues[idx][1]); }
+  }
+
+  function loop() {
+    if (!st.running) return;
+    var now = performance.now();
+    st.elapsed += Math.min(1, (now - st.last) / 1000);
+    st.last = now;
+    if (st.elapsed >= total()) { st.elapsed = total(); render(); finish(); return; }
+    render();
+  }
+
+  function start() {
+    if (st.elapsed >= total()) reset();
+    st.running = true; st.started = true; st.last = performance.now();
+    if (st.elapsed === 0) bell();
+    toggle.textContent = '暂停';
+    clearInterval(st.timer);
+    st.timer = setInterval(loop, 250);
+    render();
+  }
+  function pause() {
+    st.running = false; clearInterval(st.timer);
+    toggle.textContent = st.started ? '继续' : '开始';
+    render();
+  }
+  function reset() {
+    st.running = false; clearInterval(st.timer);
+    st.elapsed = 0; st.started = false; st.cueIdx = -1;
+    toggle.textContent = '开始';
+    cueEl.classList.remove('wb-fade');
+    cueEl.textContent = '找一个舒服的姿势。准备好了，点“开始”。';
+    renderChoices(); render();
+  }
+  function finish() {
+    st.running = false; clearInterval(st.timer);
+    toggle.textContent = '再来一次';
+    stateEl.textContent = '结束了';
+    showCue('结束了。这 ' + st.min + ' 分钟是只留给你自己的时间。不急着回到书桌，先感受一下现在的身体和心情。');
+    bell();
+  }
+
+  toggle.addEventListener('click', function () { st.running ? pause() : start(); });
+  $('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>

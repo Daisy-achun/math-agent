@@ -1,0 +1,148 @@
+/* Coco 的样子与动作（形象见 pets.js）。
+ * 状态挂在外层 .pet 上：idle 闲着 / listening 在听 / thinking 在想（读书）/ working 在忙（拿笔）/
+ * talking 说话 / happy 开心 / sleepy 打盹 / focus 一起专注（伏案写作业）/ poked 被戳 */
+.kp {
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.45, .64, 1);
+  width: 100%; height: 100%; overflow: visible; display: block;
+}
+.kp * { transform-box: fill-box; }
+.kp [transform] { transform-box: view-box; }   /* 写死在 SVG 里的 rotate(a cx cy) 按原本的坐标算，不然会跑位 */
+.kp .o-shadow { fill: #1c2433; opacity: .07; transform-origin: center; animation: o-shadow 4s ease-in-out infinite; transition: opacity .3s; }
+.kp .o-all { transform-origin: 50% 100%; transition: transform .5s var(--spring); }
+.kp .o-body { transform-origin: 50% 100%; animation: o-breathe 4s ease-in-out infinite; }
+.kp .o-tuft-l { transform-origin: 80% 100%; animation: o-twitch-l 7s ease-in-out infinite; }
+.kp .o-tuft-r { transform-origin: 20% 100%; animation: o-twitch-r 7s ease-in-out infinite 1.3s; }
+.kp .o-sway { transform-origin: 50% 100%; animation: o-sway 3.6s ease-in-out infinite; }
+.kp .o-blush { fill: #ff9fb3; opacity: .5; }
+.kp .o-eyes { transition: transform .35s var(--ease); }
+.kp .o-eye-open { transform-origin: center; animation: o-blink 4.6s infinite; transition: opacity .2s; }
+.kp .o-hi { fill: #fff; }
+.kp .o-hi2 { fill: #fff; opacity: .75; }
+.kp .o-eye-happy, .kp .o-eye-shut { fill: none; stroke: var(--line, #1d2433); stroke-width: 3.4; stroke-linecap: round; opacity: 0; transition: opacity .2s; }
+.kp .o-mouth { transform-origin: 50% 0; transform: scaleY(0); }
+.kp .o-feet { transition: opacity .3s; }
+.kp .o-wing-l { transform-origin: 70% 4%; transition: transform .45s var(--spring), opacity .25s; }
+.kp .o-wing-r { transform-origin: 30% 4%; transition: transform .45s var(--spring), opacity .25s; }
+.kp .o-zz text { fill: #8aa9d6; font: 600 14px -apple-system, "PingFang SC", sans-serif; }
+.kp .o-spark path { fill: #ffb21f; }
+
+/* 道具默认藏着 */
+.kp .p-pencil, .kp .p-book, .kp .p-desk, .kp .o-zz, .kp .o-spark { opacity: 0; transition: opacity .3s, transform .45s var(--spring); }
+.kp .p-pencil { transform-origin: 50% 100%; }
+.kp .p-book { transform: translateY(14px); }
+.kp .p-desk { transform: translateY(18px); }
+.kp .p-paw { fill: var(--paw); stroke: var(--paw-line); stroke-width: 1.5; }
+.kp .p-txt { fill: none; stroke: #cdd8ea; stroke-width: 1.6; stroke-linecap: round; }
+.kp .p-flip { transform-origin: 0% 50%; }
+.kp .p-ln { fill: none; stroke: #8796b0; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.kp .p-steam path { fill: none; stroke: #d3dbe8; stroke-width: 2; stroke-linecap: round; opacity: 0; }
+
+/* 形象各自的小细节 */
+.kp-cat .o-tuft-l { transform-origin: 60% 90%; }
+.kp-cat .o-tuft-r { transform-origin: 40% 90%; }
+.kp-cat .o-sway { transform-origin: 0% 100%; animation: o-tail 3.2s ease-in-out infinite; }
+.kp-capy .o-tuft-l, .kp-capy .o-tuft-r { transform-origin: 50% 100%; }
+.kp-capy .o-sway { animation: o-bob 4s ease-in-out infinite; }
+.kp-whale .o-sway { animation: o-spout 2.4s ease-in-out infinite; }
+.kp-whale .o-tail { transform-origin: 0% 100%; animation: o-tail 3.6s ease-in-out infinite; }
+.kp-mochi .o-wing-l { transform-origin: 80% 20%; }
+.kp-mochi .o-wing-r { transform-origin: 20% 20%; }
+.kp-whale .o-wing-l { transform-origin: 90% 10%; }
+.kp-whale .o-wing-r { transform-origin: 10% 10%; }
+.kp-cat .o-wing-l, .kp-capy .o-wing-l { transform-origin: 60% 10%; }
+.kp-cat .o-wing-r, .kp-capy .o-wing-r { transform-origin: 40% 10%; }
+
+/* ---------------------------------------------------------------- 在听：往输入框那边探，眼睛往下看 */
+.pet.listening .o-all { transform: rotate(-4deg) translateY(2px); }
+.pet.listening .o-eyes { transform: translate(-1px, 4px); }
+
+/* ---------------------------------------------------------------- 在想：捧着书读，眼睛一行行扫，时不时翻一页 */
+.pet.thinking .p-book { opacity: 1; transform: none; }
+.pet.thinking .p-flip { animation: p-flip 5.2s ease-in-out infinite; }
+.pet.thinking .o-eyes { animation: o-scan 2.6s ease-in-out infinite; }
+.pet.thinking .o-all { animation: o-read 5.2s ease-in-out infinite; }
+.pet.thinking .o-wing, .pet.focus .o-wing { opacity: 0; }
+.pet.thinking .kp-owl .o-wing, .pet.focus .kp-owl .o-wing { opacity: 1; }
+.pet.thinking .kp-owl .o-wing-l, .pet.focus .kp-owl .o-wing-l { transform: rotate(-22deg) translate(6px, 2px); }
+.pet.thinking .kp-owl .o-wing-r, .pet.focus .kp-owl .o-wing-r { transform: rotate(22deg) translate(-6px, 2px); }
+
+/* ---------------------------------------------------------------- 在忙（查资料、算、做页面）：拿笔记 */
+.pet.working .p-pencil { opacity: 1; animation: o-scribble .5s ease-in-out infinite alternate; }
+.pet.working .o-wing-r { animation: o-scribble-w .5s ease-in-out infinite alternate; }
+.pet.working .o-eyes { transform: translate(4px, 5px); }
+.pet.working .o-all { animation: o-nod 1s ease-in-out infinite; }
+
+/* ---------------------------------------------------------------- 说话 */
+.pet.talking .o-mouth { animation: o-talk .26s ease-in-out infinite alternate; }
+.pet.talking .o-all { animation: o-bounce .52s ease-in-out infinite; }
+
+/* ---------------------------------------------------------------- 开心 */
+.pet.happy .o-eye-open { opacity: 0; }
+.pet.happy .o-eye-happy { opacity: 1; }
+.pet.happy .o-wing-l { animation: o-flap-l .22s ease-in-out 4 alternate; }
+.pet.happy .o-wing-r { animation: o-flap-r .22s ease-in-out 4 alternate; }
+.pet.happy .o-all { animation: o-hop .7s var(--spring) 1; }
+.pet.happy .o-spark { opacity: 1; animation: o-twinkle .9s ease-in-out 1; }
+.pet.happy .kp-whale .o-sway { animation: o-spout-big .9s var(--spring) 1; }
+.pet.happy .kp-cat .o-sway { animation: o-tail .4s ease-in-out 3; }
+
+/* ---------------------------------------------------------------- 打盹 */
+.pet.sleepy .o-eye-open { opacity: 0; animation: none; }
+.pet.sleepy .o-eye-shut { opacity: 1; }
+.pet.sleepy .o-all { transform: rotate(5deg) translateY(3px); }
+.pet.sleepy .o-body { animation: o-breathe-deep 3.4s ease-in-out infinite; }
+.pet.sleepy .o-zz { opacity: 1; }
+.pet.sleepy .o-zz text { animation: o-float 2.6s ease-in-out infinite; }
+.pet.sleepy .o-zz text:nth-child(2) { animation-delay: .5s; }
+.pet.sleepy .o-zz text:nth-child(3) { animation-delay: 1s; }
+.pet.sleepy .kp-whale .o-sway { animation: none; opacity: .35; transform: scaleY(.6); }
+
+/* ---------------------------------------------------------------- 一起专注：坐在书桌前写作业，偶尔抬头看你一眼 */
+.pet.focus .p-desk { opacity: 1; transform: none; }
+.pet.focus .o-shadow, .pet.focus .o-feet { opacity: 0; }
+.pet.focus .o-all { animation: o-desk 6s ease-in-out infinite; }
+.pet.focus .o-eyes { animation: o-glance 11s ease-in-out infinite; }
+.pet.focus .p-hand { animation: p-write 2.4s ease-in-out infinite; }
+.pet.focus .p-ln1 { animation: p-line1 4.8s linear infinite; }
+.pet.focus .p-ln2 { animation: p-line2 4.8s linear infinite; }
+.pet.focus .p-steam path { animation: p-steam 3.2s ease-in-out infinite; }
+.pet.focus .p-steam path:nth-child(2) { animation-delay: 1.4s; }
+
+.pet.poked .o-all { animation: o-squish .5s var(--spring) 1; }
+
+@keyframes o-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, .985); } }
+@keyframes o-breathe-deep { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .965); } }
+@keyframes o-shadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.03); } }
+@keyframes o-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes o-twitch-l { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-9deg); } 94% { transform: rotate(3deg); } }
+@keyframes o-twitch-r { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(9deg); } 94% { transform: rotate(-3deg); } }
+@keyframes o-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes o-tail { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+@keyframes o-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-2px) rotate(3deg); } }
+@keyframes o-spout { 0%, 100% { transform: scaleY(.88); } 50% { transform: scaleY(1.06); } }
+@keyframes o-spout-big { 0% { transform: scaleY(1); } 40% { transform: scale(1.25, 1.6); } 100% { transform: scaleY(1); } }
+@keyframes o-scan { 0% { transform: translate(-3px, 6px); } 42% { transform: translate(3px, 6px); } 50% { transform: translate(-3px, 7.5px); } 92% { transform: translate(3px, 7.5px); } 100% { transform: translate(-3px, 6px); } }
+@keyframes o-read { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes p-flip { 0%, 64% { transform: scaleX(1); opacity: 1; } 80% { transform: scaleX(-1) skewY(-4deg); opacity: 1; } 90% { transform: scaleX(-1); opacity: 0; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes o-scribble { from { transform: rotate(-8deg) translateY(0); } to { transform: rotate(6deg) translateY(-2px); } }
+@keyframes o-scribble-w { from { transform: rotate(-14deg); } to { transform: rotate(-6deg); } }
+@keyframes o-nod { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes o-talk { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes o-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes o-flap-l { from { transform: rotate(0); } to { transform: rotate(38deg); } }
+@keyframes o-flap-r { from { transform: rotate(0); } to { transform: rotate(-38deg); } }
+@keyframes o-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-12px) scale(1.03); } 100% { transform: translateY(0); } }
+@keyframes o-twinkle { 0% { opacity: 0; transform: scale(.5); } 40% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes o-float { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes o-squish { 0% { transform: scale(1); } 30% { transform: scale(1.1, .88); } 60% { transform: scale(.95, 1.06); } 100% { transform: scale(1); } }
+@keyframes o-desk { 0%, 100% { transform: translateY(5px) rotate(-1deg); } 50% { transform: translateY(5px) rotate(1.2deg); } }
+@keyframes o-glance { 0%, 82%, 100% { transform: translate(2px, 7px); } 86%, 94% { transform: translate(0, 0); } }
+@keyframes p-write { 0% { transform: translate(-10px, 0); } 10% { transform: translate(-7px, -1px); } 20% { transform: translate(-4px, 0); } 30% { transform: translate(-1px, -1px); } 40% { transform: translate(2px, 0); } 50% { transform: translate(5px, -1px); } 60% { transform: translate(8px, 0); } 75%, 100% { transform: translate(-10px, 0); } }
+@keyframes p-line1 { 0% { stroke-dashoffset: 1; } 40%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes p-line2 { 0%, 45% { stroke-dashoffset: 1; } 85%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes p-steam { 0% { opacity: 0; transform: translateY(5px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-7px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kp *, .kp { animation: none !important; transition: none !important; }
+}

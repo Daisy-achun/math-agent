@@ -1,0 +1,24 @@
+# 书目卡片上的"去哪买 / 去哪看"链接模板。
+# {q} 会被替换成检索词（书名 + 作者 + 出版社），{isbn} 会被替换成核实过的 ISBN-13。
+# 这些都是各网站的站内搜索地址，不是具体商品页：商品页会下架、换链接，搜索页更稳。
+# 如果某个网站改了搜索地址，只需要改这里，不用动代码。
+stores:
+  - id: jd
+    name: 京东
+    template: "https://search.jd.com/Search?keyword={q}&enc=utf-8"
+    for: [zh, en]
+  - id: dangdang
+    name: 当当
+    template: "https://search.dangdang.com/?key={q}&act=input"
+    for: [zh, en]
+  - id: douban
+    name: 豆瓣
+    template: "https://search.douban.com/book/subject_search?search_text={q}&cat=1001"
+    isbn_template: "https://book.douban.com/isbn/{isbn}/"
+    for: [zh, en]
+  - id: amazon
+    name: 原版
+    # 只对有外文原版的书显示；优先用原版 ISBN 检索
+    template: "https://www.amazon.com/s?k={q}&i=stripbooks"
+    original_only: true
+    for: [zh, en]

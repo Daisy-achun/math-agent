@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f7">
+<title>Coco · 你的学习搭子</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/static/chat.css">
+<link rel="stylesheet" href="/static/pet.css">
+</head>
+<body>
+
+<!-- Coco 的样子见 /static/pets.js（候选形象在 /pets 里挑） -->
+<div id="app">
+
+  <!-- 第一栏：图标导航 -->
+  <nav id="nav">
+    <button class="nav-logo" data-tab="profile" title="Coco 的主页" aria-label="Coco 的主页"></button>
+    <button class="nav-btn active" data-tab="chat" aria-label="聊天">
+      <svg viewBox="0 0 24 24"><path d="M12 4c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-1 0-2-.1-2.9-.4L5 20l1.1-3.5C4.5 15.2 3.5 13.3 3.5 11.2 3.5 7.2 7.3 4 12 4z"/></svg><i>聊天</i>
+    </button>
+    <button class="nav-btn" data-tab="goals" aria-label="目标">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg><i>目标</i>
+    </button>
+    <button class="nav-btn" data-tab="plan" aria-label="日历">
+      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><circle cx="12" cy="15" r="1" fill="currentColor"/></svg><i>日历</i>
+    </button>
+    <button class="nav-btn" data-tab="materials" aria-label="学习资料">
+      <svg viewBox="0 0 24 24"><path d="M4.5 5.5c2.5-1.2 5-1.2 7.5.5v13c-2.5-1.7-5-1.7-7.5-.5zM19.5 5.5c-2.5-1.2-5-1.2-7.5.5v13c2.5-1.7 5-1.7 7.5-.5z"/></svg><i>资料</i>
+    </button>
+    <button class="nav-btn" data-tab="pages" aria-label="页面">
+      <svg viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg><i>页面</i>
+    </button>
+    <div class="nav-grow"></div>
+    <a class="nav-btn sm" href="/debug" target="_blank" rel="noopener" title="调试台" aria-label="调试台">
+      <svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+    </a>
+  </nav>
+
+  <!-- 第二栏：列表 -->
+  <aside id="list">
+    <div class="list-top">
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <input id="search" type="search" placeholder="搜索" autocomplete="off">
+        <kbd id="search-kbd">⌘K</kbd>
+      </label>
+      <button id="btn-list-close" class="icon-btn" aria-label="收起列表" title="收起列表">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M15.5 10l-2 2 2 2"/></svg>
+      </button>
+    </div>
+    <div class="l-tabs">
+      <button data-tab="chat" class="active">聊天</button><button data-tab="goals">目标</button><button data-tab="plan">日历</button><button data-tab="materials">资料</button><button data-tab="pages">页面</button><button data-tab="profile">Coco</button>
+    </div>
+    <div id="list-body"></div>
+  </aside>
+  <div class="resizer" data-resize="list" role="separator" aria-orientation="vertical" aria-label="拖动调整列表宽度" title="拖动调整宽度，双击还原"></div>
+  <div id="scrim" hidden></div>
+
+  <!-- 第三栏：对话 -->
+  <main id="stage">
+    <button id="btn-list" class="float-btn only-narrow" aria-label="展开列表" title="展开列表">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10l2 2-2 2"/></svg>
+    </button>
+
+    <div id="top-actions">
+      <button id="btn-focus" class="pill-btn" title="番茄钟：和 Coco 一起专注">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.6M9.5 3h5"/></svg>
+        <span id="focus-label">一起专注</span><span id="focus-count"></span>
+      </button>
+    </div>
+
+    <!-- 番茄钟面板：计时、选时长、今天 / 近 7 天的专注统计 -->
+    <div id="focus-pop" hidden>
+      <div class="fp-head"><b>番茄钟</b><span id="fp-today"></span></div>
+      <div class="fp-timer">
+        <svg viewBox="0 0 120 120"><circle class="fp-track" cx="60" cy="60" r="53"/><circle id="fp-prog" class="fp-prog" cx="60" cy="60" r="53" pathLength="100"/></svg>
+        <div class="fp-center"><div id="fp-time">25:00</div><div id="fp-mode">准备好了就开始</div></div>
+      </div>
+      <div id="fp-ctrl" class="fp-ctrl"></div>
+      <div id="fp-stats"></div>
+    </div>
+
+    <section id="presence">
+      <div id="pet" class="pet idle" title="戳一下 Coco"></div>
+      <div id="tag">
+        <button id="tag-name" data-tab="profile" title="Coco 的主页">Coco</button>
+        <div id="tag-status"><i id="tag-icon"></i><span id="tag-text">在线</span></div>
+      </div>
+    </section>
+
+    <div id="scroll">
+      <section id="hero">
+        <div id="hero-pet" class="pet idle"></div>
+        <h1 id="hero-title">嗨，我是 Coco。</h1>
+        <p id="hero-sub">你的数学系学习搭子。题卡住了、书不知道读哪本、想有人陪你自习，都可以找我。</p>
+        <div id="hero-chips"></div>
+      </section>
+      <div id="thread"></div>
+    </div>
+
+    <footer id="dock">
+      <button id="btn-bottom" aria-label="回到最新" title="回到最新">
+        <svg viewBox="0 0 24 24" class="ln"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg>
+      </button>
+      <div id="attachments"></div>
+      <div id="composer">
+        <button id="btn-attach" class="icon-btn" aria-label="添加图片" title="拍一道题（也可以直接粘贴图片）">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <textarea id="input" rows="1" placeholder="给 Coco 发消息" aria-label="给 Coco 发消息"></textarea>
+        <button id="btn-mic" class="icon-btn" aria-label="语音输入" title="语音输入" hidden>
+          <svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg>
+        </button>
+        <button id="btn-send" aria-label="发送">
+          <svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg>
+        </button>
+      </div>
+      <div id="dock-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行 · 题目截图可以直接粘贴或拖进来</div>
+      <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+    </footer>
+
+    <div id="drop"><div><b>松开，把图片发给 Coco</b><span>PNG / JPEG / WebP / GIF，一次最多 3 张</span></div></div>
+  </main>
+
+  <div class="resizer" data-resize="panel" role="separator" aria-orientation="vertical" aria-label="拖动调整右侧宽度" title="拖动调整宽度，双击还原"></div>
+
+  <!-- 第四栏：交互页面 -->
+  <aside id="panel" aria-hidden="true">
+    <div id="panel-head">
+      <div id="panel-title"></div>
+      <a id="panel-open" class="icon-btn" target="_blank" rel="noopener" aria-label="在新窗口打开" title="在新窗口打开">
+        <svg viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>
+      </a>
+      <button id="panel-close" class="icon-btn" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="panel-view" hidden></div>
+    <iframe id="panel-frame" title="交互页面" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </aside>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="/vendor/katex/katex.min.js"></script>
+<script src="/vendor/marked.umd.js"></script>
+<script src="/vendor/purify.min.js"></script>
+<script src="/static/render.js"></script>
+<script src="/static/pets.js"></script>
+<script src="/static/chat.js"></script>
+</body>
+</html>

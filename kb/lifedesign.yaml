@@ -1,0 +1,302 @@
+meta:
+  updated: "2026-12-14"
+  notes:
+  - 依据 Stanford Life Design Lab 公开页面和《Designing Your Life》一书整理，是改编练习，不是官方课程材料。
+  - status 指名称和核心定义有没有出处：verified=官方页面或作者署名材料；secondary=只有读者摘录、大学讲义等二手来源；unverified=凭对原书的了解写的，没查到出处。核实只做到 2026-12 的搜索摘要，没有逐字对照原书。
+  - steps、prompts、例子和 mindsets 的 meaning 是本助手的概括与引导设计，不是书中原文；例子里的人物是虚构的。dysfunctional_beliefs 是意译，其中"先找到热情"一条书里讨论过，是否列为失调信念条目没确认。
+  - 机构只说"斯坦福大学人生设计实验室（Stanford Life Design Lab）"。它和 d.school 的关系、两位创始人现在是否仍亲自授课，都没核实，不要讲。
+  - 工具的 source 多是大学就业中心公开的工作表，可以给学生参考，但要说明不是作者官网。
+course:
+  name: Designing Your Life
+  facts:
+  - text: Designing Your Life 由 Stanford Life Design Lab 开设，现行课号 ENGR 104B，面向斯坦福大三、大四学生，用设计思维处理人生与职业规划。Bill Burnett 和 Dave Evans 是实验室联合创始人。
+    as_of: "2026-12"
+    status: verified
+    source: https://lifedesignlab.stanford.edu/dyl
+  - text: ME 104B 是旧课号（2015–16 学年课程目录如此），旧资料里常见。现在应写 ENGR 104B。
+    as_of: "2026-12"
+    status: verified
+    source: "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&q=ME+104B%3A+Designing+Your+Life&academicYear=20152016"
+  - text: 同一实验室另有面向大一、大二的 Designing Your Stanford（ENGR104S / EDUC118S），主旨是从大学经历中得到更多，而不是往里塞更多。
+    as_of: "2026-12"
+    status: verified
+    source: https://lifedesignlab.stanford.edu/dys
+  - text: 原书全名 Designing Your Life（副标题 How to Build a Well-Lived, Joyful Life），Bill Burnett、Dave Evans 著；英国版副标题不同。
+    as_of: "2026-12"
+    status: secondary
+    source: https://www.goodreads.com/notes/62036224-designing-your-life/27953665-max
+  - text: 中文版《斯坦福大学人生设计课》，周芳芳译，中信出版社 2017，ISBN 9787508677835，书目库 id 为 pl-dyl。
+    as_of: "2026-12"
+    status: secondary
+    source: https://book.douban.com/subject/27601926/
+  - text: 没核实、不要当确定事实讲的：原书出版年份（凭记忆为 2016）；续作 Designing Your Work Life、Designing Your New Work Life 的出版年份和中文版对应关系（线索：《设计你的工作和人生》，中信出版社 2021）；两位作者 2026 年似有新书 How to Live a Meaningful Life。
+    as_of: "2026-12"
+    status: unverified
+    source: null
+  - text: Life Design Lab 官方资源页列有延伸资源，其中有 CreativeLive 上两位作者主讲的在线课（是否免费没核实）。
+    as_of: "2026-12"
+    status: verified
+    source: https://lifedesignlab.stanford.edu/resources
+  - text: 两位作者在 TED Ideas 的文章 How to use design thinking to create a happier life for yourself 可免费阅读，适合入门。
+    as_of: "2026-12"
+    status: verified
+    source: https://ideas.ted.com/how-to-use-design-thinking-to-create-a-happier-life-for-yourself/
+  - text: Bill Burnett 的 TEDxStanford 演讲 Designing your life 网址没核实，让学生按标题搜索。designingyour.life 的工作表、Stanford Online 的 Designing Your Career 课程是否还在、是否免费，都没核实，不要给链接。
+    as_of: "2026-12"
+    status: unverified
+    source: null
+  attribution: 这个练习改编自斯坦福大学人生设计实验室（Stanford Life Design Lab）的 Bill Burnett 和 Dave Evans 开设的 Designing Your Life 课程（现行课号 ENGR 104B），内容依据其公开课程页面和同名书（中文版《斯坦福大学人生设计课》）。它是本助手按其方法做的改编练习，不是官方课程。
+mindsets:
+- id: curiosity
+  name: 保持好奇
+  en: Be curious (curiosity)
+  meaning: 对没接触过的方向先去看、去问，不急着下判断。
+  for_math_student: 别只问"这个方向好不好就业"。先去旁听一节统计或计算机的课，看自己会不会想接着听。
+  status: verified
+  source: https://ideas.ted.com/how-to-use-design-thinking-to-create-a-happier-life-for-yourself/
+- id: bias_to_action
+  name: 多尝试
+  en: Try stuff (bias to action)
+  meaning: 想不清楚的事靠动手试来弄清楚。先做个小的，边做边调整。
+  for_math_student: 纠结转不转码，不如先用两周做完一门入门编程课的作业，再看还想不想往下写。
+  status: verified
+  source: https://ideas.ted.com/how-to-use-design-thinking-to-create-a-happier-life-for-yourself/
+- id: reframing
+  name: 重新定义问题
+  en: Reframe problems (reframing)
+  meaning: 卡住时先检查问题本身问得对不对。换个问法，常常就有新出路。
+  for_math_student: 把"我该不该读研"换成"接下来三个月，做哪三件小事能判断我适不适合读研"。
+  status: verified
+  source: https://ideas.ted.com/how-to-use-design-thinking-to-create-a-happier-life-for-yourself/
+- id: awareness
+  name: 知道这是一个过程
+  en: Know it's a process (awareness)
+  meaning: 人生设计要反复试、反复改，会走弯路，会推翻旧想法。awareness 指意识到这一点，不死盯终点。
+  for_math_student: 大一定的方向到大三改掉很常见。每学期末回头看一次，改计划不算失败。
+  status: verified
+  source: https://ideas.ted.com/how-to-use-design-thinking-to-create-a-happier-life-for-yourself/
+- id: radical_collaboration
+  name: 寻求帮助
+  en: Ask for help (radical collaboration)
+  meaning: 不要一个人闷头想。好的想法和机会常常来自别人，开口问就行。
+  for_math_student: 找高两级的学长、任课老师、辅导员聊二十分钟，常常比自己搜一晚上有用。
+  status: verified
+  source: https://ideas.ted.com/how-to-use-design-thinking-to-create-a-happier-life-for-yourself/
+tools:
+- id: life_dashboard
+  name: 人生仪表盘
+  en: Health / Work / Play / Love Dashboard
+  purpose: 看清"我现在在哪"：健康、工作、娱乐、爱四块各标一个从空到满的位置。
+  when_to_use: 第一次聊规划、还不了解处境时；或学生说"最近很乱""很忙但不知道在忙什么"。
+  steps:
+  - 解释四个表（按学生处境）：健康=身体、睡眠、情绪；工作=学业、科研、兼职；娱乐=只因为好玩才做的事；爱=家人、朋友、恋人、集体。
+  - 每项先说两三句近况，再在"空—满"之间标位置，说"一半""快空了"就行。
+  - 看整体：哪项低得让他不舒服？没有"四项全满"的标准答案，考试周和假期本来就不同。
+  - 挑一项先调，定一件两周内能做完的小事。
+  - 存档，期中或期末再做一次对比。
+  prompts:
+  - 先不谈以后。最近两周，你的时间都花在哪了？
+  - 健康、学业、玩、和人的关系，哪块最让你不踏实？
+  - 学业这个表你标在哪？为什么不是更低？
+  - 上一次纯粹因为好玩做一件事，是什么时候？
+  math_student_example: 大二的小周：学业"七成"（跟得上，但只为绩点学），健康"三成"（熬夜、不运动），娱乐"快空了"，爱"一半"。她原以为问题是不够努力，做完发现该先动的是睡眠：十二点前睡，两周后看上课走神有没有变少。
+  output: 四格仪表盘卡片（位置 + 近况）和一件两周内要做的事，带日期。
+  status: verified
+  source: https://www.unomaha.edu/college-of-public-affairs-and-community-service/division-of-continuing-studies/courses/life-design-assessment-form.pdf
+- id: gravity_anchor_problems
+  name: 重力问题与锚问题
+  en: Gravity Problems / Anchor Problems
+  purpose: 分清"改不了的处境"和"能行动、只是卡在一种解法上的问题"。
+  when_to_use: 学生反复抱怨同一件事却没动作，或总说"必须""只能"。如"我们学校太差""我数学不够好，读不了研"。
+  steps:
+  - 让学生用一句话写下困扰他的"问题"。
+  - 问他能不能做点什么让它改变。完全不能的（出身学校、已出的成绩、大环境）是重力问题，是处境而不是问题。
+  - 重力问题：承认它是事实，改写成"在这个前提下我能做什么"。接受不等于放弃。
+  - 能行动却一直没进展的，可能是锚问题：把目标和某一种解法绑死了。问"我真正想要的是什么"，再想三种别的做法，挑最小的先试。
+  - 写下改写后的问题和下一步。
+  prompts:
+  - 这件事里，哪部分你完全动不了？哪部分还能动？
+  - 如果它三年内都不会变，你打算怎么办？
+  - 有没有人没走这条路，也到了差不多的地方？
+  - 卡住你的是目标本身，还是你认定的那一种做法？
+  math_student_example: 学生说"我数学不够好，读不了研"。大一数分 65 分已经发生，是重力；"读不了研"是推论，不是事实。能行动的问题是"后两学期把哪几门专业课学扎实"。而"必须保研到某名校，否则不读"是锚问题：想要的其实是继续学数学，路还有考研、换方向、申请境外硕士。
+  output: 两栏表：左"改不了的处境"，右"能行动的问题 + 下一步"。
+  status: secondary
+  source: https://www.iup.edu/career/files/professional_resources/life-design-resource-guide.pdf
+- id: workview_lifeview
+  name: 工作观与人生观（指南针）
+  en: Workview & Lifeview (Compass)
+  purpose: 写下对"工作为了什么""怎样算过得值"的看法，合起来当选择时的方向参照（书里叫指南针）。
+  when_to_use: 学生说"不知道自己想要什么""大家都读研，可我不知道为了什么读""感觉在为爸妈活"。
+  steps:
+  - 工作观：写一小段，回答工作（含学习、科研）为了什么，什么算好工作，钱、成长、对别人有用各占多重。写看法，不写"想做什么职业"。
+  - 人生观：再写一小段，回答什么让日子过得值，个人和家人、他人、社会是什么关系。
+  - 两段对照读：哪里互相支持，哪里打架？
+  - 再对照现在每天做的事：连得上吗？连不上的地方，就是可以动手设计的地方。
+  - 只追问，不评判。这是当前版本，以后可以重写。
+  prompts:
+  - 抛开"应该"，你觉得人为什么要工作？钱挣够了还做吗？
+  - 你见过谁的工作状态让你觉得"这样不错"？不错在哪？
+  - 对你来说，什么样的一天算没白过？
+  - 这两段话有没有互相打架的地方？
+  math_student_example: 小林的工作观写"能一直学难的东西、有人讨论"，人生观写"离父母近、收入稳定"。对照后发现，他纠结的"读博还是回家乡教书"就是这两段在打架。下一步不是比哪个更好，而是找两头都顾得上的方案。
+  output: 工作观、人生观两段短文，加"相合 / 冲突 / 与现状的差距"清单。
+  status: unverified
+  source: null
+- id: good_time_journal
+  name: 美好时光日志
+  en: Good Time Journal (with AEIOU)
+  purpose: 用记录代替猜测，找出哪些具体活动让你投入、给你精力，哪些在消耗你。
+  when_to_use: 学生说"不知道自己喜欢什么""对什么都提不起劲""学数学没感觉，也说不上喜欢别的"。
+  steps:
+  - 约定至少记一周，每天睡前五分钟。
+  - 每天列几件具体的事（"上抽象代数课""刷两道算法题"），各标投入度（低/中/高）和精力（做完更有劲记 +，被掏空记 −）。忘了时间的那几次标"心流"。
+  - 一周后回看：哪类事总是高投入？哪类事做得顺却很耗人？
+  - 对最突出的两三条用 AEIOU 追问：A 活动（具体在做什么）、E 环境（在哪）、I 互动（跟人还是跟纸笔、机器）、O 物品（用了什么）、U 人（还有谁在场）。
+  - 收成三句话："我在___时最投入""___最耗我""我想多试试___"。投入不等于擅长，这只是数据。
+  prompts:
+  - 今天哪件事做着做着忘了看手机？
+  - 哪件事做完你更累了，哪怕做得挺顺？
+  - 那次很投入，是因为内容、一起做的人，还是环境？
+  - 这周的记录里，哪一条让你自己都意外？
+  math_student_example: 小陈记了一周。抽象代数课：投入低、精力 −，但课后自己推通一个例子的半小时是心流；刷算法题：投入高、精力 +；带初二家教：投入高、精力 −。追问后发现，他投入的是"马上有反馈"和"一个人安静做"；抽象代数的问题在听不懂的大课，不在内容。
+  output: 一周能量记录表（日期 / 活动 / 投入度 / 精力 / 心流）和三句话总结。
+  status: unverified
+  source: null
+- id: mind_mapping
+  name: 思维导图发散
+  en: Mind Mapping
+  purpose: 只想得出一两个选项时，用自由联想拉出更多可能，再把不相干的词拼成新选项。
+  when_to_use: 学生说"除了考研想不出别的路""数学系不就是当老师或转码吗"。
+  steps:
+  - 挑一件让学生投入或带来心流的事，写在中间。
+  - 限时几分钟，围着它写想到的任何词，再围着新词往外写三四层。要快，不评判，不删。
+  - 在最外圈圈出三四个最吸引自己的词，硬拼成一个"可能的角色"，起个名字。不现实也没关系。
+  - 挑一两个角色放进奥德赛计划，或做成原型。
+  prompts:
+  - 看到这个词，你蹦出的第一个词是什么？别想，直接说。
+  - 最外圈里，哪三个词最让你想多看一眼？
+  - 如果有份工作同时包含这三样，它可能是什么？
+  math_student_example: 中心词"给人讲题"。往外写：讲题→画图→可视化→科普视频；讲题→初中生→耐心。圈出"可视化""科普视频""初中生"，拼成"做中学数学可视化课程的人"。可以放进奥德赛计划的方案三，也能马上做原型：录一个五分钟讲解视频。
+  output: 思维导图（缩进列表也行）和拼出的两三个"可能角色"。
+  status: unverified
+  source: null
+- id: odyssey_plans
+  name: 奥德赛计划
+  en: Odyssey Plans
+  purpose: 一次写出三个不同的五年方案，打破"只有一条正确的路"，并摆出每个方案要验证的问题。
+  when_to_use: 学生说"保研、考研、工作到底选哪个""只想得到一条路，走不通怎么办""要不要转方向"。
+  steps:
+  - 写三个未来五年的方案，三个都得是自己愿意过的，不是一真两陪衬。
+  - 方案一：现在正在走的路，或眼下最顺理成章的选项。
+  - 方案二：如果方案一这条路突然没了，你会做什么。
+  - 方案三：如果钱和面子（别人怎么看）都不是问题，你会做什么、过什么日子。
+  - 每个方案画五年时间线（也写生活里的事），起个短标题，写两三个"这个方案要回答的问题"。
+  - 每个方案标四个表：资源（时间、钱、能力、人脉）、喜欢程度、信心、一致性（方案自身说得通，也和自己相合）。前三项的解释按通行理解写，未逐字核实。
+  - 让学生把三个方案讲一遍。只追问，不急着选，留意他讲哪个最来劲。
+  prompts:
+  - 照现在这样走下去，五年后你大概在哪、在做什么？
+  - 假设明天这条路被堵死了，你会转去做什么？
+  - 不考虑钱，也不管别人怎么看，你想试试过哪种日子？
+  - 三个方案里，讲哪个时你最来劲？哪个最心虚？
+  math_student_example: 小张的三个方案。一《留在数学》：保研读基础数学，要回答"我受得了长期卡在一个问题上吗"。二《跨保计算机》：大二下补数据结构，大三进机器学习组，要回答"我是喜欢写代码，还是只觉得好就业"。三《去中学当老师》：考教师资格证，回家乡教数学，要回答"站一天讲台后我还有劲吗"。他发现讲方案三最来劲，方案一多半是惯性。
+  output: 三栏对比表（标题 / 五年时间线 / 要回答的问题 / 四个表）和每个方案的下一步。
+  status: verified
+  source: https://careerhub.ufl.edu/resources/life-design-odyssey-plan-guide/
+- id: prototyping
+  name: 原型（访谈与体验）
+  en: Prototyping (Life Design Interview / Prototype Experiences)
+  purpose: 投入几年之前，用聊一次、试一周这样的小实验验证方案里的假设。靠试，不靠空想和查帖子。
+  when_to_use: 学生说"想转码但不确定适不适合""不知道读博是什么样""查了很多帖子还是定不下来"。
+  steps:
+  - 把方案里最没把握的一点改成能检验的问题，如"我愿不愿意每天花大段时间读论文"。
+  - 原型对话（人生设计访谈）：找一个正在过那种日子的人（直博的学长、转码的校友、中学老师）聊二三十分钟。是听他的故事，不是求内推。可请辅导员、导师、学长介绍。
+  - 问经历，不问"我该怎么办"：怎么走到这一步的？一天怎么过？最喜欢和最烦的是什么？最后问"我还该找谁聊"。
+  - 原型体验：亲自试一小段，如旁听研究生课、参加讨论班、跟读一篇论文、做两周的小项目、去中学见习。挑两周内做得完、几乎不花钱的。
+  - 复盘：投入度和精力如何？哪个假设被推翻了？下一个原型是什么？
+  prompts:
+  - 这个方向里，你最没把握的一个假设是什么？
+  - 谁现在就在过你想象的那种日子？谁可能认识这样的人？
+  - 只有两周、几乎不花钱，你能做点什么先尝尝这条路？
+  - 聊完或试完，哪一点和你原来想的不一样？
+  math_student_example: 小王想跨保计算机，只学过 C 语言。原型对话：请辅导员介绍一位跨保成功的学姐，聊完才知道组里日常是读论文、跑实验、调参数，不是做算法题。原型体验：寒假三周跟公开课做完一个小项目。结果是写代码能进心流，调参让他烦，于是把目标从"做 AI"调成"偏算法和优化"。
+  output: 原型清单（假设 / 形式 / 找谁或做什么 / 截止日期 / 结果 / 下一步）和访谈提纲。
+  status: unverified
+  source: null
+- id: choosing
+  name: 做选择四步
+  en: Choosing (Gather / Narrow / Choose / Let Go and Move On)
+  purpose: 选项摆出来、也试过之后，帮学生做出选择并放下没选的，不再反复内耗。
+  when_to_use: 学生说"两条路选哪个""怕选错""选了又后悔"。选项还没摸清时，先用奥德赛计划和原型。
+  steps:
+  - 收集：把现有选项全列出来，包括"保持现状"。
+  - 缩小：选项太多反而选不动，划到只剩少数几个。划掉时心里一紧的，放回来。
+  - 选择：不只列利弊。让学生假装"已经选了 A"过一两天，留意情绪和身体反应，再换 B。
+  - 放手：选定后不再反复比较，把精力放在走好这条路。没有唯一正确的选择，只有好的选择方式。
+  - 决定由学生做，Agent 只帮他把过程走完整。
+  prompts:
+  - 现在桌面上有哪几个选项？包括"什么都不变"。
+  - 必须划掉一个的话，你先划哪个？舍不得吗？
+  - 假设今天已经定了选 A，明早醒来你是松口气，还是心里一沉？
+  - 一年后发现不合适的话，你还有哪些退路？
+  math_student_example: 小赵有本校保研资格，又是一所外校夏令营的优秀营员，纠结了三周。假装"已定本校"两天：安心，但有点闷；假装"已定外校"：紧张，但查导师论文时很兴奋。她选了外校，并写下放手清单：不再刷论坛比两校排名。
+  output: 选择记录卡（选项 → 留下的 → 理由和感受 → 最终选择 → 放手清单）。
+  status: unverified
+  source: null
+- id: failure_reframe
+  name: 失败重构
+  en: Failure Reframe (Failure Immunity)
+  purpose: 把一次失败从"证明我不行"变成能用的信息：分清失误、老毛病和真能学到东西的地方。
+  when_to_use: 学生说"我挂科了""竞赛没奖，白准备了""夏令营全拒""我是不是不适合学数学"。情绪很重时先听完再用。
+  steps:
+  - 记录：把失败写成具体事件（"高代期中 52 分"），不写评价（"我太差"）。
+  - 分类。失误：平时会、这次疏忽，认了就行。弱点：早就知道的老毛病，不一定改得掉，可以绕开或设防。成长机会：原因找得到、下次能做得不一样，精力放这里。
+  - 对成长机会问：关键出在哪？下次具体换什么做法？写下一条改动和复查日期。
+  - 提醒：一次结果不能给人下结论。人生是过程，不是一场定输赢的比赛。
+  prompts:
+  - 具体发生了什么？先只说事实，不说"我怎么这么差"。
+  - 哪些是平时会、这次疏忽的？哪些是早就知道的老毛病？
+  - 下个月重来一次、只改一件事，你改哪件？
+  math_student_example: 小吴数学竞赛初赛没获奖。记录：最后一道大题空着，一道计算题算错。分类：算错是失误；"考前只看题解不动手"是成长机会；"一紧张就乱"是弱点，用限时模拟设防。改动：每周限时做一套题并自己批改，四周后复查。
+  output: 失败记录表（事件 / 类别 / 学到什么 / 下次改动 / 复查日期）。
+  status: unverified
+  source: null
+- id: build_team
+  name: 组建团队
+  en: Build Your Team
+  purpose: 人生设计不是一个人闷头想出来的。帮学生盘点谁能支持他、给他反馈，并主动去找。
+  when_to_use: 学生说"没人可以商量""爸妈不懂，同学都在卷""不好意思去问老师"。
+  steps:
+  - 把身边的人分四类写下来。支持者：关心你、愿意听你说。参与者：和你一起做事的人。亲近的人：家人和好友，决定直接影响他们，要让他们知情，但他们未必客观。导师：比你走得远、愿意帮你理清想法。
+  - 找空缺：哪一类一个人都没有？
+  - 选少数几个人定期互相讲近况、讲方案、给反馈，可以是同样在纠结的同学。规矩：尊重、保密、不泼冷水。
+  - 找导师时多要"点拨"（帮你弄清自己怎么想），少要"建议"（换了我会怎么做）。
+  - 定下本周先联系谁、怎么开口。
+  prompts:
+  - 这件事你跟谁说过？说完感觉怎么样？
+  - 有没有哪位老师或学长，你觉得"能问问他就好了"？什么拦着你没去问？
+  - 家里人的意见里，哪些出于了解，哪些出于担心？
+  math_student_example: 小刘想读应用数学的博士，父母希望她考公。盘点后：支持者有室友，导师一栏是空的，父母是"亲近的人"，要沟通但不能只靠他们判断。行动：给概率论老师发邮件约二十分钟；和两位想读研的同学每两周互相讲一次进展。
+  output: 一张"我的团队"图（四类人各有谁、空缺在哪）和本周要联系的人。
+  status: unverified
+  source: null
+dysfunctional_beliefs:
+- {belief: "我的专业决定了我以后的职业", reframe: "专业只是起点，很多人后来做的事和专业并不对口", status: unverified, source: null}
+- {belief: "我现在就应该知道自己要去哪", reframe: "先弄清现在在哪；不必知道终点，但随时可以判断方向对不对", status: unverified, source: null}
+- {belief: "我得先找到自己的热情，才能开始", reframe: "热情常常是试过、做好之后才有的", status: unverified, source: null}
+- {belief: "我要想出最好的那个人生方案，再照着执行", reframe: "你身上有好几种都不错的人生，选一个先往前搭", status: unverified, source: null}
+- {belief: "把资料查全，方案自然就稳了", reframe: "查资料回答不了适不适合，要做原型去试", status: unverified, source: null}
+- {belief: "必须做出正确的选择才会幸福", reframe: "没有唯一正确的选择，只有好的选择方式", status: unverified, source: null}
+- {belief: "人生看结果，失败了就是失败者", reframe: "人生是过程；失败是可以学东西的材料", status: unverified, source: null}
+- {belief: "这是我自己的人生，得靠自己想清楚", reframe: "人生设计是和别人一起做的，开口找人帮忙", status: unverified, source: null}
+usage_rules:
+- 先问清处境再选工具：年级、眼下最困扰的一件事、已经试过什么。没问清之前不甩练习。
+- 一次只带一个工具，一次只问一个问题，等学生答完再往下。答得笼统就追问一个具体例子。
+- 工具怎么选：不了解现状用 life_dashboard；反复抱怨或总说"必须"用 gravity_anchor_problems；说不清图什么用 workview_lifeview；说不清喜欢什么用 good_time_journal；选项太少用 mind_mapping、odyssey_plans；有选项没把握用 prototyping；要定了用 choosing；受挫用 failure_reframe；没人商量用 build_team。
+- 不替学生做决定，不说"你应该保研"。可以摆事实、提问、指出他话里前后矛盾的地方。不评判他的价值观。
+- 把规划当成可以迭代的原型：任何方案都是当前版本，每学期可以重做，不追求一次定终身。
+- 提到课程内容时按 course.attribution 说明出处。不编造书中原话、页码、数字；unverified 的内容被问到细节时，如实说未核实。
+- 保研、考研、出国的政策、日期、名额不从本文件推断，查 pathways、competitions 知识库，或让学生看学校和官方通知。
+- 学生情绪很重时先听、先确认感受，再问要不要做练习。不讲大道理，不空泛鼓励。
+- 出现明显的心理危机信号（长期失眠、持续绝望、说到伤害自己或不想活）时，停下练习，认真回应，建议尽快联系学校心理咨询中心、辅导员或信任的人；有紧急危险就立刻找身边的人或拨打 120、110。这些工具不能代替心理咨询和治疗。
+- 做完按 output 存成带日期的 artifact，下次先回看再继续。

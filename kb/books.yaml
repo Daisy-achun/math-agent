@@ -1,0 +1,5037 @@
+meta:
+  updated: '2026-12-15'
+  notes:
+  - 收录标准：国内数学系普遍使用或公认优秀的中文教材，加上国际上公认的经典。tier 表示筛选等级：A 首选、B 优质备选、C 特定需求。
+  - level：1 入门（大一可读）、2 标准（本科主流）、3 进阶（学有余力、竞赛、考研）、4 高阶（高年级、研究生入门）。
+  - isbn_confidence：high / medium 表示版次与 ISBN 在 2026-12 通过网络搜索核实过（high = 两个独立来源一致，medium = 一个来源）；low 表示没有核实到，购买前请按书名、作者、出版社核对最新版。没有核实到的 ISBN 一律留空，不猜。多卷书只核实到部分册的，只列出核实到的那一册。
+  - free_url 只收作者或出版方提供的正版免费电子版；free_url_checked 为 false 表示链接来自公认的官方站点，但没有在本次核实中打开确认。
+subjects:
+- id: analysis
+  name: 数学分析
+  stage: 大一—大二上
+  guide: 主教材选一本读透（陈纪修 / 华师大 / 常庚哲，按基础选），不要三本并行；学完每一章配《数学分析习题课讲义》对应章节；第一学期末读《数学分析八讲》把主线串起来。觉得 ε-δ 完全进不去，先读 Abbott 或陶哲轩重建直觉。Rudin 和卓里奇是第二遍读物，不是入门书。
+- id: linear_algebra
+  name: 高等代数 / 线性代数
+  stage: 大一
+  guide: 应试和打基础跟学校教材（多数是北大版或丘维声）；同时看 Strang 的公开课建立几何图景；学完矩阵部分后读 Axler，把视角从“矩阵运算”换成“线性映射”。做题提高用丘维声《学习指导书》或复旦“白皮书”，二选一即可。
+- id: geometry
+  name: 解析几何
+  stage: 大一上
+  guide: 课时不多，跟学校教材即可。重点是把向量、二次曲面和高等代数里的二次型、正交变换联系起来。
+- id: proof
+  name: 证明入门与数学思维
+  stage: 入学前—大一上
+  guide: 高中到大学最大的断层是“读证明、写证明”。入学前后花两三周读 Velleman 或 Hammack 的前几章，收益非常高。《怎样解题》放在手边常翻。
+- id: algebra
+  name: 抽象代数
+  stage: 大二
+  guide: 入门求稳用 Fraleigh 或丘维声；标准路线用冯克勤或聂灵沼、丁石孙；想把代数和几何联系起来读 Artin。Dummit–Foote 当参考书和题库，不必通读。范畴语言的书（李文威、Aluffi）等学过一遍再看。
+- id: number_theory
+  name: 数论
+  stage: 大二—大三
+  guide: 初等数论入门用闵嗣鹤、严士健（薄）或潘承洞、潘承彪（全）。想走数论方向，学完抽象代数后读 Ireland–Rosen。
+- id: topology
+  name: 拓扑学
+  stage: 大二下—大三
+  guide: 点集拓扑用 Munkres 前四章或尤承业前几章，够用即可，不要在点集里陷太久；代数拓扑入门读 Hatcher 第 0–2 章。
+- id: real_analysis
+  name: 实变函数 / 实分析 / 傅里叶分析
+  stage: 大二下—大三
+  guide: 实变是多数人的第二道坎。先用邓东皋或 Stein 弄懂“为什么需要 Lebesgue 积分”，再用周民强练题。Stein 的《傅里叶分析导论》可以在数分学完后就读，是很好的过渡。Folland 留到准备读研时。
+- id: complex_analysis
+  name: 复变函数
+  stage: 大二
+  guide: 主教材史济怀或钟玉泉；觉得只是在算留数、没有图像感，配 Needham 的《复分析：可视化方法》。想深入读 Ahlfors 或 Stein 第二卷。
+- id: functional_analysis
+  name: 泛函分析
+  stage: 大三
+  guide: 没学过测度论也能读 Kreyszig 入门；标准路线是张恭庆、林源渠上册。Conway 属于研究生教材。
+- id: diff_geometry
+  name: 微分几何与流形
+  stage: 大三
+  guide: 曲线曲面论用 do Carmo 或陈维桓；之后读 Tu 的《An Introduction to Manifolds》进入流形，Lee 作为参考。
+- id: ode
+  name: 常微分方程
+  stage: 大二
+  guide: 丁同仁、李承治或王高雄学解法和基本理论；学完后读 Arnold，体会相空间和向量场的几何观点。
+- id: pde
+  name: 偏微分方程 / 数学物理方程
+  stage: 大三
+  guide: 本科阶段谷超豪等《数学物理方程》或 Strauss 即可；Evans 是研究生阶段的标准教材，本科读前两章加第五章已足够有收获。
+- id: probability
+  name: 概率论
+  stage: 大二
+  guide: 数学系课程用李贤平或茆诗松；直觉不够配 Blitzstein（Stat 110）或 Ross 的例题。测度论概率（Durrett、程士宏）放在学过实变之后。
+- id: stochastic
+  name: 随机过程
+  stage: 大三
+  guide: 应用取向读 Ross；数学系课程用钱敏平、龚光鲁等《应用随机过程》。金融方向之后接 Shreve。
+- id: statistics
+  name: 数理统计与应用统计
+  stage: 大二下—大三
+  guide: 陈希孺的两本书讲思想讲得最好；课程教材常用茆诗松或韦来生；想对接北美课程读 Casella–Berger。应用方向（回归、多元、时间序列）以动手做数据为主，书只是参考。
+- id: numerical
+  name: 数值分析与科学计算
+  stage: 大二下—大三
+  guide: 课程用李庆扬等《数值分析》；数值线性代数读 Trefethen–Bau（薄而深）或徐树方等。一定要自己写代码把算法跑一遍。
+- id: optimization
+  name: 最优化与运筹学
+  stage: 大三
+  guide: 文再文等《最优化：建模、算法与理论》是目前最合适的中文教材；Boyd 的《凸优化》读前五章打基础；运筹学入门用清华版《运筹学》。
+- id: discrete
+  name: 组合数学与离散数学
+  stage: 大二—大三
+  guide: 组合数学用 Brualdi；《具体数学》适合喜欢求和、递推、生成函数的同学，对算法方向很有用。
+- id: modeling
+  name: 数学建模与工具
+  stage: 大一下—大二
+  guide: 姜启源《数学模型》看思想，司守奎的书当算法手册查；LaTeX 和 Python/Matlab 要在比赛前就用熟。建模书不用通读，最有效的学法是精读两三篇往年优秀论文再自己完整做一题。
+- id: cs
+  name: 编程、数据结构与算法
+  stage: 大一起
+  guide: 先用一门语言把程序写起来（Python 或 C++），再学数据结构与算法（邓俊辉或 Sedgewick）；打算法竞赛用刘汝佳或罗勇军的书配合在线题库；想转计算机，CSAPP 是绕不开的系统入门。
+- id: ml
+  name: 机器学习
+  stage: 大二下—大三
+  guide: 先读 ISLR 和周志华《机器学习》建立全貌，同时用《动手学深度学习》写代码；数学系的优势在理论：李航《统计学习方法》、MML、之后 PRML 或 ESL 选一本深入。
+- id: finance
+  name: 金融、量化与经济学
+  stage: 大二下—大三
+  guide: 衍生品入门读 Hull；数学系优势在随机分析（Shreve）；面试准备用“绿皮书”和 Heard on the Street。经济学基础按需补。
+- id: culture
+  name: 数学文化与数学家的成长
+  stage: 随时
+  guide: 这些书不是用来“学会”什么的，而是让你知道数学的全貌、数学家怎么想问题、这条路走下去是什么样。迷茫的时候读最有用。
+- id: study_method
+  name: 学习方法
+  stage: 大一
+  guide: 读一本就够，关键是照着做：主动回忆、间隔重复、限时专注。推荐从《学习之道》或《认知天性》开始。
+- id: planning
+  name: 人生与职业规划
+  stage: 随时
+  guide: 《斯坦福大学人生设计课》配合本助手的规划练习一起用；其余几本各提供一个看问题的角度，不必都读。
+packs:
+- id: freshman
+  name: 大一入学书单
+  goals:
+  - undecided
+  for_whom: 刚入学或即将入学的数学系新生
+  how: 不要一次全买。先定数分和高代各一本主教材（优先跟学校指定教材），再加一本证明入门和一本学习方法书。
+  items:
+  - id: ma-chenjixiu
+    role: 数学分析主教材（学校教材讲得不细时用它）
+  - id: ma-abbott
+    role: 被 ε-δ 卡住时重建直觉
+  - id: la-qiuweisheng
+    role: 高等代数主教材（或跟学校用北大版）
+  - id: la-strang
+    role: 配公开课建立线性代数的几何图景
+  - id: pf-velleman
+    role: 入学前后读前四章，学会读证明、写证明
+  - id: pf-polya
+    role: 做题卡住时翻
+  - id: lm-oakley
+    role: 学习方法，一个周末读完
+  - id: cu-stewart-letters
+    role: 了解数学系这四年会遇到什么
+- id: analysis_ladder
+  name: 数学分析进阶路线
+  goals:
+  - math_academia
+  for_whom: 想把分析学扎实、打算读研或走学术路线的同学
+  how: 按顺序读，每一步都以“能独立做出大部分习题”为准再往下走。
+  items:
+  - id: ma-chenjixiu
+    role: 第一遍：建立完整体系
+  - id: ma-xiehuimin
+    role: 同步或稍后：方法与难题
+  - id: ma-khinchin
+    role: 第一遍结束：梳理思想
+  - id: ma-rudin
+    role: 第二遍：度量空间语言下重学
+  - id: fr-stein
+    role: 过渡到现代分析
+  - id: ma-zorich
+    role: 流形上的微积分与高观点
+- id: cmc_math
+  name: 全国大学生数学竞赛（数学专业类）备赛
+  goals:
+  - math_academia
+  for_whom: 准备参加数学竞赛数学专业类的大一、大二学生
+  how: 竞赛题以数学分析和高等代数为主，解析几何占比较小。先把两门课的习题课讲义做扎实，再刷历年真题，按真题暴露的弱项回头补。
+  items:
+  - id: ma-xiehuimin
+    role: 数学分析主力题源
+  - id: ma-peiliwen
+    role: 按专题查漏补缺
+  - id: la-xie-whitebook
+    role: 高等代数专题方法
+  - id: la-qiu-guide
+    role: 高等代数题库（与白皮书二选一）
+  - id: ag-qiuweisheng
+    role: 解析几何复习
+  - id: ma-wanglin
+    role: 反例积累
+- id: kaoyan_math
+  name: 数学专业考研（数学分析 + 高等代数）
+  goals:
+  - math_academia
+  - teacher
+  for_whom: 报考数学类专业、专业课考数学分析和高等代数的同学
+  how: 先确认目标院校的指定参考书和近年真题风格，再定主教材；下面是多数院校通用的组合。
+  items:
+  - id: ma-huashida
+    role: 数学分析教材（多数院校指定）
+  - id: la-beida
+    role: 高等代数教材（多数院校指定）
+  - id: ma-peiliwen
+    role: 数学分析专题提高
+  - id: ma-xiehuimin
+    role: 数学分析难题与方法
+  - id: la-xie-whitebook
+    role: 高等代数专题提高
+  - id: la-qiu-guide
+    role: 高等代数题库
+- id: modeling
+  name: 数学建模竞赛入门
+  goals:
+  - stat_ds
+  - cross_cs
+  - job_direct
+  for_whom: 准备参加国赛、美赛等建模竞赛的队伍
+  how: 三人分工（建模、编程、写作）各取所需，不必人人读完。最重要的是赛前完整模拟一次。
+  items:
+  - id: mm-jiangqiyuan
+    role: 建模思想入门
+  - id: mm-sishoukui-py
+    role: 算法手册（Python 版；用 Matlab 的换《数学建模算法与应用》）
+  - id: mm-pydata
+    role: 数据处理
+  - id: mm-latex
+    role: 论文排版
+  - id: mm-mcm-writing
+    role: 美赛论文写作
+  - id: st-islr
+    role: 数据类题目的统计学习方法
+  - id: or-yunchouxue
+    role: 规划、图论、排队论等运筹模型
+- id: cross_cs
+  name: 数学系转计算机的基础书单
+  goals:
+  - cross_cs
+  for_whom: 打算跨保、跨考计算机或转码就业的同学
+  how: 顺序很重要：先会写程序，再学数据结构与算法，然后补系统基础。每本书都要配合写代码和做题，不能只读。
+  items:
+  - id: cs-python-crash
+    role: 第一门语言（也可以直接学 C++）
+  - id: cs-dengjunhui
+    role: 数据结构（配在线课程）
+  - id: cs-sedgewick
+    role: 算法（配公开课）
+  - id: cs-luoyongjun
+    role: 准备机试和算法竞赛
+  - id: cs-csapp
+    role: 计算机系统基础
+  - id: cb-concrete
+    role: 发挥数学优势：算法分析的数学
+  - id: cs-clrs
+    role: 算法参考书
+- id: ml_ds
+  name: 机器学习与数据科学
+  goals:
+  - cross_cs
+  - stat_ds
+  for_whom: 想做机器学习、数据科学方向的数学系学生
+  how: 数学系的优势是理论，但短板常在工程。读书的同时一定要做项目或打一次数据竞赛。
+  items:
+  - id: la-strang
+    role: 线性代数的应用视角
+  - id: pr-blitzstein
+    role: 概率直觉
+  - id: st-islr
+    role: 统计学习入门
+  - id: ml-zhouzhihua
+    role: 机器学习全貌
+  - id: ml-d2l
+    role: 深度学习动手
+  - id: ml-lihang
+    role: 经典算法推导
+  - id: op-boyd
+    role: 凸优化
+  - id: ml-prml
+    role: 进阶二选一（另一本是 ESL）
+- id: quant
+  name: 量化与金融工程
+  goals:
+  - quant_finance
+  for_whom: 想去量化、金融工程方向的数学系学生
+  how: 概率与随机过程是地基，编程是门槛，面试题集留到投实习前两三个月集中做。
+  items:
+  - id: pr-blitzstein
+    role: 概率直觉与面试基础
+  - id: sp-ross
+    role: 随机过程入门
+  - id: fin-hull
+    role: 衍生品
+  - id: fin-xugao
+    role: 金融理论主线
+  - id: st-timeseries
+    role: 时间序列入门
+  - id: fin-shreve
+    role: 随机分析（读研或深入）
+  - id: fin-greenbook
+    role: 面试题集
+  - id: cs-python-crash
+    role: 编程起步
+- id: stat
+  name: 统计方向
+  goals:
+  - stat_ds
+  for_whom: 想读统计、生物统计、数据科学的同学
+  how: 理论（概率、数理统计）和应用（回归、多元、时间序列加上动手做数据）两条线并行。
+  items:
+  - id: pr-maoshisong
+    role: 概率统计基础
+  - id: st-chenxiru-intro
+    role: 统计思想
+  - id: st-weilaisheng
+    role: 数理统计
+  - id: st-casella
+    role: 对接北美课程
+  - id: st-regression
+    role: 回归分析
+  - id: st-islr
+    role: 统计学习
+  - id: mm-pydata
+    role: 数据处理工具
+- id: abroad_math
+  name: 出国读数学的英文经典路线
+  goals:
+  - abroad
+  - math_academia
+  for_whom: 打算申请海外数学硕士、博士的同学
+  how: 这些书是北美本科高年级到研究生一年级的通用语言。每个方向精读一本并做习题，比泛读很多本有用；申请面试和资格考试都以它们为基准。
+  items:
+  - id: ma-rudin
+    role: 分析
+  - id: la-axler
+    role: 线性代数
+  - id: aa-dummit
+    role: 代数（参考与题库）
+  - id: tp-munkres
+    role: 点集拓扑
+  - id: ra-stein
+    role: 实分析
+  - id: ca-ahlfors
+    role: 复分析
+  - id: dg-docarmo
+    role: 微分几何
+  - id: dg-tu
+    role: 流形
+- id: teacher
+  name: 想当中学数学老师
+  goals:
+  - teacher
+  for_whom: 打算毕业后去中学任教的同学
+  how: 除了把大学数学学扎实，更重要的是能“把数学讲明白”：多读讲思想和历史的书，积累高观点下看中学数学的例子。
+  items:
+  - id: pf-polya
+    role: 解题教学的经典
+  - id: cu-courant
+    role: 高观点下的初等数学
+  - id: cu-kline
+    role: 数学史与思想
+  - id: nt-min
+    role: 初等数论
+  - id: ag-lvlingen
+    role: 解析几何
+  - id: ma-huashida
+    role: 数学分析（教师招聘和考研常用）
+- id: mindset
+  name: 学习方法与规划
+  goals:
+  - undecided
+  for_whom: 学得吃力、效率低，或者对未来迷茫的同学
+  how: 方法类的书读一本就够，读完挑两三条立刻照做，坚持四周再看效果。
+  items:
+  - id: lm-oakley
+    role: 怎样学数学类课程
+  - id: lm-makeitstick
+    role: 记得牢的科学方法
+  - id: lm-deepwork
+    role: 专注
+  - id: pl-dyl
+    role: 人生设计课
+  - id: pl-sogood
+    role: 关于“热爱”的另一种看法
+  - id: cu-stewart-letters
+    role: 数学学生的成长
+books:
+- id: ma-chenjixiu
+  title: 数学分析（第三版）
+  authors:
+  - 陈纪修
+  - 於崇华
+  - 金路
+  publisher: 高等教育出版社
+  edition: 第三版
+  year: 2019
+  lang: zh
+  subject: analysis
+  type: 教材
+  level: 2
+  tier: A
+  why: 复旦教材，讲解细致、例题多，是国内最适合自学的数学分析教材之一；网上有作者本人的授课录像可配合看
+  best_for: 大一新生首选主教材；学校指定教材太薄或太跳时拿它当主线
+  volumes:
+  - label: 上册
+    isbn13: '9787040515718'
+    year: 2019
+  - label: 下册
+    isbn13: '9787040516302'
+    year: 2019
+  isbn_confidence: high
+  edition_note: 上册 ISBN 来自电商/图书馆记录（图书馆条目未标册次，按价格与书号对应判断）；下册 ISBN 另见某高校教材选用表
+  sources:
+  - https://product.suning.com/0071615541/12447457734.html
+  - https://libwechat.ctbu.edu.cn/mobile/opac/book/4929510
+- id: ma-changgengzhe
+  title: 数学分析教程（第3版）
+  authors:
+  - 常庚哲
+  - 史济怀
+  publisher: 中国科学技术大学出版社
+  edition: 第3版
+  year: 2012
+  lang: zh
+  subject: analysis
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 中科大教材，起点高、习题有分量，单变量部分处理得很漂亮
+  best_for: 基础好、想学得更深的同学；备战数学竞赛
+  caution: 习题偏难且无答案，初学不要硬啃
+  volumes:
+  - label: 上册
+    year: 2012
+  - label: 下册
+  isbn_confidence: low
+  sources:
+  - https://www.goodreads.com/work/editions/77236921
+- id: ma-huashida
+  title: 数学分析（第五版）
+  authors:
+  - 华东师范大学数学科学学院
+  publisher: 高等教育出版社
+  edition: 第五版
+  year: 2019
+  lang: zh
+  subject: analysis
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - teacher
+  why: 国内使用最广的数学分析教材，体系标准、难度适中，很多院校考研指定它
+  best_for: 普通院校打基础；数学专业考研的标准参考
+  caution: 讲解比较平，学有余力要配更深的书
+  volumes:
+  - label: 上册
+    isbn13: '9787040506945'
+    year: 2019
+  - label: 下册
+    isbn13: '9787040513233'
+    year: 2019
+  isbn_confidence: medium
+  sources:
+  - https://www.hep.com.cn/book/show/ea339e02-090c-4991-9586-609a53a31ef9
+  - https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5c4752bbf18f967ee7f37de4
+  - https://book.douban.com/subject/33479173/
+  - https://item.jd.com/13670378.html
+  edition_note: 上册：高教社官网与豆瓣/京东/当当一致（单看上册可算 high）。下册只在高教社自己的两个站点看到，没有第二个独立来源，所以整体标 medium。两册均 2019-05 出版。
+- id: ma-zhangzhusheng
+  title: 数学分析新讲（重排本）
+  authors:
+  - 张筑生
+  publisher: 北京大学出版社
+  edition: 重排本
+  lang: zh
+  subject: analysis
+  type: 教材
+  level: 2
+  tier: B
+  why: 北大讲义整理而成，文笔流畅、推导自然，读起来像在听课
+  best_for: 喜欢“讲道理”风格、以自学为主的同学
+  caution: 习题偏少，需要另配习题书
+  volumes:
+  - label: 第一册
+  - label: 第二册
+  - label: 第三册
+  isbn_confidence: low
+- id: ma-zorich
+  title: 数学分析（第7版）
+  authors:
+  - B.A.卓里奇
+  translators:
+  - 李植
+  publisher: 高等教育出版社
+  edition: 第7版
+  year: 2019
+  lang: zh
+  subject: analysis
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 观点现代：很早引入拓扑语言、微分形式和流形上的积分，与后续课程衔接紧密
+  best_for: 基础扎实、打算走数学学术路线的同学，作为第二遍读物
+  caution: 抽象度高，不建议第一遍学数分时当主教材
+  search: 数学分析 卓里奇 高等教育出版社
+  volumes:
+  - label: 第一卷
+    isbn13: '9787040287554'
+    year: 2019
+  - label: 第二卷
+  isbn_confidence: medium
+  edition_note: 第一卷 ISBN 来自豆瓣（2019-02，俄罗斯数学教材选译）；旧译第4版第一卷（蒋铎等译，2006）ISBN 9787040183023 已不是最新版
+  sources:
+  - https://book.douban.com/subject/30459098/
+- id: ma-rudin
+  title: 数学分析原理（原书第3版）
+  authors:
+  - Walter Rudin
+  translators:
+  - 赵慈庚
+  - 蒋铎
+  publisher: 机械工业出版社
+  edition: 原书第3版
+  lang: zh
+  subject: analysis
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 俗称 Baby Rudin：在度量空间语言下重建分析，证明极简，是读研和出国的通用语言
+  best_for: 学完一遍数分后重学；准备读研、出国的同学
+  caution: 几乎不讲动机，不适合零基础初学
+  search: 数学分析原理 Rudin 机械工业出版社
+  volumes:
+  - label: 英文影印版（典藏版）
+    isbn13: '9787111619543'
+    year: 2018
+  - label: 英文原版
+    isbn13: '9780070856134'
+  original:
+    title: Principles of Mathematical Analysis
+    author: Walter Rudin
+    publisher: McGraw-Hill
+    edition: 3rd
+    year: 1976
+    isbn13: '9780070856134'
+  isbn_confidence: medium
+  edition_note: 原版 McGraw-Hill 第3版 ISBN 9780070856134
+  sources:
+  - https://m.bookschina.com/8048923.htm
+  - https://www.tenlong.com.tw/products/9780070856134
+- id: ma-tao
+  title: 陶哲轩实分析（第3版）
+  authors:
+  - 陶哲轩
+  translators:
+  - 李馨
+  publisher: 人民邮电出版社
+  edition: 第3版
+  year: 2018
+  lang: zh
+  subject: analysis
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - math_academia
+  why: 从自然数公理出发一步步构造实数，逻辑链条完整，特别适合培养“严格”的习惯
+  best_for: 想弄懂“为什么要这样定义”的大一新生
+  caution: 节奏慢、计算技巧少，应试需要另补
+  search: 陶哲轩实分析 人民邮电出版社
+  isbn_confidence: low
+  sources:
+  - https://book.douban.com/subject/33389996/
+- id: ma-abbott
+  title: Understanding Analysis (2nd ed.)
+  authors:
+  - Stephen Abbott
+  publisher: Springer
+  edition: 2nd
+  year: 2015
+  lang: en
+  subject: analysis
+  type: 教材
+  level: 1
+  tier: A
+  goals:
+  - abroad
+  why: 每章从一个具体问题出发，讲清“为什么需要这个定理”，是最友好的英文分析入门书
+  best_for: 被 ε-δ 劝退、想重建直觉的同学；想练英文数学阅读
+  caution: 只覆盖一元分析；目前未见大陆影印版或中译本，需买原版
+  search: Understanding Analysis Abbott
+  volumes:
+  - label: 英文原版
+    isbn13: '9781493927111'
+    year: 2015
+  original:
+    title: Understanding Analysis
+    author: Stephen Abbott
+    publisher: Springer
+    edition: 2nd
+    year: 2015
+    isbn13: '9781493927111'
+  isbn_confidence: medium
+  edition_note: Springer 2015 第2版，精装/平装 ISBN 9781493927111（另有 Softcover reprint 9781493950263，2016；电子书 9781493927128）
+  sources:
+  - https://link.springer.com/978-1-4939-2712-8
+  - https://www.abebooks.com/9781493950263/Understanding-Analysis-Abbott-Stephen-1493950266/plp
+- id: ma-fichtenholz
+  title: 微积分学教程（第8版）
+  authors:
+  - Г.М.菲赫金哥尔茨
+  publisher: 高等教育出版社
+  edition: 第8版（待确认）
+  year: 2006
+  lang: zh
+  subject: analysis
+  type: 参考
+  level: 3
+  tier: B
+  why: 例题与技巧的百科全书，三卷本，几乎任何一类积分、级数都能查到处理方法
+  best_for: 当工具书查阅；想积累计算技巧
+  caution: 篇幅巨大，不要通读
+  search: 微积分学教程 菲赫金哥尔茨 高等教育出版社
+  volumes:
+  - label: 第一卷
+    isbn13: '9787040183030'
+    year: 2006
+  - label: 第二卷
+  - label: 第三卷
+  isbn_confidence: low
+  sources:
+  - https://book.douban.com/subject/1707158/
+- id: ma-xiehuimin
+  title: 数学分析习题课讲义（第2版）
+  authors:
+  - 谢惠民
+  - 恽自求
+  - 易法槐
+  - 钱定边
+  publisher: 高等教育出版社
+  edition: 第2版
+  lang: zh
+  subject: analysis
+  type: 习题
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 国内口碑最好的数学分析习题课教材，重方法总结和一题多解
+  best_for: 学完一遍后提高；数学专业考研、数学竞赛
+  caution: 难度明显高于教材课后题，按章节配合主教材做
+  volumes:
+  - label: 上册
+  - label: 下册
+  isbn_confidence: low
+  sources:
+  - https://www.jd.com/jxinfo/eacf4ae71765968b.html
+- id: ma-peiliwen
+  title: 数学分析中的典型问题与方法（第3版）
+  authors:
+  - 裴礼文
+  publisher: 高等教育出版社
+  edition: 第3版
+  lang: zh
+  subject: analysis
+  type: 习题
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 按专题整理典型问题与方法，数学专业考研几乎人手一本
+  best_for: 考研数学分析、数学竞赛冲刺
+  caution: 题量巨大，要挑着做；不适合初学同步
+  isbn_confidence: high
+  volumes:
+  - label: 第3版
+    isbn13: '9787040511512'
+    year: 2021
+  edition_note: 高教社官网、豆瓣、京东一致，2021-01 出版；库里年份可补 2021。
+  sources:
+  - https://www.hep.com.cn/book/show/994fdd92-deaf-474e-8f0e-43c68dd64834
+  - https://book.douban.com/subject/35339701/
+  - https://item.jd.com/13092604.html
+  year: 2021
+- id: ma-demidovich
+  title: 数学分析习题集
+  authors:
+  - Б.П.吉米多维奇
+  translators:
+  - 李荣涷
+  - 李植
+  publisher: 高等教育出版社
+  edition: 根据2010年俄文版翻译
+  lang: zh
+  subject: analysis
+  type: 习题
+  level: 2
+  tier: B
+  why: 四千多道题的传统题库，计算训练充足
+  best_for: 计算不熟练、需要大量练手的阶段
+  caution: 以计算为主，每类题做十几道即可，不要全刷
+  search: 吉米多维奇 数学分析习题集 高等教育出版社
+  isbn_confidence: low
+- id: ma-meijiaqiang
+  title: 数学分析（第二版）
+  authors:
+  - 梅加强
+  publisher: 高等教育出版社
+  edition: 第二版
+  lang: zh
+  subject: analysis
+  type: 教材
+  level: 3
+  tier: B
+  goals:
+  - math_academia
+  why: 南京大学讲义，内容紧凑现代，较早引入微分形式与一般的 Stokes 公式
+  best_for: 基础好、想要一本现代风格中文教材的同学
+  caution: 篇幅紧，例题不多
+  isbn_confidence: low
+- id: ma-chentianquan
+  title: 数学分析讲义
+  authors:
+  - 陈天权
+  publisher: 北京大学出版社
+  lang: zh
+  subject: analysis
+  type: 教材
+  level: 4
+  tier: C
+  goals:
+  - math_academia
+  why: 清华讲义，观点很高，把流形、测度、复分析初步都纳入数学分析
+  best_for: 学完数分后想从更高观点重新梳理
+  caution: 相当难，不适合初学
+  volumes:
+  - label: 第一册
+  - label: 第二册
+  - label: 第三册
+  isbn_confidence: low
+- id: ma-khinchin
+  title: 数学分析八讲（修订版）
+  authors:
+  - А.Я.辛钦
+  translators:
+  - 王会林
+  - 齐民友
+  publisher: 人民邮电出版社
+  edition: 修订版（第2版）
+  year: 2015
+  lang: zh
+  subject: analysis
+  type: 读物
+  level: 2
+  tier: A
+  why: 八讲讲透数学分析的核心思想，薄而深
+  best_for: 学完一学期后“只会算、不懂为什么”的同学；期末或考研前梳理主线
+  volumes:
+  - isbn13: '9787115397478'
+    year: 2015
+  isbn_confidence: medium
+  edition_note: 2015-08 修订版 ISBN 来自苏宁易购页面，未与出版社核对；2010 年初版 ISBN 为 9787115226914（豆瓣 subject 4825571）
+  sources:
+  - https://product.suning.com/0071600121/138362705.html
+  - https://book.douban.com/subject/4825571/
+- id: ma-wanglin
+  title: 数学分析中的问题和反例
+  authors:
+  - 汪林
+  publisher: 高等教育出版社
+  lang: zh
+  subject: analysis
+  type: 参考
+  level: 3
+  tier: B
+  why: 系统收集反例，帮你搞清楚定理的每个条件为什么不能去掉
+  best_for: 学到“条件能否减弱”这类问题时查阅；准备面试和竞赛
+  isbn_confidence: high
+  volumes:
+  - label: 全一册
+    isbn13: '9787040439137'
+    year: 2015
+  edition_note: 高教社官网与豆瓣一致，2015-11。
+  sources:
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=59ceeb04ba9eb884cf81f820
+  - https://book.douban.com/subject/26694003/
+  edition: 第1版（现代数学基础）
+  year: 2015
+- id: ma-qiminyou
+  title: 重温微积分
+  authors:
+  - 齐民友
+  publisher: 高等教育出版社
+  lang: zh
+  subject: analysis
+  type: 读物
+  level: 4
+  tier: B
+  goals:
+  - math_academia
+  why: 从高观点回看微积分，把它和物理、流形、现代分析连起来
+  best_for: 高年级回头重看微积分；想了解分析学全貌
+  caution: 需要一定的后续课程基础
+  isbn_confidence: low
+- id: la-beida
+  title: 高等代数（第五版）
+  authors:
+  - 北京大学数学系前代数小组
+  - 王萼芳
+  - 石生明
+  publisher: 高等教育出版社
+  edition: 第五版
+  year: 2019
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - teacher
+  why: 国内最通用的高等代数教材，体系标准，很多院校考研指定它
+  best_for: 普通院校打基础；数学专业考研
+  caution: 从多项式、行列式讲起，几何直观少，建议配一本讲线性映射观点的书
+  search: 高等代数 北京大学数学系 王萼芳 石生明 高等教育出版社
+  isbn_confidence: high
+  sources:
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5bc22d0ef18f967ee7f37820
+  - https://book.douban.com/subject/34438739/
+  volumes:
+  - label: 第五版
+    isbn13: '9787040507331'
+    year: 2019
+  edition_note: 高教社官网与豆瓣一致，2019-05。配套《辅导与习题解答》是 9787040525878，不要混。
+- id: la-qiuweisheng
+  title: 高等代数（第二版）上册、下册
+  authors:
+  - 丘维声
+  publisher: 清华大学出版社
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 2
+  tier: A
+  why: 讲解极细、例题极多，反复强调“为什么这样想”，自学友好；网上有作者授课录像
+  best_for: 以自学为主、想把高代学扎实的同学
+  caution: 篇幅很大，不要求全读
+  search: 高等代数 丘维声 清华大学出版社
+  volumes:
+  - label: 上册
+    isbn13: '9787302487630'
+    year: 2019
+  - label: 下册
+    isbn13: '9787302495130'
+    year: 2019
+  isbn_confidence: medium
+  sources:
+  - http://www.tup.tsinghua.edu.cn/bookscenter/book_07292401.html
+  - http://www.tup.tsinghua.edu.cn/booksCenter/book_07292501.html
+  edition_note: 仅清华社官网一个来源：第二版上册 2019-06、下册 2019-12。库里版次为空，应填第二版。2010 年第一版为上册 9787302225188、下册 9787302237594。
+  edition: 第二版
+  year: 2019
+- id: la-qiu-guide
+  title: 高等代数学习指导书（第二版）上册、下册
+  authors:
+  - 丘维声
+  publisher: 清华大学出版社
+  edition: 第二版
+  lang: zh
+  subject: linear_algebra
+  type: 习题
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 每节有内容精华、典型例题和习题，解答详细，题目覆盖面广
+  best_for: 配合任何高代教材做题提高；考研、数学竞赛
+  caution: 题量很大，挑典型题做
+  search: 高等代数学习指导书 丘维声 清华大学出版社
+  volumes:
+  - label: 上册
+    isbn13: '9787302483670'
+    year: 2017
+  isbn_confidence: medium
+  edition_note: 仅上册查到：清华社官网标明第二版上册、2017-12 出版。下册（第二版）的 ISBN 没查到，volumes 里故意缺下册，入库时下册 ISBN 须留空。
+  sources:
+  - http://www.tup.tsinghua.edu.cn/booksCenter/book_05702701.html
+  year: 2017
+- id: la-lijiongsheng
+  title: 线性代数
+  authors:
+  - 李炯生
+  - 查建国
+  - 王新茂
+  publisher: 中国科学技术大学出版社
+  edition: 第2版
+  year: 2010
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 中科大教材，以线性空间和线性映射为主线，观点高、习题难度大
+  best_for: 基础好、想学得深的同学；数学竞赛
+  caution: 习题难，初学者容易受挫，可只读正文
+  search: 线性代数 李炯生 查建国 中国科学技术大学出版社
+  isbn_confidence: low
+- id: la-xieqihong
+  title: 高等代数学（第四版）
+  authors:
+  - 谢启鸿
+  - 姚慕生
+  - 吴泉水
+  publisher: 复旦大学出版社
+  edition: 第四版
+  year: 2022
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 2
+  tier: A
+  why: 复旦教材，简洁清晰；主讲教师谢启鸿在网上公开了完整的课程视频和教学博客
+  best_for: 想跟一整套课程资源系统学习的同学
+  search: 高等代数学 姚慕生 吴泉水 谢启鸿 复旦大学出版社
+  isbn_confidence: low
+- id: la-xie-whitebook
+  title: 高等代数（第四版）学习方法指导书（俗称白皮书）
+  authors:
+  - 谢启鸿
+  - 姚慕生
+  publisher: 复旦大学出版社
+  lang: zh
+  subject: linear_algebra
+  type: 习题
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 复旦“白皮书”：按专题总结方法与典型题，考研和竞赛都常用
+  best_for: 数学专业考研、数学竞赛、学完一遍后提高
+  search: 高等代数 姚慕生 谢启鸿 学习方法指导 复旦大学出版社
+  isbn_confidence: high
+  sources:
+  - https://book.douban.com/subject/36160941/
+  - https://item.jd.com/10066149611125.html
+  volumes:
+  - label: 第四版
+    isbn13: '9787309163520'
+    year: 2022
+  edition_note: 豆瓣与京东一致。库里书名“高等代数学习方法指导书”不是正式书名，正式书名为《高等代数（第四版）》（大学数学学习方法指导丛书），作者署名顺序为谢启鸿、姚慕生；版次应填第四版、2022-11。第三版（2015）为 9787309117769。
+  edition: 第四版
+  year: 2022
+- id: la-lanyizhong
+  title: 高等代数简明教程（第2版）上册、下册
+  authors:
+  - 蓝以中
+  publisher: 北京大学出版社
+  edition: 第2版
+  year: 2007
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 2
+  tier: B
+  why: 北大教材，较早引入线性空间观点，叙述清晰
+  best_for: 想要比北大版《高等代数》更偏“线性映射”取向的教材
+  search: 高等代数简明教程 蓝以中 北京大学出版社
+  volumes:
+  - label: 上册
+  - label: 下册
+    year: 2007
+  isbn_confidence: low
+  sources:
+  - https://book.douban.com/series/579
+  - https://book.douban.com/subject/36521986
+- id: la-xuyichao
+  title: 线性代数与矩阵论（第二版）
+  authors:
+  - 许以超
+  publisher: 高等教育出版社
+  edition: 第二版
+  year: 2008
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 3
+  tier: C
+  goals:
+  - math_academia
+  why: 内容丰富，矩阵论部分深入
+  best_for: 需要深入矩阵技巧的同学；竞赛
+  caution: 较难；印次少，可能不易买到
+  isbn_confidence: low
+- id: la-kostrikin
+  title: 代数学引论（第一卷 基础代数、第二卷 线性代数、第三卷 基本结构）
+  authors:
+  - А.И.柯斯特利金
+  publisher: 高等教育出版社
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 4
+  tier: B
+  goals:
+  - math_academia
+  why: 俄式代数三卷本，从高观点统一处理线性代数与抽象代数
+  best_for: 走学术路线、想把代数基础一次打牢
+  caution: 抽象、跳步多，不适合初学
+  search: 代数学引论 柯斯特利金 高等教育出版社
+  volumes:
+  - label: 第一卷 基础代数
+  - label: 第二卷 线性代数
+  - label: 第三卷 基本结构
+  isbn_confidence: low
+- id: la-axler
+  title: 线性代数应该这样学（第3版）
+  authors:
+  - Sheldon Axler
+  translators:
+  - 杜现昆
+  publisher: 人民邮电出版社
+  edition: 第3版
+  year: 2016
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 不用行列式讲线性代数，把线性映射、特征值和不变子空间讲得极清楚；英文第 4 版为开放获取
+  best_for: 学完矩阵计算后想真正理解“线性”的同学；出国、读研
+  caution: 刻意回避行列式和计算，不能替代国内高代教材应试
+  search: 线性代数应该这样学 Axler 人民邮电出版社
+  original:
+    title: Linear Algebra Done Right
+    authors:
+    - Sheldon Axler
+    publisher: Springer
+    edition: 4th
+    year: 2023
+    isbn13: '9783031410253'
+  free_url: https://link.springer.com/book/10.1007/978-3-031-41026-0
+  free_url_checked: true
+  isbn_confidence: medium
+  edition_note: 英文第4版（Springer 2023）为开放获取；第4版中文版由译者个人页面免费发布（CC BY-NC 4.0），无纸质版，未见人邮出版第4版
+  sources:
+  - https://link.springer.com/book/9783031410253
+  - https://oliverwu515.github.io/ladr4e
+- id: la-strang
+  title: 线性代数（第5版）（Introduction to Linear Algebra 清华影印版）
+  authors:
+  - Gilbert Strang
+  publisher: 清华大学出版社
+  edition: 第5版
+  year: 2019
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 1
+  tier: A
+  goals:
+  - cross_cs
+  - stat_ds
+  - quant_finance
+  why: 配合 MIT 18.06 公开课，四个基本子空间的图景让人过目不忘，应用导向
+  best_for: 大一建立直觉；转计算机、数据方向必看
+  caution: 证明不严格，数学系不能只读它
+  search: Introduction to Linear Algebra Strang 清华大学出版社
+  volumes:
+  - isbn13: '9787302535560'
+    year: 2019
+  original:
+    title: Introduction to Linear Algebra
+    authors:
+    - Gilbert Strang
+    publisher: Wellesley-Cambridge Press
+    edition: 5th
+    year: 2016
+    isbn13: '9780980232776'
+  isbn_confidence: high
+  edition_note: 清华社官网：ISBN 9787302535560，2019-08，定价108元（影印/引进版）
+  sources:
+  - https://www.tup.tsinghua.edu.cn/bookscenter/book_08436101.html
+  - https://www.tenlong.com.tw/products/9787302535560
+- id: la-hoffman
+  title: Linear Algebra (2nd ed.)
+  authors:
+  - Kenneth Hoffman
+  - Ray Kunze
+  publisher: Prentice Hall
+  edition: 2nd
+  year: 1971
+  lang: en
+  subject: linear_algebra
+  type: 教材
+  level: 3
+  tier: B
+  goals:
+  - math_academia
+  - abroad
+  why: 经典的严格线性代数教材，一般域上的理论和有理标准形讲得很透
+  best_for: 想要一本严格的英文教材；出国
+  caution: 出版较早，一般需买原版或二手
+  search: Linear Algebra Hoffman Kunze
+  volumes:
+  - label: 英文原版
+    isbn13: '9780135367971'
+    year: 1971
+  original:
+    title: Linear Algebra
+    authors:
+    - Kenneth Hoffman
+    - Ray Kunze
+    publisher: Prentice Hall
+    edition: 2nd
+    year: 1971
+    isbn13: '9780135367971'
+  isbn_confidence: medium
+  edition_note: 原版 ISBN 来自 AbeBooks/BooksRun 等多处一致
+  sources:
+  - https://www.abebooks.com/9780135367971/Linear-Algebra-Hoffman-Kenneth-0135367972/plp
+  - https://booksrun.com/9780135367971-linear-algebra-2nd-edition
+- id: la-zhangxianke
+  title: 高等代数学（第2版）
+  authors:
+  - 张贤科
+  - 许甫华
+  publisher: 清华大学出版社
+  edition: 第2版
+  year: 2004
+  lang: zh
+  subject: linear_algebra
+  type: 教材
+  level: 3
+  tier: C
+  goals:
+  - math_academia
+  why: 清华教材，内容全面偏难，包含张量等较深内容
+  best_for: 学有余力时的拓展阅读
+  search: 高等代数学 张贤科 许甫华 清华大学出版社
+  isbn_confidence: low
+- id: la-treil
+  title: Linear Algebra Done Wrong
+  authors:
+  - Sergei Treil
+  publisher: 作者主页免费电子书
+  lang: en
+  subject: linear_algebra
+  type: 教材
+  level: 2
+  tier: B
+  goals:
+  - abroad
+  why: 书名调侃 Axler，兼顾行列式与几何观点，作者在主页免费提供全书
+  best_for: 想要一本免费、严格又不太难的英文线性代数教材
+  caution: 没有正式纸质版
+  volumes:
+  - label: 英文原版
+  free_url: https://www.math.brown.edu/~treil/papers/LADW/HTML_2026_04-30/LADW_2026_04-30.html
+  free_url_checked: true
+  isbn_confidence: high
+  edition_note: 作者 Brown 大学主页提供免费电子书（CC BY-NC-ND 3.0，非商业用途），有 HTML 版（2026-04-30 版）及 PDF；无正式纸质 ISBN
+  sources:
+  - https://www.math.brown.edu/~treil/papers/LADW/HTML_2026_04-30/LADW_2026_04-30.html
+  - https://sites.google.com/a/brown.edu/sergei-treil-homepage/linear-algebra-done-wrong
+- id: ag-qiuweisheng
+  title: 解析几何（第三版）
+  authors:
+  - 丘维声
+  publisher: 北京大学出版社
+  edition: 第三版
+  year: 2015
+  lang: zh
+  subject: geometry
+  type: 教材
+  level: 2
+  tier: A
+  why: 用向量与线性代数的观点讲解析几何，和高等代数衔接得好
+  best_for: 大一解析几何课的主教材或参考书
+  search: 解析几何 丘维声 北京大学出版社
+  isbn_confidence: high
+  sources:
+  - https://book.douban.com/subject/26647601/
+  - https://item.jd.com/11750411.html
+  volumes:
+  - label: 第三版
+    isbn13: '9787301259214'
+    year: 2015
+  edition_note: 豆瓣与京东一致，2015-07。注意北大社 2017 年另有一本丘维声《解析几何》（21世纪数学精编教材，9787301280058），不是第三版，不要混。
+- id: ag-lvlingen
+  title: 解析几何（第五版）
+  authors:
+  - 吕林根
+  - 许子道
+  publisher: 高等教育出版社
+  edition: 第五版
+  year: 2019
+  lang: zh
+  subject: geometry
+  type: 教材
+  level: 2
+  tier: B
+  goals:
+  - teacher
+  why: 师范类院校通用教材，传统、例题多
+  best_for: 学校用这本教材的同学；竞赛和考研里解析几何部分的复习
+  search: 解析几何 吕林根 许子道 高等教育出版社
+  isbn_confidence: high
+  volumes:
+  - label: 第五版
+    isbn13: '9787040507430'
+    year: 2019
+  edition_note: 高教社官网、豆瓣、京东一致，2019-07。配套学习辅导书是 9787040541311，不要混。
+  sources:
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5bc22e30f18f967ee7f37856
+  - https://book.douban.com/subject/34791588/
+  - https://item.jd.com/12557257.html
+- id: pf-velleman
+  title: 'How to Prove It: A Structured Approach (3rd ed.)'
+  authors:
+  - Daniel J. Velleman
+  publisher: Cambridge University Press
+  edition: 3rd
+  year: 2019
+  lang: en
+  subject: proof
+  type: 教材
+  level: 1
+  tier: A
+  goals:
+  - abroad
+  why: 从逻辑、量词、集合讲起，手把手教怎样读证明、写证明
+  best_for: 高中到大学的转换期：看不懂证明、不知道怎么下笔
+  caution: 未见中译本，需读英文原版
+  search: How to Prove It Velleman
+  volumes:
+  - label: 英文原版
+    isbn13: '9781108439534'
+    year: 2019
+  original:
+    title: 'How to Prove It: A Structured Approach'
+    authors:
+    - Daniel J. Velleman
+    publisher: Cambridge University Press
+    edition: 3rd
+    year: 2019
+    isbn13: '9781108439534'
+  isbn_confidence: medium
+  edition_note: 剑桥官网确认第3版平装 ISBN 9781108439534（2019-08）
+  sources:
+  - https://www.cambridge.org/academic/subjects/mathematics/logic-categories-and-sets/how-prove-it-structured-approach-3rd-edition
+- id: pf-hammack
+  title: Book of Proof (3rd ed.)
+  authors:
+  - Richard Hammack
+  publisher: 作者自行发布（Virginia Commonwealth University）
+  edition: 3rd
+  year: 2018
+  lang: en
+  subject: proof
+  type: 教材
+  level: 1
+  tier: A
+  why: 清晰的证明入门教材，作者在主页提供正版免费 PDF
+  best_for: 同上；想要一本免费合法的入门读物
+  caution: 英文
+  search: Book of Proof Hammack
+  volumes:
+  - label: 英文原版
+    isbn13: '9780989472128'
+    year: 2018
+  free_url: https://people.vcu.edu/~rhammack/BookOfProof
+  free_url_checked: true
+  isbn_confidence: medium
+  edition_note: 作者 VCU 主页免费 PDF（CC BY-NC-ND 4.0），2022-06 发布 3.3 版（仅修订排印错误）；纸质版 ISBN 仅见于 fishpond 链接，较弱出处
+  sources:
+  - https://people.vcu.edu/~rhammack/BookOfProof
+  - https://www.fishpond.com.au/q/9780989472128
+- id: pf-polya
+  title: 怎样解题：数学思维的新方法
+  authors:
+  - G.波利亚
+  translators:
+  - 涂泓
+  - 冯承天
+  publisher: 上海科技教育出版社
+  year: 2018
+  lang: zh
+  subject: proof
+  type: 读物
+  level: 1
+  tier: A
+  goals:
+  - teacher
+  why: 解题四步法的源头，教你做题卡住时该问自己什么问题
+  best_for: 所有人；将来想当老师的同学尤其值得读
+  search: 怎样解题 波利亚 上海科技教育出版社
+  volumes:
+  - label: 2011年版
+    isbn13: '9787542852311'
+    year: 2011
+  - label: 2018年版
+    isbn13: '9787542867315'
+    year: 2018
+  isbn_confidence: medium
+  edition_note: 2011 版 ISBN 9787542852311（AbeBooks）；2018-08 版（软精装）ISBN 9787542867315（苏宁页面）
+  sources:
+  - https://www.abebooks.com/9787542852311/7542852310/plp
+  - https://product.suning.com/0071615541/12447174536.html
+- id: aa-nie-ding
+  title: 代数学引论（第三版）
+  authors:
+  - 聂灵沼
+  - 丁石孙
+  publisher: 高等教育出版社
+  edition: 第三版
+  year: 2021
+  lang: zh
+  subject: algebra
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 北大经典教材，内容精炼深入，群、环、域、模、Galois 理论俱全
+  best_for: 基础好、走学术路线的同学
+  caution: 起点高、习题难
+  isbn_confidence: high
+  sources:
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5fb94d445710f1bcc39a1b2e
+  - https://book.douban.com/subject/35417327/
+  volumes:
+  - label: 第三版
+    isbn13: '9787040552904'
+    year: 2021
+  edition_note: 库里记的第二版（2000）已不是最新：高教社 2021-06 出了第三版，官网、豆瓣、京东一致。版次、年份应改为第三版 / 2021。
+- id: aa-fengkeqin
+  title: 近世代数引论（第4版）
+  authors:
+  - 冯克勤
+  - 李尚志
+  - 章璞
+  publisher: 中国科学技术大学出版社
+  edition: 第4版
+  year: 2018
+  lang: zh
+  subject: algebra
+  type: 教材
+  level: 2
+  tier: A
+  why: 中科大教材，简明，例子常与数论结合
+  best_for: 抽象代数课主教材，想要简洁清晰
+  isbn_confidence: medium
+  volumes:
+  - label: 第4版
+    isbn13: '9787312045141'
+    year: 2018
+  edition_note: 只有京东（自营页：第4版、2018-12；另一卖家页同一 ISBN 但版次日期填错），算一个来源，故 medium。
+  sources:
+  - https://item.jd.com/12537756.html
+  - https://item.jd.com/47039999707.html
+- id: aa-qiuweisheng
+  title: 抽象代数基础（第二版）
+  authors:
+  - 丘维声
+  publisher: 高等教育出版社
+  edition: 第二版
+  year: 2015
+  lang: zh
+  subject: algebra
+  type: 教材
+  level: 2
+  tier: B
+  why: 讲解细致、动机充分，自学友好
+  best_for: 自学抽象代数、觉得别的教材太跳的同学
+  isbn_confidence: low
+- id: aa-yaomusheng
+  title: 抽象代数学（第二版）
+  authors:
+  - 姚慕生
+  publisher: 复旦大学出版社
+  edition: 第二版
+  year: 2005
+  lang: zh
+  subject: algebra
+  type: 教材
+  level: 2
+  tier: B
+  why: 复旦教材，薄而清晰
+  best_for: 快速建立抽象代数的框架
+  isbn_confidence: low
+- id: aa-artin
+  title: 代数（原书第2版）
+  authors:
+  - Michael Artin
+  translators:
+  - 姚海楼
+  - 平艳茹
+  publisher: 机械工业出版社
+  edition: 英文影印版第2版
+  year: 2012
+  lang: zh
+  subject: algebra
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 以对称性和矩阵群为主线，例子具体丰富，把代数与几何、线性代数连在一起
+  best_for: 想“看见”抽象代数在干什么的同学；出国
+  caution: 编排非传统，查定理不方便
+  search: Algebra Artin 机械工业出版社
+  volumes:
+  - label: 英文影印版(华章数学原版精品系列)
+    isbn13: '9787111367017'
+    year: 2012
+  original:
+    title: Algebra (Classic Version, 2nd ed.)
+    authors:
+    - Michael Artin
+    publisher: Pearson
+    edition: 2nd
+    year: 2018
+    isbn13: '9780134689609'
+  isbn_confidence: medium
+  edition_note: 学生可买的确认版本为2012机工英文影印第2版
+  sources:
+  - https://product.suning.com/0070153176/12430169550.html
+  - https://www.tenlong.com.tw/products/9780134689609
+  - https://book.douban.com/subject/5496239/
+- id: aa-dummit
+  title: Abstract Algebra (3rd ed.)
+  authors:
+  - David S. Dummit
+  - Richard M. Foote
+  publisher: Wiley
+  edition: 3rd
+  year: 2003
+  lang: en
+  subject: algebra
+  type: 参考
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 抽象代数的百科全书，习题极多，是北美的标准参考书
+  best_for: 读研、出国；当主参考书查阅和做题
+  caution: 很厚，不必通读
+  search: Abstract Algebra Dummit Foote
+  volumes:
+  - label: 英文原版
+    isbn13: '9780471433347'
+    year: 2003
+  original:
+    title: Abstract Algebra
+    authors:
+    - David S. Dummit
+    - Richard M. Foote
+    publisher: Wiley
+    edition: 3rd
+    year: 2003
+    isbn13: '9780471433347'
+  isbn_confidence: medium
+  edition_note: 原版ISBN确认
+  sources:
+  - https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0471433349,descCd-description.html
+- id: aa-xinanhua
+  title: 基础代数
+  authors:
+  - 席南华
+  publisher: 科学出版社
+  edition: 第一/二/三卷
+  lang: zh
+  subject: algebra
+  type: 教材
+  level: 3
+  tier: B
+  goals:
+  - math_academia
+  why: 席南华院士的讲义，观点高，叙述有品位
+  best_for: 学有余力、想看数学家怎样组织基础代数
+  volumes:
+  - label: 第一卷
+  - label: 第二卷
+  - label: 第三卷
+  isbn_confidence: low
+- id: aa-liwenwei
+  title: 代数学方法（第一卷）基础架构
+  authors:
+  - 李文威
+  publisher: 高等教育出版社
+  edition: 第一卷
+  year: 2019
+  lang: zh
+  subject: algebra
+  type: 教材
+  level: 4
+  tier: B
+  goals:
+  - math_academia
+  why: 用范畴语言组织的现代代数教材，作者公开提供电子版
+  best_for: 高年级或研究生入门；学完一遍抽象代数后提高
+  caution: 不适合第一遍学
+  search: 代数学方法 李文威 高等教育出版社
+  volumes:
+  - label: 第一卷
+    isbn13: '9787040507256'
+    year: 2019
+  isbn_confidence: medium
+  edition_note: ISBN来自作者GitHub/Gitee LaTeX源码仓库README；作者页提供PDF与勘误，据README另有2023年2月修订版
+  sources:
+  - https://gitee.com/wen-wei-li/AlJabr-1/blob/master/README.md
+  - https://github.com/Fungus-00/AlJabr-1
+- id: aa-zhaochunlai
+  title: 抽象代数 I
+  authors:
+  - 赵春来
+  - 徐明曜
+  publisher: 北京大学出版社
+  year: 2008
+  lang: zh
+  subject: algebra
+  type: 教材
+  level: 2
+  tier: B
+  why: 北大近年使用的教材，循序渐进
+  best_for: 想要比聂灵沼、丁石孙更平缓的北大风格教材
+  search: 抽象代数 赵春来 徐明曜 北京大学出版社
+  isbn_confidence: low
+- id: aa-fraleigh
+  title: 抽象代数基础教程
+  authors:
+  - John B. Fraleigh
+  - Neal Brand
+  publisher: 机械工业出版社
+  edition: 英文版·原书第8版
+  year: 2025
+  lang: zh
+  subject: algebra
+  type: 教材
+  level: 1
+  tier: A
+  why: 最温和的抽象代数入门，例子多、节奏慢
+  best_for: 觉得抽象代数无从下手的同学
+  caution: 深度有限；机械工业出版社现售的是英文版
+  search: 抽象代数基础教程 Fraleigh 机械工业出版社
+  volumes:
+  - label: 英文影印版(原书第8版)
+    isbn13: '9787111768500'
+    year: 2025
+  original:
+    title: A First Course in Abstract Algebra
+    authors:
+    - John B. Fraleigh
+    publisher: Addison Wesley
+    edition: 7th
+    year: 2002
+    isbn13: '9780201763904'
+  isbn_confidence: medium
+  edition_note: 机工现售的是2025-01出版的原书第8版英文版(Fraleigh & Brand)；原版最新为第8版；第7版原版 Addison Wesley ISBN 9780201763904(2002)
+  sources:
+  - https://www.dushu.com/book/14174923
+  - https://www.tenlong.com.tw/products/9780201763904
+- id: aa-aluffi
+  title: 'Algebra: Chapter 0'
+  authors:
+  - Paolo Aluffi
+  publisher: AMS (GSM 104)
+  edition: 1st
+  year: 2009
+  lang: en
+  subject: algebra
+  type: 教材
+  level: 4
+  tier: B
+  goals:
+  - math_academia
+  - abroad
+  why: 从“第 0 章”就用范畴语言讲代数，写得很有启发性
+  best_for: 学过一遍后想换现代视角；准备读代数、几何方向
+  caution: 需买原版
+  search: Algebra Chapter 0 Aluffi
+  volumes:
+  - label: 英文原版(精装)
+    isbn13: '9780821847817'
+    year: 2009
+  original:
+    title: 'Algebra: Chapter 0'
+    authors:
+    - Paolo Aluffi
+    publisher: AMS
+    edition: 1st
+    year: 2009
+    isbn13: '9780821847817'
+  isbn_confidence: medium
+  edition_note: 原版ISBN确认(2016年有修订重印，软装 ISBN 9781470465711)；未发现大陆影印版
+  sources:
+  - https://bookstore.ams.org/GSM/104
+  - https://www.schweitzer-online.de/en/buch/Aluffi/Algebra/9780821847817/A4100794/
+- id: aa-judson
+  title: 'Abstract Algebra: Theory and Applications'
+  authors:
+  - Thomas W. Judson
+  publisher: University of Puget Sound (开源)
+  lang: en
+  subject: algebra
+  type: 教材
+  level: 1
+  tier: B
+  why: 开源免费教材，带 Sage 计算示例
+  best_for: 想要免费合法的抽象代数入门；喜欢动手算例子
+  caution: 英文
+  volumes:
+  - label: 开源在线版
+  free_url: http://abstract.pugetsound.edu
+  free_url_checked: false
+  isbn_confidence: medium
+  edition_note: 纸质版 ISBN 9781944325022(来自单一目录列表)
+  sources:
+  - https://open.umn.edu/opentextbooks/textbooks/217
+  - https://math.libretexts.org/Bookshelves/Abstract_and_Geometric_Algebra/Abstract_Algebra:_Theory_and_Applications_(Judson)
+- id: nt-pan
+  title: 初等数论
+  authors:
+  - 潘承洞
+  - 潘承彪
+  publisher: 北京大学出版社
+  edition: 第三版
+  year: 2013
+  lang: zh
+  subject: number_theory
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - math_academia
+  why: 国内最系统的初等数论教材，内容全、习题多
+  best_for: 数论课主教材；有竞赛背景想系统化
+  search: 初等数论 潘承洞 潘承彪 北京大学出版社
+  isbn_confidence: low
+- id: nt-min
+  title: 初等数论（第四版）
+  authors:
+  - 闵嗣鹤
+  - 严士健
+  publisher: 高等教育出版社
+  edition: 第四版
+  year: 2020
+  lang: zh
+  subject: number_theory
+  type: 教材
+  level: 1
+  tier: A
+  goals:
+  - teacher
+  why: 薄而经典，师范院校通用
+  best_for: 快速入门初等数论
+  search: 初等数论 闵嗣鹤 严士健 高等教育出版社
+  isbn_confidence: medium
+  volumes:
+  - label: 第四版
+    isbn13: '9787040534467'
+    year: 2020
+  edition_note: 高教社选书网与 Abook 两个页面一致（2020-03），但都是高教社自己的站点，没有独立第二来源，故 medium。第三版是 9787040118742，不要混。
+  sources:
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5e2324e8b0b2bda7c523c362
+  - https://abook.hep.com.cn/1245751
+- id: nt-hua
+  title: 数论导引
+  authors:
+  - 华罗庚
+  publisher: 科学出版社
+  lang: zh
+  subject: number_theory
+  type: 参考
+  level: 3
+  tier: B
+  goals:
+  - math_academia
+  why: 华罗庚名著，内容广博
+  best_for: 对数论有兴趣时的拓展阅读
+  caution: 部分内容较深、写法较老
+  search: 数论导引 华罗庚
+  isbn_confidence: low
+- id: nt-ireland
+  title: A Classical Introduction to Modern Number Theory (2nd ed.)
+  authors:
+  - Kenneth Ireland
+  - Michael Rosen
+  publisher: Springer GTM 84
+  edition: 2nd
+  year: 1990
+  lang: en
+  subject: number_theory
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 从初等数论自然过渡到代数数论和算术几何的经典
+  best_for: 学过抽象代数、想走数论方向
+  caution: 需买原版
+  search: A Classical Introduction to Modern Number Theory Ireland Rosen
+  volumes:
+  - label: 英文原版(精装)
+    isbn13: '9780387973296'
+    year: 1990
+  original:
+    title: A Classical Introduction to Modern Number Theory
+    authors:
+    - Kenneth Ireland
+    - Michael Rosen
+    publisher: Springer
+    edition: 2nd
+    year: 1990
+    isbn13: '9780387973296'
+  isbn_confidence: medium
+  edition_note: 原版ISBN确认
+  sources:
+  - https://www.springer.com/de/book/9780387973296
+- id: tp-youchengye
+  title: 基础拓扑学讲义
+  authors:
+  - 尤承业
+  publisher: 北京大学出版社
+  lang: zh
+  subject: topology
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - math_academia
+  why: 很薄，点集拓扑、基本群、同调初步都有，是国内拓扑入门的常用教材
+  best_for: 拓扑课主教材
+  caution: 叙述简略，自学可配 Munkres
+  isbn_confidence: low
+- id: tp-munkres
+  title: 拓扑学（原书第2版）
+  authors:
+  - James R. Munkres
+  translators:
+  - 熊金城
+  - 吕杰
+  - 谭枫
+  publisher: 机械工业出版社
+  edition: 原书第2版
+  lang: zh
+  subject: topology
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 点集拓扑讲得最清楚的教材，习题质量高
+  best_for: 自学拓扑；出国、读研的通用参考
+  search: 拓扑学 Munkres 机械工业出版社
+  volumes:
+  - label: 原书第2版
+    isbn13: '9787111175070'
+    year: 2006
+  original:
+    title: Topology (Classic Version, 2nd ed.)
+    authors:
+    - James R. Munkres
+    publisher: Pearson
+    edition: 2nd
+    year: 2018
+    isbn13: '9780134689517'
+  isbn_confidence: high
+  sources:
+  - http://www.cmpedu.com/books/book/2011280.htm
+  - https://book.douban.com/subject/1801389/
+  - http://product.dangdang.com/28525323.html
+  edition_note: 机工教育网（10 位书号对应同一号）、豆瓣、当当一致，2006-03，译者熊金城、吕杰、谭枫。机工社 2004 年的 9787111136880 是英文影印版。
+  year: 2006
+- id: tp-xiongjincheng
+  title: 点集拓扑讲义（第五版）
+  authors:
+  - 熊金城
+  publisher: 高等教育出版社
+  edition: 第五版
+  year: 2020
+  lang: zh
+  subject: topology
+  type: 教材
+  level: 2
+  tier: B
+  why: 点集拓扑的细致中文教材
+  best_for: 觉得尤承业太简略时补充点集部分
+  isbn_confidence: low
+- id: tp-armstrong
+  title: 基础拓扑学
+  authors:
+  - M.A. Armstrong
+  translators:
+  - 孙以丰
+  publisher: 人民邮电出版社
+  lang: zh
+  subject: topology
+  type: 教材
+  level: 2
+  tier: B
+  why: 以几何直观带动，图多
+  best_for: 想先建立拓扑直觉的同学
+  caution: 中译本可能不易买到，可找英文影印版
+  search: 基础拓扑学 Armstrong
+  volumes:
+  - label: 世界图书出版公司英文影印版《基本拓扑学》
+    isbn13: '9787506283458'
+    year: 2008
+  original:
+    title: Basic Topology
+    authors:
+    - M.A. Armstrong
+    publisher: Springer
+    edition: 1st
+    year: 1983
+    isbn13: '9780387908397'
+  isbn_confidence: low
+  sources:
+  - https://m.dushu.com/book/11813683
+  - https://www.isbn.de/9780387908397
+- id: tp-hatcher
+  title: Algebraic Topology
+  authors:
+  - Allen Hatcher
+  publisher: Cambridge University Press
+  edition: 1st
+  year: 2002
+  lang: en
+  subject: topology
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 代数拓扑的标准教材，作者在主页提供正版免费 PDF
+  best_for: 高年级、研究生入门代数拓扑
+  search: Algebraic Topology Hatcher
+  volumes:
+  - label: 英文原版(平装)
+    isbn13: '9780521795401'
+    year: 2002
+  original:
+    title: Algebraic Topology
+    authors:
+    - Allen Hatcher
+    publisher: Cambridge University Press
+    edition: 1st
+    year: 2002
+    isbn13: '9780521795401'
+  free_url: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html
+  free_url_checked: true
+  isbn_confidence: medium
+  edition_note: 作者主页提供官方免费PDF
+  sources:
+  - https://pi.math.cornell.edu/~hatcher/AT/ATpage.html
+- id: ra-zhouminqiang
+  title: 实变函数论（第三版）
+  authors:
+  - 周民强
+  publisher: 北京大学出版社
+  edition: 第三版
+  lang: zh
+  subject: real_analysis
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 国内实变函数的标准教材，例题和习题丰富
+  best_for: 实变课主教材；考研
+  caution: 难度主要在习题，正文其实清楚，别被传言吓到
+  search: 实变函数论 周民强 北京大学出版社
+  isbn_confidence: low
+  sources:
+  - https://www.jd.com/jxinfo/bd907d9964bab927.html
+- id: ra-xiadaoxing
+  title: 实变函数论与泛函分析（第二版修订本）
+  authors:
+  - 夏道行
+  - 吴卓人
+  - 严绍宗
+  - 舒五昌
+  publisher: 高等教育出版社
+  edition: 第二版修订本
+  year: 2010
+  lang: zh
+  subject: real_analysis
+  type: 教材
+  level: 3
+  tier: B
+  goals:
+  - math_academia
+  why: 把实变函数与泛函分析合在一起讲的经典，体系完整
+  best_for: 学校用这本教材；想把实变和泛函连起来看
+  search: 实变函数论与泛函分析 夏道行 高等教育出版社
+  volumes:
+  - label: 上册
+    year: 2010
+  - label: 下册
+    year: 2010
+  isbn_confidence: low
+  sources:
+  - https://book.douban.com/works/1210668
+- id: ra-stein
+  title: 实分析
+  authors:
+  - Elias M. Stein
+  - Rami Shakarchi
+  publisher: 机械工业出版社
+  lang: zh
+  subject: real_analysis
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 普林斯顿分析系列第三卷，从欧氏空间上的 Lebesgue 测度讲起，动机清楚、例子好
+  best_for: 想读一本“讲道理”的实分析；出国
+  search: 实分析 Stein Shakarchi
+  volumes:
+  - label: 全一册
+    isbn13: '9787111552963'
+    year: 2017
+  original:
+    title: 'Real Analysis: Measure Theory, Integration, and Hilbert Spaces'
+    authors:
+    - Stein
+    - Shakarchi
+    publisher: Princeton University Press
+    edition: 1st
+    year: 2005
+    isbn13: '9780691113869'
+  isbn_confidence: high
+  sources:
+  - http://www.cmpedu.com/books/book/2055645.htm
+  - https://book.douban.com/subject/27126654/
+  edition_note: 机工教育网与豆瓣一致，2017-06，译者叶培新、魏秀杰（库里译者为空，应补）。库里出版社写“机械工业出版社 / 世界图书出版公司”，中译本只属机工社，世图的是英文影印版。
+  edition: 第1版
+  year: 2017
+- id: ra-royden
+  title: 实分析（原书第4版）
+  authors:
+  - H.L. Royden
+  - P.M. Fitzpatrick
+  publisher: 机械工业出版社
+  edition: 第4版
+  lang: zh
+  subject: real_analysis
+  type: 教材
+  level: 3
+  tier: B
+  goals:
+  - abroad
+  why: 北美经典实分析教材
+  best_for: 作为第二参考
+  search: 实分析 Royden 机械工业出版社
+  volumes:
+  - label: 英文原版（Pearson Classic Version）
+    isbn13: '9780134689494'
+  original:
+    title: Real Analysis (Classic Version)
+    authors:
+    - Royden
+    - Fitzpatrick
+    publisher: Pearson
+    edition: 4th
+    year: 2017
+    isbn13: '9780134689494'
+  isbn_confidence: low
+  sources:
+  - https://www.pearson.com/en-us/subject-catalog/p/real-analysis-classic-version-/P200000006336/9780134689494
+- id: ra-folland
+  title: 'Real Analysis: Modern Techniques and Their Applications (2nd ed.)'
+  authors:
+  - Gerald B. Folland
+  publisher: Wiley
+  edition: 2nd
+  year: 1999
+  lang: en
+  subject: real_analysis
+  type: 教材
+  level: 4
+  tier: B
+  goals:
+  - math_academia
+  - abroad
+  why: 研究生水平实分析的标准教材，紧凑而全面
+  best_for: 读研、出国前打基础
+  caution: 非常紧凑，不适合入门
+  search: Real Analysis Folland
+  volumes:
+  - label: 英文原版
+    isbn13: '9780471317166'
+    year: 1999
+  original:
+    title: 'Real Analysis: Modern Techniques and Their Applications'
+    authors:
+    - Folland
+    publisher: Wiley
+    edition: 2nd
+    year: 1999
+    isbn13: '9780471317166'
+  isbn_confidence: medium
+  edition_note: 原版ISBN已核实
+  sources:
+  - https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/real-analysis-978-0-471-31716-6
+- id: ra-dengdonggao
+  title: 实变函数简明教程
+  authors:
+  - 邓东皋
+  - 常心怡
+  publisher: 高等教育出版社
+  lang: zh
+  subject: real_analysis
+  type: 教材
+  level: 2
+  tier: A
+  why: 篇幅小、讲解友好的实变入门
+  best_for: 觉得周民强太难时先读这本
+  search: 实变函数简明教程 邓东皋 常心怡 高等教育出版社
+  isbn_confidence: low
+- id: ra-zhou-problems
+  title: 实变函数解题指南（第二版）
+  authors:
+  - 周民强
+  publisher: 北京大学出版社
+  edition: 第二版
+  lang: zh
+  subject: real_analysis
+  type: 习题
+  level: 3
+  tier: B
+  why: 周民强教材的配套解题指南
+  best_for: 实变做题没有思路时参考
+  search: 实变函数解题指南 周民强 北京大学出版社
+  isbn_confidence: low
+  sources:
+  - https://www.jd.com/jxinfo/bd907d9964bab927.html
+- id: fr-stein
+  title: 傅立叶分析导论（Princeton Lectures in Analysis I，影印）
+  authors:
+  - Elias M. Stein
+  - Rami Shakarchi
+  publisher: 世界图书出版公司
+  lang: zh
+  subject: real_analysis
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 普林斯顿分析系列第一卷，用傅里叶分析把分析学串起来，读起来很享受
+  best_for: 学完数分后的第一本“现代分析”；本科科研入门
+  caution: 国内常见的是英文影印版
+  search: Fourier Analysis An Introduction Stein Shakarchi 世界图书出版公司
+  volumes:
+  - label: 世图影印 2006
+    isbn13: '9787506272872'
+    year: 2006
+  - label: 世图影印 2012
+    isbn13: '9787510040559'
+    year: 2012
+  original:
+    title: 'Fourier Analysis: An Introduction'
+    authors:
+    - Stein
+    - Shakarchi
+    publisher: Princeton University Press
+    edition: 1st
+    year: 2003
+    isbn13: '9780691113845'
+  isbn_confidence: medium
+  sources:
+  - https://book.douban.com/subject/1759689
+  - https://www.dushu.com/book/12509167
+  - https://press.princeton.edu/books/hardcover/9780691113845/fourier-analysis
+- id: ca-shijihuai
+  title: 复变函数
+  authors:
+  - 史济怀
+  - 刘太顺
+  publisher: 中国科学技术大学出版社
+  lang: zh
+  subject: complex_analysis
+  type: 教材
+  level: 2
+  tier: A
+  why: 中科大教材，清晰现代
+  best_for: 复变函数课主教材
+  search: 复变函数 史济怀 刘太顺 中国科学技术大学出版社
+  isbn_confidence: high
+  sources:
+  - http://press.ustc.edu.cn/book/2348
+  - https://book.douban.com/subject/4860746/
+  - https://item.jd.com/10650402.html
+  volumes:
+  - label: 全一册
+    isbn13: '9787312009990'
+    year: 1998
+  edition_note: 中科大出版社官网、豆瓣、京东一致，1998 年出版（京东页把版次写成 2，以官网为准）。严镇军《复变函数（第2版）》9787312000393 是另一本书。
+  edition: 第1版
+  year: 1998
+- id: ca-zhongyuquan
+  title: 复变函数论（第五版）
+  authors:
+  - 钟玉泉
+  publisher: 高等教育出版社
+  edition: 第五版
+  lang: zh
+  subject: complex_analysis
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - teacher
+  why: 师范和综合院校通用教材，考研常用
+  best_for: 学校用这本教材；考研
+  search: 复变函数论 钟玉泉 高等教育出版社
+  isbn_confidence: high
+  volumes:
+  - label: 第五版
+    isbn13: '9787040555875'
+    year: 2021
+  edition_note: 高教社官网与京东一致，2021-03。配套学习指导书是 9787040576528，不要混。
+  sources:
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=60202746966feeeca73340f0
+  - https://www.jd.com/hprm/17130573f10ecd64417e.html
+  year: 2021
+- id: ca-tanxiaojiang
+  title: 复变函数简明教程
+  authors:
+  - 谭小江
+  - 伍胜健
+  publisher: 北京大学出版社
+  lang: zh
+  subject: complex_analysis
+  type: 教材
+  level: 2
+  tier: B
+  why: 北大教材，简明，重几何观点
+  best_for: 想要一本简洁的复变教材
+  search: 复变函数简明教程 谭小江 伍胜健 北京大学出版社
+  isbn_confidence: low
+- id: ca-ahlfors
+  title: 复分析（原书第3版）
+  authors:
+  - Lars V. Ahlfors
+  translators:
+  - 赵志勇
+  - 薛运华
+  - 杨旭
+  publisher: 机械工业出版社
+  edition: 第3版
+  year: 2022
+  lang: zh
+  subject: complex_analysis
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 复分析经典中的经典，几何味道浓
+  best_for: 学有余力、出国、读研
+  caution: 叙述简练，需要耐心；机械工业出版社现售为英文版
+  search: 复分析 Ahlfors 机械工业出版社
+  volumes:
+  - label: 英文影印版（典藏版）
+    isbn13: '9787111701026'
+    year: 2022
+  isbn_confidence: medium
+  edition_note: 机工英文版·原书第3版·典藏版 2022年3月出版，ISBN已核实
+  sources:
+  - https://www.bookschina.com/8794820.htm
+  - https://m.bookschina.com/8794820.htm
+- id: ca-stein
+  title: 复分析
+  authors:
+  - Elias M. Stein
+  - Rami Shakarchi
+  publisher: 机械工业出版社
+  lang: zh
+  subject: complex_analysis
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 普林斯顿分析系列第二卷，把复分析和数论（ζ 函数、素数定理）联系起来
+  best_for: 想看到复分析的应用和美
+  search: 复分析 Stein Shakarchi
+  isbn_confidence: high
+  volumes:
+  - label: 全一册
+    isbn13: '9787111552970'
+    year: 2017
+  edition_note: 机工教育网与豆瓣一致，2017-07，译者刘真真、夏爱生、夏军剑、索文莉（库里译者为空，应补）。出版社只属机工社，世图的是英文影印版。（与 ra-stein 同一次搜索查到）
+  sources:
+  - http://www.cmpedu.com/books/book/2055646.htm
+  - https://book.douban.com/subject/27126678/
+  edition: 第1版
+  year: 2017
+- id: ca-needham
+  title: 复分析：可视化方法
+  authors:
+  - Tristan Needham
+  translators:
+  - 齐民友
+  publisher: 人民邮电出版社
+  year: 2021
+  lang: zh
+  subject: complex_analysis
+  type: 读物
+  level: 2
+  tier: A
+  why: 用几何图像讲复分析，几百幅图，把“复变函数在做什么”画给你看
+  best_for: 学复变只会算留数、没有图像感的同学
+  caution: 不是标准教材，考试需另配课本
+  search: 复分析 可视化方法 Needham 人民邮电出版社
+  volumes:
+  - isbn13: '9787115552778'
+    year: 2021
+  original:
+    title: Visual Complex Analysis
+    authors:
+    - Needham
+    publisher: Oxford University Press
+    edition: 25th Anniversary Edition
+    year: 2023
+    isbn13: '9780192868923'
+  isbn_confidence: medium
+  edition_note: 原版25周年纪念版平装ISBN 9780192868923（书店页）
+  sources:
+  - https://book.douban.com/subject/35316347/
+  - https://www.tenlong.com.tw/products/9780192868923
+- id: fa-zhanggongqing
+  title: 泛函分析讲义（第二版）
+  authors:
+  - 张恭庆
+  - 林源渠
+  publisher: 北京大学出版社
+  edition: 第二版
+  lang: zh
+  subject: functional_analysis
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 国内泛函分析的标准教材（本科用上册）
+  best_for: 泛函分析课主教材
+  caution: 难度不低
+  search: 泛函分析讲义 张恭庆 林源渠 北京大学出版社
+  volumes:
+  - label: 上册
+  - label: 下册
+  isbn_confidence: low
+- id: fa-xuquanhua
+  title: 泛函分析讲义
+  authors:
+  - 许全华
+  - 马涛
+  - 尹智
+  publisher: 高等教育出版社
+  lang: zh
+  subject: functional_analysis
+  type: 教材
+  level: 3
+  tier: B
+  goals:
+  - math_academia
+  why: 近年出版的新教材，叙述现代
+  best_for: 想要一本较新的中文泛函教材
+  search: 泛函分析讲义 许全华 马涛 尹智 高等教育出版社
+  isbn_confidence: low
+- id: fa-kreyszig
+  title: Introductory Functional Analysis with Applications
+  authors:
+  - Erwin Kreyszig
+  publisher: Wiley
+  edition: Wiley Classics
+  year: 1989
+  lang: en
+  subject: functional_analysis
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - abroad
+  why: 最友好的泛函分析入门，不要求先学测度论
+  best_for: 自学入门泛函；应用数学方向
+  caution: 需买原版
+  search: Introductory Functional Analysis with Applications Kreyszig
+  volumes:
+  - label: 英文原版
+    isbn13: '9780471504597'
+    year: 1989
+  original:
+    title: Introductory Functional Analysis with Applications
+    authors:
+    - Kreyszig
+    publisher: Wiley
+    edition: Classics
+    year: 1989
+    isbn13: '9780471504597'
+  isbn_confidence: medium
+  edition_note: 原版ISBN已核实
+  sources:
+  - https://tenlong.com.tw/products/9780471504597
+- id: fa-conway
+  title: A Course in Functional Analysis (2nd ed.)
+  authors:
+  - John B. Conway
+  publisher: Springer GTM 96
+  edition: 2nd
+  year: 1990
+  lang: en
+  subject: functional_analysis
+  type: 教材
+  level: 4
+  tier: B
+  goals:
+  - math_academia
+  - abroad
+  why: 研究生阶段的标准教材
+  best_for: 读研打基础
+  search: A Course in Functional Analysis Conway
+  volumes:
+  - label: 英文原版
+    isbn13: '9780387972459'
+    year: 1990
+  original:
+    title: A Course in Functional Analysis
+    authors:
+    - Conway
+    publisher: Springer
+    edition: 2nd
+    year: 1990
+    isbn13: '9780387972459'
+  isbn_confidence: medium
+  edition_note: 原版ISBN已核实
+  sources:
+  - https://link.springer.com/book/9780387972459
+- id: dg-chenweihuan
+  title: 微分几何（第二版）
+  authors:
+  - 陈维桓
+  publisher: 北京大学出版社
+  edition: 第二版
+  lang: zh
+  subject: diff_geometry
+  type: 教材
+  level: 2
+  tier: A
+  why: 北大教材，系统讲曲线论和曲面论
+  best_for: 微分几何课主教材
+  search: 微分几何 陈维桓 北京大学出版社
+  isbn_confidence: low
+- id: dg-docarmo
+  title: 曲线与曲面的微分几何
+  authors:
+  - Manfredo P. do Carmo
+  translators:
+  - 田畴
+  publisher: 机械工业出版社
+  year: 2005
+  lang: zh
+  subject: diff_geometry
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 曲线曲面论的世界级经典，几何直观强、习题好
+  best_for: 微分几何首选参考；出国
+  search: 曲线与曲面的微分几何 do Carmo 机械工业出版社
+  volumes:
+  - label: 全一册
+    isbn13: '9787111152712'
+    year: 2005
+  original:
+    title: Differential Geometry of Curves and Surfaces
+    authors:
+    - do Carmo
+    publisher: Dover (revised & updated 2nd ed.)
+    edition: 2nd
+    year: 2016
+    isbn13: '9780486806990'
+  isbn_confidence: high
+  sources:
+  - https://item.jd.com/10057546.html
+  - http://product.dangdang.com/8955899.html
+  edition_note: 京东与当当一致，出版时间 2005-01（库里记 2004，应改 2005）；译者为田畴等五人（田畴、忻元龙、姜国英、彭家贵、潘养廉）。机工社 2004 年的 9787111139119 是英文影印版，不要混。
+  edition: 第1版（华章数学译丛）
+- id: dg-pengjiagui
+  title: 微分几何（第二版）
+  authors:
+  - 彭家贵
+  - 陈卿
+  publisher: 高等教育出版社
+  edition: 第二版
+  year: 2021
+  lang: zh
+  subject: diff_geometry
+  type: 教材
+  level: 2
+  tier: B
+  why: 中科大教材，简明
+  best_for: 备选主教材
+  search: 微分几何 彭家贵 陈卿 高等教育出版社
+  isbn_confidence: low
+- id: dg-tu
+  title: An Introduction to Manifolds (2nd ed.)
+  authors:
+  - Loring W. Tu
+  publisher: Springer Universitext
+  edition: 2nd
+  year: 2011
+  lang: en
+  subject: diff_geometry
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 公认最好读的流形入门书
+  best_for: 学完数分和一点拓扑后进入流形；本科科研
+  caution: 需买原版
+  search: An Introduction to Manifolds Loring Tu
+  isbn_confidence: high
+  volumes:
+  - label: 2nd ed., softcover
+    isbn13: '9781441973993'
+    year: 2011
+  edition_note: Springer 与 MAA 一致；版权年 2011，实际 2010-10 上市。Springer 已预告第3版（softcover 9781071653364，2027-02-24 出版），截至 2026-12-15 尚未在售，届时需更新。
+  sources:
+  - https://link.springer.com/book/10.1007/978-1-4419-7400-6
+  - https://old.maa.org/node/111242
+- id: dg-lee
+  title: Introduction to Smooth Manifolds (2nd ed.)
+  authors:
+  - John M. Lee
+  publisher: Springer GTM 218
+  edition: 2nd
+  year: 2012
+  lang: en
+  subject: diff_geometry
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 光滑流形的标准参考书
+  best_for: 高年级、研究生
+  caution: 很厚，按需阅读
+  search: Introduction to Smooth Manifolds John Lee
+  isbn_confidence: low
+- id: ode-dingtongren
+  title: 常微分方程教程
+  authors:
+  - 丁同仁
+  - 李承治
+  publisher: 高等教育出版社
+  edition: 第二版（第三版未核实）
+  year: 2004
+  lang: zh
+  subject: ode
+  type: 教材
+  level: 2
+  tier: A
+  why: 北大经典常微分方程教材，解法与定性理论兼顾
+  best_for: 常微分方程课主教材
+  search: 常微分方程教程 丁同仁 李承治 高等教育出版社
+  isbn_confidence: low
+- id: ode-wanggaoxiong
+  title: 常微分方程（第四版）
+  authors:
+  - 王高雄
+  - 周之铭
+  - 朱思铭
+  - 王寿松
+  publisher: 高等教育出版社
+  edition: 第四版
+  year: 2020
+  lang: zh
+  subject: ode
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - teacher
+  why: 中山大学版，通用、偏重解法
+  best_for: 普通院校常用；考研
+  search: 常微分方程 王高雄 高等教育出版社
+  isbn_confidence: low
+- id: ode-arnold
+  title: 常微分方程
+  authors:
+  - V.I.阿诺尔德
+  translators:
+  - 沈家骐
+  - 周宝熙
+  - 卢亭鹤
+  publisher: 科学出版社
+  edition: 未核实
+  year: 2001
+  lang: zh
+  subject: ode
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 用相空间和向量场的几何观点讲常微分方程，会改变你看微分方程的方式
+  best_for: 学完一遍后提高
+  caution: 不教解法套路
+  search: 常微分方程 阿诺尔德 科学出版社
+  original:
+    title: Ordinary Differential Equations
+    authors:
+    - V. I. Arnold
+    publisher: MIT Press
+    year: 1978
+    isbn13: '9780262510189'
+  isbn_confidence: low
+  sources:
+  - https://tenlong.com.tw/products/9780262510189
+- id: ode-hirsch
+  title: 微分方程、动力系统与混沌导论（原书第3版）
+  authors:
+  - Morris W. Hirsch
+  - Stephen Smale
+  - Robert L. Devaney
+  publisher: 世界图书出版公司
+  edition: 未核实
+  year: 2007
+  lang: zh
+  subject: ode
+  type: 教材
+  level: 2
+  tier: B
+  why: 动力系统入门，图多，有混沌和应用
+  best_for: 对动力系统和应用感兴趣的同学
+  caution: 国内版本信息未核实，购买前请核对
+  search: 微分方程 动力系统与混沌导论 Hirsch Smale Devaney
+  original:
+    title: Differential Equations, Dynamical Systems, and an Introduction to Chaos
+    authors:
+    - Hirsch
+    - Smale
+    - Devaney
+    publisher: Academic Press
+    edition: 3rd
+    year: 2012
+    isbn13: '9780123820105'
+  isbn_confidence: low
+  sources:
+  - https://m.dushu.com/book/11715523
+  - https://www.tenlong.com.tw/products/9780123820105
+- id: pde-guchaohao
+  title: 数学物理方程（第三版）
+  authors:
+  - 谷超豪
+  - 李大潜
+  - 陈恕行
+  - 郑宋穆
+  - 谭永基
+  publisher: 高等教育出版社
+  edition: 第三版（是否有第四版未核实）
+  year: 2012
+  lang: zh
+  subject: pde
+  type: 教材
+  level: 2
+  tier: A
+  why: 复旦经典的数学物理方程教材
+  best_for: 数理方程课主教材
+  search: 数学物理方程 谷超豪 李大潜 高等教育出版社
+  isbn_confidence: low
+- id: pde-jianglishang
+  title: 数学物理方程讲义（第三版）
+  authors:
+  - 姜礼尚
+  - 陈亚浙
+  - 刘西垣
+  - 易法槐
+  publisher: 高等教育出版社
+  edition: 第三版
+  year: 2007
+  lang: zh
+  subject: pde
+  type: 教材
+  level: 3
+  tier: B
+  goals:
+  - math_academia
+  why: 北大讲义，理论性更强
+  best_for: 备选或进阶
+  search: 数学物理方程讲义 姜礼尚 陈亚浙 高等教育出版社
+  isbn_confidence: low
+- id: pde-evans
+  title: Partial Differential Equations (2nd ed.)
+  authors:
+  - Lawrence C. Evans
+  publisher: AMS (GSM 19)
+  edition: 第2版
+  year: 2010
+  lang: en
+  subject: pde
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 偏微分方程研究生阶段的标准教材
+  best_for: 读研、出国，PDE 方向
+  caution: 本科只需读其中几章
+  search: Partial Differential Equations Evans
+  volumes:
+  - label: 英文原版
+    isbn13: '9780821849743'
+    year: 2010
+  original:
+    title: Partial Differential Equations
+    authors:
+    - Lawrence C. Evans
+    publisher: AMS
+    edition: 2nd
+    year: 2010
+    isbn13: '9780821849743'
+  isbn_confidence: medium
+  edition_note: AMS 官网/多家图书馆记录确认原版 ISBN
+  sources:
+  - https://www.ams.org/bookpages/gsm-19-r
+  - https://www.kinokuniya.co.jp/f/dsg-02-9780821849743
+- id: pde-strauss
+  title: 'Partial Differential Equations: An Introduction (2nd ed.)'
+  authors:
+  - Walter A. Strauss
+  publisher: Wiley
+  edition: 第2版
+  year: 2008
+  lang: en
+  subject: pde
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - abroad
+  why: 本科 PDE 入门，物理背景交代清楚
+  best_for: 入门 PDE；应用数学方向
+  caution: 需买原版
+  search: Partial Differential Equations An Introduction Strauss
+  volumes:
+  - label: 英文原版
+    isbn13: '9780470054567'
+    year: 2008
+  original:
+    title: 'Partial Differential Equations: An Introduction'
+    authors:
+    - Walter A. Strauss
+    publisher: Wiley
+    edition: 2nd
+    year: 2008
+    isbn13: '9780470054567'
+  isbn_confidence: medium
+  edition_note: 原版 ISBN 来自 Wiley 官网
+  sources:
+  - https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/partial-differential-equations-978-0-470-05456-7
+- id: pr-lixianping
+  title: 概率论基础（第三版）
+  authors:
+  - 李贤平
+  publisher: 高等教育出版社
+  edition: 第三版
+  year: 2010
+  lang: zh
+  subject: probability
+  type: 教材
+  level: 2
+  tier: A
+  why: 复旦经典，数学系概率论的标准教材
+  best_for: 概率论课主教材
+  search: 概率论基础 李贤平 高等教育出版社
+  isbn_confidence: low
+- id: pr-maoshisong
+  title: 概率论与数理统计教程（第四版）
+  authors:
+  - 茆诗松
+  - 程依明
+  - 濮晓龙
+  publisher: 高等教育出版社
+  edition: 第四版
+  year: 2026
+  lang: zh
+  subject: probability
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - stat_ds
+  why: 概率与统计合一，例题多，统计方向考研常用
+  best_for: 统计方向；考研
+  search: 概率论与数理统计教程 茆诗松 程依明 濮晓龙 高等教育出版社
+  isbn_confidence: medium
+  volumes:
+  - label: 第四版
+    isbn13: '9787040665765'
+    year: 2026
+  edition_note: 库里记的第三版已不是最新：高教社官网显示第四版 2026-02-03 出版，作者增加倪葎（茆诗松、程依明、濮晓龙、倪葎）；只有官网一个来源，故 medium。第三版（2019-11）为 9787040511482，官网、豆瓣、当当一致，库里“第三版（未核实）”本身没错。
+  sources:
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=695a9cb3e119ac9729ffc729
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5c265eeaf18f967ee7f37c30
+  - https://book.douban.com/subject/34897672/
+- id: pr-heshuyuan
+  title: 概率论
+  authors:
+  - 何书元
+  publisher: 北京大学出版社
+  edition: 未核实
+  year: 2006
+  lang: zh
+  subject: probability
+  type: 教材
+  level: 2
+  tier: B
+  why: 北大教材
+  best_for: 备选主教材
+  caution: 版次信息未完全核实
+  search: 概率论 何书元 北京大学出版社
+  volumes:
+  - isbn13: '9787301085271'
+    year: 2006
+  isbn_confidence: medium
+  edition_note: ISBN 来自 Goodreads（标 2009 年 1 月），其他课程资料写 2005/2006，年份与版次存疑
+  sources:
+  - https://www.goodreads.com/work/editions/100852567
+- id: pr-ross
+  title: 概率论基础教程（原书第10版）
+  authors:
+  - Sheldon M. Ross
+  translators:
+  - 童行伟
+  - 梁宝生
+  publisher: 机械工业出版社
+  edition: 原书第10版（疑似）
+  year: 2021
+  lang: zh
+  subject: probability
+  type: 教材
+  level: 1
+  tier: A
+  goals:
+  - stat_ds
+  - quant_finance
+  why: 例题极多，适合建立概率直觉
+  best_for: 入门；面试概率题的基础
+  caution: 版次较多，购买时核对最新版
+  search: 概率论基础教程 Ross 机械工业出版社
+  volumes:
+  - label: 机工版（疑似第10版）
+    isbn13: '9787111698562'
+    year: 2021
+  original:
+    title: A First Course in Probability
+    authors:
+    - Sheldon M. Ross
+    publisher: Pearson
+    edition: 10th
+    year: 2018
+    isbn13: '9781292269207'
+  isbn_confidence: low
+  sources:
+  - https://product.suning.com/0070153176/12429958167.html
+- id: pr-feller
+  title: 概率论及其应用（卷1·第3版）
+  authors:
+  - William Feller
+  translators:
+  - 胡迪鹤
+  publisher: 人民邮电出版社
+  edition: 第3版
+  year: 2006
+  lang: zh
+  subject: probability
+  type: 参考
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 概率论名著，离散概率的宝库，读起来有“原来如此”的快感
+  best_for: 拓展阅读
+  caution: 篇幅大，按兴趣挑章节读
+  search: 概率论及其应用 Feller 人民邮电出版社
+  volumes:
+  - label: 卷1
+    isbn13: '9787115147295'
+    year: 2006
+  original:
+    title: An Introduction to Probability Theory and Its Applications, Vol. 1
+    authors:
+    - William Feller
+    publisher: Wiley
+    edition: 3rd
+    year: 1968
+    isbn13: '9780471257080'
+  isbn_confidence: medium
+  edition_note: 豆瓣记录：人邮 2006-5，译者胡迪鹤，ISBN 9787115147295（校验位有效）
+  sources:
+  - https://book.douban.com/subject/1785817/
+  - https://tenlong.com.tw/products/9780471257080
+- id: pr-durrett
+  title: 'Probability: Theory and Examples (5th ed.)'
+  authors:
+  - Rick Durrett
+  publisher: Cambridge University Press
+  edition: 第5版
+  year: 2019
+  lang: en
+  subject: probability
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  why: 测度论概率的标准教材，作者在主页提供正版 PDF
+  best_for: 读研、出国；概率方向
+  caution: 需要实变基础
+  search: Probability Theory and Examples Durrett
+  volumes:
+  - label: 英文原版
+    isbn13: '9781108473682'
+    year: 2019
+  original:
+    title: 'Probability: Theory and Examples'
+    authors:
+    - Rick Durrett
+    publisher: Cambridge University Press
+    edition: 5th
+    year: 2019
+    isbn13: '9781108473682'
+  free_url: https://sites.math.duke.edu/~rtd/PTE/pte.html
+  free_url_checked: true
+  isbn_confidence: medium
+  sources:
+  - https://sites.math.duke.edu/~rtd/PTE/pte.html
+  - https://www.cambridge.org/core/books/probability/DD9A1907F810BB14CCFF022CDFC5677A
+- id: pr-chung
+  title: 概率论教程（A Course in Probability Theory，第3版）
+  authors:
+  - 钟开莱
+  publisher: 机械工业出版社
+  edition: 英文版·原书第3版·典藏版
+  year: 2022
+  lang: zh
+  subject: probability
+  type: 教材
+  level: 4
+  tier: B
+  goals:
+  - math_academia
+  why: 钟开莱的经典
+  best_for: 测度论概率的第二参考
+  caution: 机械工业出版社现售为英文版
+  search: 概率论教程 钟开莱 机械工业出版社
+  volumes:
+  - label: 英文版
+    isbn13: '9787111699170'
+    year: 2022
+  original:
+    title: A Course in Probability Theory
+    authors:
+    - Kai Lai Chung
+    publisher: Academic Press
+    edition: 3rd
+    year: 2001
+  isbn_confidence: medium
+  edition_note: 机工 2022 年英文影印典藏版
+  sources:
+  - https://m.dushu.com/book/13901512
+- id: pr-chengshihong
+  title: 测度论与概率论基础
+  authors:
+  - 程士宏
+  publisher: 北京大学出版社
+  edition: 未核实
+  year: 2004
+  lang: zh
+  subject: probability
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - math_academia
+  why: 国内测度论概率的标准教材
+  best_for: 高年级、研究生
+  search: 测度论与概率论基础 程士宏 北京大学出版社
+  isbn_confidence: low
+- id: pr-blitzstein
+  title: Introduction to Probability (2nd ed.)
+  authors:
+  - Joseph K. Blitzstein
+  - Jessica Hwang
+  publisher: CRC Press
+  edition: 第2版
+  year: 2019
+  lang: en
+  subject: probability
+  type: 教材
+  level: 1
+  tier: A
+  goals:
+  - cross_cs
+  - stat_ds
+  - quant_finance
+  why: 哈佛 Stat 110 的教材，用故事和直觉讲概率，网上有完整公开课
+  best_for: 入门；转数据、量化方向；准备面试概率题
+  caution: 未见中文版，需买原版
+  search: Introduction to Probability Blitzstein Hwang
+  volumes:
+  - label: 英文原版
+    isbn13: '9781138369917'
+    year: 2019
+  original:
+    title: Introduction to Probability, Second Edition
+    authors:
+    - Blitzstein
+    - Hwang
+    publisher: CRC Press
+    edition: 2nd
+    year: 2019
+    isbn13: '9781138369917'
+  isbn_confidence: medium
+  edition_note: Routledge 官网确认 ISBN；官方补充资料在 stat110.net；未发现中文版
+  sources:
+  - https://www.routledge.com/Introduction-to-Probability-Second-Edition/Blitzstein-Hwang/p/book/9781138369917
+- id: pr-bertsekas
+  title: 概率导论（第2版·修订版）
+  authors:
+  - Dimitri P. Bertsekas
+  - John N. Tsitsiklis
+  translators:
+  - 郑忠国
+  - 童行伟
+  publisher: 人民邮电出版社
+  edition: 第2版（2009 版已确认；修订版 ISBN 未核实）
+  year: 2009
+  lang: zh
+  subject: probability
+  type: 教材
+  level: 1
+  tier: B
+  goals:
+  - cross_cs
+  why: MIT 概率课教材，工科风格，简洁
+  best_for: 想快速入门概率的同学
+  search: 概率导论 Bertsekas 人民邮电出版社
+  volumes:
+  - label: 第2版（2009）
+    isbn13: '9787115215444'
+    year: 2009
+  isbn_confidence: low
+  sources:
+  - https://book.douban.com/subject/4291764/
+- id: sp-yingyong
+  title: 应用随机过程
+  authors:
+  - 钱敏平
+  - 龚光鲁
+  - 陈大岳
+  - 章复熹
+  publisher: 高等教育出版社
+  edition: 未核实
+  year: 2011
+  lang: zh
+  subject: stochastic
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 北大教材，数学系随机过程课常用
+  best_for: 随机过程课主教材
+  search: 应用随机过程 钱敏平 龚光鲁 陈大岳 章复熹 高等教育出版社
+  isbn_confidence: low
+- id: sp-ross
+  title: 应用随机过程：概率模型导论（第11版）
+  authors:
+  - Sheldon M. Ross
+  translators:
+  - 龚光鲁
+  publisher: 人民邮电出版社
+  edition: 第11版
+  year: 2016
+  lang: zh
+  subject: stochastic
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - stat_ds
+  - quant_finance
+  why: 应用随机过程的经典入门，例子多
+  best_for: 应用取向入门；量化、运筹方向
+  caution: 版次较多，购买时核对最新版
+  search: 应用随机过程 概率模型导论 Ross 人民邮电出版社
+  volumes:
+  - label: 第11版
+    isbn13: '9787115404305'
+    year: 2016
+  original:
+    title: Introduction to Probability Models
+    authors:
+    - Sheldon M. Ross
+    publisher: Academic Press
+    edition: 12th
+    year: 2019
+    isbn13: '9780128143469'
+  isbn_confidence: medium
+  sources:
+  - https://book.douban.com/subject/26761202/
+  edition_note: 仅豆瓣：龚光鲁译，2016-04，确为第11版；没查到第12版中译本。同社英文版第11版是 9787115384744，不要混。
+- id: st-chenxiru
+  title: 数理统计学教程
+  authors:
+  - 陈希孺
+  - 倪国熙
+  publisher: 中国科学技术大学出版社
+  lang: zh
+  subject: statistics
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - stat_ds
+  - math_academia
+  why: 陈希孺的数理统计教材，思想讲得透
+  best_for: 数理统计深入学习
+  search: 数理统计学教程 陈希孺 倪国熙
+  isbn_confidence: medium
+  sources:
+  - https://book.douban.com/subject/3996242/
+  - https://item.jd.com/10082027846383.html
+  volumes:
+  - label: 全一册
+    isbn13: '9787312022821'
+    year: 2009
+  edition_note: 没轮到单独搜索，是查陈希孺《概率论与数理统计》时顺带看到的：ISBN 只在豆瓣摘要里出现（2009-07，陈希孺、倪国熙），京东只印证了出版时间，故 medium。
+  edition: 第1版（陈希孺文集）
+  year: 2009
+- id: st-chenxiru-intro
+  title: 概率论与数理统计
+  authors:
+  - 陈希孺
+  publisher: 中国科学技术大学出版社
+  year: 2009
+  lang: zh
+  subject: statistics
+  type: 教材
+  level: 1
+  tier: A
+  goals:
+  - stat_ds
+  - job_direct
+  why: 陈希孺写的入门书，把统计思想讲得很明白
+  best_for: 概率统计入门；想理解“统计到底在做什么”
+  search: 概率论与数理统计 陈希孺 中国科学技术大学出版社
+  isbn_confidence: high
+  sources:
+  - http://press.ustc.edu.cn/book/1770
+  - https://book.douban.com/subject/2201479/
+  volumes:
+  - label: 全一册
+    isbn13: '9787312018381'
+    year: 2009
+  edition_note: 中科大出版社官网与豆瓣一致，2009-02。
+  edition: 第1版（陈希孺文集）
+- id: st-weilaisheng
+  title: 数理统计（第二版）
+  authors:
+  - 韦来生
+  publisher: 科学出版社
+  year: 2015
+  lang: zh
+  subject: statistics
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - stat_ds
+  why: 中科大的数理统计教材
+  best_for: 数理统计课主教材
+  caution: 版次未核实
+  search: 数理统计 韦来生 科学出版社
+  volumes:
+  - label: 第二版
+    isbn13: '9787030465733'
+    year: 2015
+  isbn_confidence: high
+  sources:
+  - https://book.douban.com/subject/27617170/
+  - https://item.jd.com/12269833.html
+  - http://product.dangdang.com/23839965.html
+  edition_note: 豆瓣、京东、当当一致。库里年份 2008 是第一版（9787030217653）的年份，第二版应改 2015（2015-12）。
+  edition: 第二版
+- id: st-casella
+  title: 统计推断（原书第2版）
+  authors:
+  - George Casella
+  - Roger L. Berger
+  translators:
+  - 张忠占
+  - 傅莺莺
+  publisher: 机械工业出版社
+  edition: 原书第2版
+  lang: zh
+  subject: statistics
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - stat_ds
+  - abroad
+  why: 北美数理统计的标准教材
+  best_for: 出国读统计；想对接北美课程体系
+  search: 统计推断 Casella Berger 机械工业出版社
+  volumes:
+  - label: 英文影印版
+    isbn13: '9787111109457'
+  original:
+    title: Statistical Inference
+    authors:
+    - George Casella
+    - Roger L. Berger
+    publisher: Cengage/Duxbury
+    edition: 2nd
+    year: 2002
+    isbn13: '9780534243128'
+  isbn_confidence: medium
+  edition_note: 机工影印版 ISBN 已确认（出版年 2004/2012 来源不一）
+  sources:
+  - https://dushu.com/book/10113825
+  - https://book.douban.com/subject/1245344/
+  - https://lib.intl.zju.edu.cn/node/4106
+- id: st-mao-advanced
+  title: 高等数理统计（第二版）
+  authors:
+  - 茆诗松
+  - 王静龙
+  - 濮晓龙
+  publisher: 高等教育出版社
+  lang: zh
+  subject: statistics
+  type: 教材
+  level: 4
+  tier: B
+  goals:
+  - stat_ds
+  why: 高等数理统计的中文标准教材
+  best_for: 统计方向读研
+  search: 高等数理统计 茆诗松 王静龙 濮晓龙 高等教育出版社
+  isbn_confidence: low
+- id: st-islr
+  title: 统计学习导论：基于R应用
+  authors:
+  - Gareth James
+  - Daniela Witten
+  - Trevor Hastie
+  - Robert Tibshirani
+  translators:
+  - 王星
+  publisher: 机械工业出版社
+  edition: 第1版中译
+  year: 2015
+  lang: zh
+  subject: statistics
+  type: 教材
+  level: 1
+  tier: A
+  goals:
+  - stat_ds
+  - cross_cs
+  - job_direct
+  why: 统计学习的最佳入门书，数学要求低、案例好；作者官网提供正版免费电子版
+  best_for: 机器学习、数据科学入门；数学建模
+  caution: 中译本基于原书第 1 版
+  search: 统计学习导论 基于R应用 机械工业出版社
+  volumes:
+  - label: 中译本（基于R，据原书第1版）
+    isbn13: '9787111497714'
+    year: 2015
+  original:
+    title: 'An Introduction to Statistical Learning: with Applications in R'
+    authors:
+    - James
+    - Witten
+    - Hastie
+    - Tibshirani
+    publisher: Springer
+    edition: 2nd
+    year: 2021
+    isbn13: '9781071614174'
+    note: 第2版精装 ISBN 978-1-0716-1417-4（Springer 页面）；第1版 9781461471370；Python 版 ISLP 2023 精装 9783031387463，平装 9783031391897（abebooks 列出）
+  free_url: https://www.statlearning.com
+  free_url_checked: false
+  isbn_confidence: medium
+  edition_note: 中译本为 2015 年、王星译，基于原书第1版（R）；原书第2版（2021）与 Python 版（2023）暂无确认的中译
+  sources:
+  - https://tenlong.com.tw/products/9787111497714
+  - https://book.douban.com/subject/26409413/
+  - https://www.springer.com/978-1-0716-1417-4
+- id: st-wasserman
+  title: 'All of Statistics: A Concise Course in Statistical Inference'
+  authors:
+  - Larry Wasserman
+  publisher: Springer
+  year: 2004
+  lang: en
+  subject: statistics
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - stat_ds
+  - cross_cs
+  why: 一本书快速覆盖统计学全貌，为机器学习方向的人写的
+  best_for: 数学基础好、想快速补齐统计的同学
+  caution: 需买原版
+  search: All of Statistics Wasserman
+  volumes:
+  - label: 英文原版（精装）
+    isbn13: '9780387402727'
+    year: 2004
+  - label: 英文原版（平装）
+    isbn13: '9781441923226'
+    year: 2010
+  original:
+    title: All of Statistics
+    authors:
+    - Larry Wasserman
+    publisher: Springer
+    edition: 1st
+    year: 2004
+    isbn13: '9780387402727'
+  free_url: https://www.stat.cmu.edu/~larry/all-of-statistics/
+  free_url_checked: true
+  isbn_confidence: medium
+  sources:
+  - https://www.springer.com/978-1-4419-2322-6
+  - https://www.stat.cmu.edu/~larry/all-of-statistics/
+- id: st-regression
+  title: 应用回归分析
+  authors:
+  - 何晓群
+  - 刘文卿
+  publisher: 中国人民大学出版社
+  lang: zh
+  subject: statistics
+  type: 教材
+  level: 2
+  tier: B
+  goals:
+  - stat_ds
+  why: 应用回归分析的常用教材
+  best_for: 应用统计课程；数学建模
+  search: 应用回归分析 何晓群 刘文卿 中国人民大学出版社
+  isbn_confidence: low
+- id: st-timeseries
+  title: 应用时间序列分析
+  authors:
+  - 王燕
+  publisher: 中国人民大学出版社
+  lang: zh
+  subject: statistics
+  type: 教材
+  level: 2
+  tier: B
+  goals:
+  - stat_ds
+  - quant_finance
+  why: 时间序列分析的常用入门教材
+  best_for: 应用统计课程；数学建模、量化入门
+  search: 应用时间序列分析 王燕 中国人民大学出版社
+  isbn_confidence: low
+- id: st-multivariate
+  title: 应用多元统计分析
+  authors:
+  - 高惠璇
+  publisher: 北京大学出版社
+  lang: zh
+  subject: statistics
+  type: 教材
+  level: 2
+  tier: B
+  goals:
+  - stat_ds
+  why: 多元统计分析的常用教材
+  best_for: 应用统计课程；数学建模
+  search: 应用多元统计分析 高惠璇 北京大学出版社
+  isbn_confidence: low
+- id: na-liqingyang
+  title: 数值分析（第5版）
+  authors:
+  - 李庆扬
+  - 王能超
+  - 易大义
+  publisher: 清华大学出版社
+  edition: 第5版
+  lang: zh
+  subject: numerical
+  type: 教材
+  level: 2
+  tier: A
+  why: 国内最通用的数值分析教材
+  best_for: 数值分析课主教材；考研
+  search: 数值分析 李庆扬 王能超 易大义 清华大学出版社
+  isbn_confidence: low
+  sources:
+  - https://mirrors.sustech.edu.cn/courses/syllabus/html/MAT5002.html
+- id: na-xushufang
+  title: 数值线性代数（第二版）
+  authors:
+  - 徐树方
+  - 高立
+  - 张平文
+  publisher: 北京大学出版社
+  edition: 第二版
+  lang: zh
+  subject: numerical
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  why: 北大教材，数值线性代数的标准中文教材
+  best_for: 计算数学方向
+  search: 数值线性代数 徐树方 高立 张平文 北京大学出版社
+  isbn_confidence: low
+- id: na-trefethen
+  title: 数值线性代数
+  authors:
+  - Lloyd N. Trefethen
+  - David Bau III
+  translators:
+  - 陆金甫
+  - 关治
+  publisher: 人民邮电出版社
+  lang: zh
+  subject: numerical
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - math_academia
+  - abroad
+  - cross_cs
+  why: 四十讲，每讲几页，把数值线性代数的思想讲得极其漂亮
+  best_for: 计算数学、机器学习方向；学完高代后的最佳续篇之一
+  caution: 中译本在售情况未核实
+  search: 数值线性代数 Trefethen Bau
+  volumes:
+  - label: 英文原版
+    isbn13: '9780898713619'
+    year: 1997
+  original:
+    title: Numerical Linear Algebra
+    authors:
+    - Trefethen
+    - Bau
+    publisher: SIAM
+    edition: 1st
+    year: 1997
+    isbn13: '9780898713619'
+    note: '25周年版 2022: 9781611977158'
+  isbn_confidence: low
+  sources:
+  - https://people.maths.ox.ac.uk/trefethen/text.html
+- id: na-sauer
+  title: 数值分析
+  authors:
+  - Timothy Sauer
+  publisher: 机械工业出版社
+  lang: zh
+  subject: numerical
+  type: 教材
+  level: 2
+  tier: B
+  why: 例子和代码多，适合动手
+  best_for: 想边写代码边学数值分析
+  search: 数值分析 Sauer 机械工业出版社
+  volumes:
+  - label: 英文原版第3版
+    isbn13: '9780134696454'
+    year: 2018
+  original:
+    title: Numerical Analysis
+    authors:
+    - Timothy Sauer
+    publisher: Pearson
+    edition: 3rd
+    year: 2018
+    isbn13: '9780134696454'
+  isbn_confidence: low
+  sources:
+  - https://www.pearson.com/store/isbn-redirect/9780134696454
+- id: op-wenzaiwen
+  title: 最优化：建模、算法与理论
+  authors:
+  - 刘浩洋
+  - 户将
+  - 李勇锋
+  - 文再文
+  publisher: 高等教育出版社
+  year: 2020
+  lang: zh
+  subject: optimization
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - stat_ds
+  - cross_cs
+  why: 北大团队编写，建模、算法、理论并重，是目前很合适的中文最优化教材
+  best_for: 最优化课程；机器学习、运筹方向
+  search: 最优化 建模 算法与理论 文再文 高等教育出版社
+  free_url: https://bicmr.pku.edu.cn/~wenzw/optbook.html
+  free_url_checked: false
+  isbn_confidence: low
+  sources:
+  - https://bicmr.pku.edu.cn/content/show/3-259.html
+- id: op-boyd
+  title: 凸优化
+  authors:
+  - Stephen Boyd
+  - Lieven Vandenberghe
+  translators:
+  - 王书宁
+  - 许鋆
+  - 黄晓霖
+  publisher: 清华大学出版社
+  lang: zh
+  subject: optimization
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - stat_ds
+  - cross_cs
+  - quant_finance
+  why: 凸优化的标准教材，作者在斯坦福官网提供正版 PDF
+  best_for: 机器学习、运筹、量化方向
+  caution: 很厚，本科读前五章即可
+  search: 凸优化 Boyd 清华大学出版社
+  volumes:
+  - label: 全一册
+    isbn13: '9787302297567'
+    year: 2013
+  original:
+    title: Convex Optimization
+    authors:
+    - Boyd
+    - Vandenberghe
+    publisher: Cambridge University Press
+    edition: 1st
+    year: 2004
+    isbn13: '9780521833783'
+  free_url: https://web.stanford.edu/~boyd/cvxbook/
+  free_url_checked: false
+  isbn_confidence: high
+  sources:
+  - http://www.tup.tsinghua.edu.cn/booksCenter/book_03184903.html
+  - https://book.douban.com/subject/21249088/
+  - http://product.dangdang.com/23169882.html
+  edition_note: 清华社官网、豆瓣、当当一致，2013-01，译者王书宁、许鋆、黄晓霖，至今只有一版（2024-12 仍在重印）。
+  edition: 第1版
+  year: 2013
+- id: op-nocedal
+  title: Numerical Optimization (2nd ed.)
+  authors:
+  - Jorge Nocedal
+  - Stephen J. Wright
+  publisher: 科学出版社（影印）
+  edition: 2nd
+  year: 2006
+  lang: en
+  subject: optimization
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - stat_ds
+  why: 数值最优化的标准参考
+  best_for: 优化方向读研；需要实现算法时查阅
+  search: Numerical Optimization Nocedal Wright
+  volumes:
+  - label: 科学出版社影印版
+    isbn13: '9787030166753'
+    year: 2006
+  original:
+    title: Numerical Optimization
+    authors:
+    - Nocedal
+    - Wright
+    publisher: Springer
+    edition: 2nd
+    year: 2006
+    isbn13: '9780387303031'
+  isbn_confidence: medium
+  edition_note: 另有科学出版社《数值最优化（第二版）》9787030605511（2019，疑为影印，未确认）
+  sources:
+  - https://book.douban.com/subject/1734231/
+  - https://www.springer.com/978-0-387-30303-1
+- id: or-yunchouxue
+  title: 运筹学（第5版）
+  authors:
+  - 《运筹学》教材编写组
+  publisher: 清华大学出版社
+  lang: zh
+  subject: optimization
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - stat_ds
+  why: 国内最通用的运筹学教材
+  best_for: 运筹学课程；数学建模（线性规划、图论、排队论等）
+  caution: 版次较多，购买时核对最新版
+  search: 运筹学 教材编写组 清华大学出版社
+  volumes:
+  - label: 第5版
+    isbn13: '9787302590811'
+    year: 2021
+  isbn_confidence: medium
+  sources:
+  - https://www.tup.com.cn/wap/tsxqy.aspx?id=09304701
+  edition_note: 仅清华社官网：《运筹学》教材编写组，第5版 2021-10。库里版次为空，应填第5版。同一编写组另有《运筹学：本科版（第5版）》9787302607106，胡运权《运筹学教程（第5版）》9787302481256，都是别的书。
+  edition: 第5版
+  year: 2021
+- id: cb-brualdi
+  title: 组合数学（原书第5版）
+  authors:
+  - Richard A. Brualdi
+  translators:
+  - 冯速
+  publisher: 机械工业出版社
+  edition: 原书第5版
+  lang: zh
+  subject: discrete
+  type: 教材
+  level: 2
+  tier: A
+  why: 组合数学的标准入门教材
+  best_for: 组合数学课程；竞赛背景想系统化
+  search: 组合数学 Brualdi 机械工业出版社
+  volumes:
+  - label: 原书第5版
+    isbn13: '9787111377870'
+    year: 2012
+  original:
+    title: Introductory Combinatorics
+    authors:
+    - Brualdi
+    publisher: Pearson/Prentice Hall
+    edition: 5th
+    year: 2010
+    isbn13: '9780136020400'
+  isbn_confidence: high
+  sources:
+  - https://book.douban.com/subject/10606626/
+  - http://www.cmpedu.com/books/book/2052456.htm
+  - https://item.jd.com/10994978.html
+  - http://www.cmpedu.com/books/book/5607803.htm
+  edition_note: 豆瓣、机工教育网、京东一致，2012-05，译者冯速等。机工社 2024-04 另出了《原书第5版·典藏版》9787111748861（内容同为第5版，仅机工教育网一个来源）；若要指向最新印装可换成它，但需再找一个来源确认。
+  year: 2012
+- id: cb-concrete
+  title: 具体数学：计算机科学基础（第2版）
+  authors:
+  - Ronald L. Graham
+  - Donald E. Knuth
+  - Oren Patashnik
+  translators:
+  - 张明尧
+  - 张凡
+  publisher: 人民邮电出版社
+  edition: 第2版
+  lang: zh
+  subject: discrete
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - cross_cs
+  why: 求和、递推、生成函数、渐近分析的宝典，写得有趣
+  best_for: 算法方向；喜欢“算”的同学
+  caution: 习题很难
+  search: 具体数学 人民邮电出版社
+  volumes:
+  - label: 第2版
+    isbn13: '9787115308108'
+    year: 2013
+  original:
+    title: Concrete Mathematics
+    authors:
+    - Graham
+    - Knuth
+    - Patashnik
+    publisher: Addison-Wesley
+    edition: 2nd
+    year: 1994
+  isbn_confidence: high
+  sources:
+  - https://www.ituring.com.cn/book/932
+  - https://book.douban.com/subject/21323941/
+  edition_note: 图灵社区与豆瓣一致，2013-04，译者张明尧、张凡。
+  year: 2013
+- id: cb-rosen
+  title: 离散数学及其应用（原书第8版）
+  authors:
+  - Kenneth H. Rosen
+  translators:
+  - 徐六通
+  publisher: 机械工业出版社
+  edition: 原书第8版
+  lang: zh
+  subject: discrete
+  type: 教材
+  level: 1
+  tier: B
+  goals:
+  - cross_cs
+  why: 计算机专业的离散数学标准教材，内容全面、讲解平易
+  best_for: 转计算机时补离散数学
+  caution: 对数学系来说偏浅，查缺补漏即可
+  search: 离散数学及其应用 Rosen 机械工业出版社
+  volumes:
+  - label: 英文版·原书第8版
+    isbn13: '9787111645306'
+    year: 2020
+  - label: 英文精编版·原书第8版
+    isbn13: '9787111643029'
+    year: 2019
+  isbn_confidence: low
+  sources:
+  - https://dushu.com/book/13541423
+  - https://m.dushu.com/book/13745772
+- id: mm-jiangqiyuan
+  title: 数学模型（第六版）
+  authors:
+  - 姜启源
+  - 谢金星
+  - 叶俊
+  publisher: 高等教育出版社
+  edition: 第六版
+  year: 2024
+  lang: zh
+  subject: modeling
+  type: 教材
+  level: 1
+  tier: A
+  why: 国内数学建模的入门经典，重在“怎么把问题变成数学”
+  best_for: 第一次接触数学建模
+  caution: 看思想，不必做完习题
+  search: 数学模型 姜启源 谢金星 叶俊 高等教育出版社
+  isbn_confidence: medium
+  volumes:
+  - label: 第六版
+    isbn13: '9787040629637'
+    year: 2024
+  edition_note: 库里记的第五版已不是最新：高教社官网显示第六版 2024-08-30 出版，但只有官网一个来源，故 medium。第五版（2018-05）为 9787040492224，官网、豆瓣、京东一致，如仍想保留第五版可用它。
+  sources:
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=66d0ac6374ce561611bda697
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5a428194f18f967ee7f368e6
+  - https://book.douban.com/subject/30282496/
+- id: mm-sishoukui
+  title: 数学建模算法与应用（第3版）
+  authors:
+  - 司守奎
+  - 孙玺菁
+  publisher: 国防工业出版社
+  edition: 第3版
+  year: 2021
+  lang: zh
+  subject: modeling
+  type: 工具书
+  level: 2
+  tier: A
+  why: 建模竞赛的“算法字典”：规划、图论、评价、预测等方法配代码
+  best_for: 备战建模竞赛时按需查阅
+  caution: 不要通读，也不要照搬模型
+  search: 数学建模算法与应用 司守奎 孙玺菁 国防工业出版社
+  isbn_confidence: low
+  sources:
+  - https://product.suning.com/0070153176/12429720757.html
+- id: mm-sishoukui-py
+  title: Python数学实验与建模
+  authors:
+  - 司守奎
+  - 孙玺菁
+  publisher: 科学出版社
+  year: 2020
+  lang: zh
+  subject: modeling
+  type: 工具书
+  level: 2
+  tier: A
+  why: 上一本的 Python 版本
+  best_for: 用 Python 做建模的队伍
+  search: Python数学实验与建模 司守奎 孙玺菁 科学出版社
+  isbn_confidence: high
+  volumes:
+  - label: 全一册
+    isbn13: '9787030645272'
+    year: 2020
+  edition_note: 豆瓣、京东、科学出版社商城一致，2020-04。国防工业出版社的《Python数学建模算法与应用》（9787118124170）是另一本书。
+  sources:
+  - https://book.douban.com/subject/35066598/
+  - https://item.jd.com/12652849.html
+  edition: 第1版
+- id: mm-meerschaert
+  title: 数学建模方法与分析（原书第4版）
+  authors:
+  - Mark M. Meerschaert
+  translators:
+  - 刘来福
+  publisher: 机械工业出版社
+  edition: 原书第4版
+  year: 2015
+  lang: zh
+  subject: modeling
+  type: 教材
+  level: 2
+  tier: B
+  why: 用“五步法”贯穿优化、动态、概率三类模型，方法论清晰
+  best_for: 想系统学建模方法而不只是套算法
+  search: 数学建模方法与分析 Meerschaert 机械工业出版社
+  original:
+    title: Mathematical Modeling, 4th ed.
+    authors:
+    - Mark M. Meerschaert
+    publisher: Academic Press (Elsevier)
+    edition: 4th
+    year: 2013
+    isbn13: '9780123869128'
+  isbn_confidence: low
+  sources:
+  - https://shop.elsevier.com/books/mathematical-modeling/meerschaert/978-0-12-386912-8
+- id: mm-giordano
+  title: 数学建模（原书第5版）
+  authors:
+  - Frank R. Giordano
+  - William P. Fox
+  - Steven B. Horton
+  translators:
+  - 叶其孝
+  - 姜启源
+  publisher: 机械工业出版社
+  edition: 原书第5版
+  year: 2014
+  lang: zh
+  subject: modeling
+  type: 教材
+  level: 1
+  tier: B
+  why: 美国本科建模课教材，案例平易
+  best_for: 建模入门、美赛风格参考
+  search: 数学建模 Giordano 机械工业出版社
+  original:
+    title: A First Course in Mathematical Modeling, 5th ed.
+    authors:
+    - Giordano
+    - Fox
+    - Horton
+    publisher: Cengage/Brooks-Cole
+    edition: 5th
+    year: 2013
+    isbn13: '9781285050904'
+  isbn_confidence: low
+  sources:
+  - https://www.abebooks.com/9781285050904/First-Course-Mathematical-Modeling-Fox-1285050908/plp
+- id: mm-mcm-writing
+  title: 正确写作美国大学生数学建模竞赛论文（第2版）
+  authors:
+  - Jay Belanger
+  - 王杰
+  publisher: 高等教育出版社
+  lang: zh
+  subject: modeling
+  type: 工具书
+  level: 2
+  tier: A
+  goals:
+  - abroad
+  why: 专讲美赛论文怎么写：结构、摘要、英文表达
+  best_for: 参加美赛的队伍，负责写作的同学
+  search: 正确写作美国大学生数学建模竞赛论文 高等教育出版社
+  isbn_confidence: medium
+  volumes:
+  - label: 第2版
+    isbn13: '9787040476729'
+    year: 2017
+  edition_note: 仅高教社官网：第2版 2017-06，作者扩为 Jay Belanger、William P. Fox、王杰、毛紫阳（库里只有 Belanger、王杰，应补）。2013 年第1版为 9787040340143。
+  sources:
+  - https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=59cf537cba9eb884cf822442
+  edition: 第2版
+  year: 2017
+- id: mm-latex
+  title: LaTeX入门
+  authors:
+  - 刘海洋
+  publisher: 电子工业出版社
+  edition: 第1版
+  year: 2013
+  lang: zh
+  subject: modeling
+  type: 工具书
+  level: 1
+  tier: A
+  why: 中文 LaTeX 入门的首选参考书
+  best_for: 所有数学系学生；建模竞赛排版
+  caution: 出版较早，宏包细节以最新文档为准
+  search: LaTeX入门 刘海洋 电子工业出版社
+  volumes:
+  - isbn13: '9787121202087'
+    year: 2013
+  isbn_confidence: high
+  edition_note: 2013 年 6 月第 1 次印刷，定价 79 元；lshort 中文手册参考文献亦引用该 ISBN
+  sources:
+  - https://ctan.math.washington.edu/tex-archive/info/lshort/chinese/lshort-zh-cn.pdf
+- id: mm-pydata
+  title: 利用Python进行数据分析（原书第3版）
+  authors:
+  - Wes McKinney
+  translators:
+  - 陈松
+  publisher: 机械工业出版社
+  edition: 原书第3版
+  year: 2023
+  lang: zh
+  subject: modeling
+  type: 工具书
+  level: 1
+  tier: A
+  goals:
+  - stat_ds
+  - cross_cs
+  - job_direct
+  why: pandas 作者写的数据处理入门
+  best_for: 数学建模的数据处理；数据分析方向
+  search: 利用Python进行数据分析 McKinney 机械工业出版社
+  volumes:
+  - isbn13: '9787111726722'
+    year: 2023
+  isbn_confidence: high
+  edition_note: 译者陈松，2023-10 出版
+  sources:
+  - https://book.douban.com/subject/36632126/
+  - https://www.oreilly.com/library/view/li-yong-python-jin-xing-shu-ju-fen-xi-yuan-shu-di/9787111726722/chapter-11.html
+- id: cs-clrs
+  title: 算法导论（原书第4版）
+  authors:
+  - Thomas H. Cormen
+  - Charles E. Leiserson
+  - Ronald L. Rivest
+  - Clifford Stein
+  publisher: 机械工业出版社
+  edition: 原书第4版
+  year: 2026
+  lang: zh
+  subject: cs
+  type: 参考
+  level: 3
+  tier: A
+  goals:
+  - cross_cs
+  why: 算法的权威参考书，证明严格，数学系读起来有优势
+  best_for: 当参考书查阅；想把算法分析学扎实
+  caution: 太厚，不适合当第一本算法书
+  search: 算法导论 机械工业出版社
+  original:
+    title: Introduction to Algorithms
+    authors:
+    - Cormen
+    - Leiserson
+    - Rivest
+    - Stein
+    publisher: MIT Press
+    edition: 4th
+    year: 2022
+    isbn13: '9780262046305'
+    note: 第3版英文原版 9780262033848
+  isbn_confidence: medium
+  sources:
+  - https://www.cmpedu.com/books/book/5610910.htm
+  - https://book.douban.com/subject/38503600/
+  volumes:
+  - label: 核心篇
+    isbn13: '9787111800026'
+    year: 2026
+  edition_note: 库里记的原书第3版（2013）已不是最新：机工社 2026-05 出了原书第4版中译本，拆成《核心篇》和《扩展篇》两册，译者王刚、苏明（豆瓣）。核心篇 ISBN 有机工教育网和豆瓣两个来源；扩展篇的 ISBN 没查到，volumes 里故意缺，所以整体标 medium。第3版的 ISBN 本轮没查。
+- id: cs-sedgewick
+  title: 算法（第4版）
+  authors:
+  - Robert Sedgewick
+  - Kevin Wayne
+  translators:
+  - 谢路云
+  publisher: 人民邮电出版社
+  edition: 第4版
+  year: 2012
+  lang: zh
+  subject: cs
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - cross_cs
+  - job_direct
+  why: 配合普林斯顿公开课，图示清楚，Java 实现完整
+  best_for: 第一本数据结构与算法教材
+  search: 算法 第4版 Sedgewick 人民邮电出版社
+  volumes:
+  - isbn13: '9787115293800'
+    year: 2012
+  isbn_confidence: medium
+  edition_note: 中译本，谢路云译，2012-10，648 页；ISBN 出自苏宁商品页，非出版社官网；英文影印版（图灵）为 9787115271464
+  sources:
+  - https://product.suning.com/0070172873/12450206079.html
+- id: cs-liurujia
+  title: 算法竞赛入门经典（第2版）
+  authors:
+  - 刘汝佳
+  publisher: 清华大学出版社
+  edition: 第2版
+  year: 2014
+  lang: zh
+  subject: cs
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - cross_cs
+  why: 算法竞赛入门的经典“紫书”
+  best_for: 准备 ICPC、CCPC、蓝桥杯
+  caution: 出版较早，配合在线题库使用
+  search: 算法竞赛入门经典 刘汝佳 清华大学出版社
+  isbn_confidence: low
+- id: cs-jinjie
+  title: 算法竞赛进阶指南
+  authors:
+  - 李煜东
+  publisher: 河南电子音像出版社
+  edition: 第1版
+  year: 2018
+  lang: zh
+  subject: cs
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - cross_cs
+  why: 算法竞赛进阶的系统教程
+  best_for: 有基础后系统提高
+  caution: 是否仍在售未核实
+  search: 算法竞赛进阶指南 李煜东
+  volumes:
+  - isbn13: '9787893881985'
+    year: 2018
+  isbn_confidence: medium
+  sources:
+  - https://luogu.com.cn/training/400
+- id: cs-luoyongjun
+  title: 算法竞赛
+  authors:
+  - 罗勇军
+  - 郭卫斌
+  publisher: 清华大学出版社
+  edition: 第1版
+  year: 2022
+  lang: zh
+  subject: cs
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - cross_cs
+  why: 近年出版、覆盖面广的算法竞赛教材
+  best_for: 准备算法竞赛，想要较新的教材
+  search: 算法竞赛 罗勇军 郭卫斌 清华大学出版社
+  volumes:
+  - isbn13: '9787302615217'
+    year: 2022
+  isbn_confidence: medium
+  edition_note: 网店页面显示 2022-10 出版、定价 168 元、为单册
+  sources:
+  - https://product.suning.com/0070172873/12450362530.html
+- id: cs-csapp
+  title: 深入理解计算机系统（原书第3版）
+  authors:
+  - Randal E. Bryant
+  - David R. O'Hallaron
+  translators:
+  - 龚奕利
+  - 贺莲
+  publisher: 机械工业出版社
+  edition: 原书第3版
+  year: 2016
+  lang: zh
+  subject: cs
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - cross_cs
+  why: 从程序员视角讲计算机系统，配套实验非常有价值
+  best_for: 转计算机必读；跨考、求职面试的系统基础
+  caution: 要动手做实验才有收获
+  search: 深入理解计算机系统 机械工业出版社
+  isbn_confidence: high
+  sources:
+  - https://book.douban.com/subject/26912767/
+  - http://product.m.dangdang.com/product.php?pid=24106647&host=product.dangdang.com
+  - https://item.jd.com/66592455657.html
+  volumes:
+  - label: 原书第3版
+    isbn13: '9787111544937'
+    year: 2016
+  edition_note: 豆瓣、京东、当当一致，译者龚奕利、贺莲，2016-11/12。豆瓣另有一条 2026-05 的“原书第3版 精装版”9787111799733，仅此一个来源，未采用。
+- id: cs-dengjunhui
+  title: 数据结构（C++语言版）（第3版）
+  authors:
+  - 邓俊辉
+  publisher: 清华大学出版社
+  edition: 第3版
+  year: 2013
+  lang: zh
+  subject: cs
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - cross_cs
+  - job_direct
+  why: 清华教材，配套有完整的在线课程
+  best_for: 数据结构入门；计算机考研
+  search: 数据结构 C++语言版 邓俊辉 清华大学出版社
+  isbn_confidence: high
+  volumes:
+  - label: 第3版
+    isbn13: '9787302330646'
+    year: 2013
+  edition_note: 清华社官网、豆瓣、京东一致，2013-09，仍在重印（2025-01 印次）。配套《习题解析》是 9787302330653，不要混。
+  sources:
+  - https://www.tup.tsinghua.edu.cn/bookscenter/book_05358102.html
+  - https://book.douban.com/subject/25859528/
+  - https://item.jd.com/11327148.html
+- id: cs-yanweimin
+  title: 数据结构（C语言版）
+  authors:
+  - 严蔚敏
+  - 吴伟民
+  publisher: 清华大学出版社
+  edition: 第1版
+  year: 1997
+  lang: zh
+  subject: cs
+  type: 教材
+  level: 2
+  tier: B
+  goals:
+  - cross_cs
+  why: 国内最通用的数据结构教材，很多院校考研指定它
+  best_for: 计算机考研
+  caution: 代码是类 C 伪代码，写法偏旧
+  search: 数据结构 C语言版 严蔚敏 清华大学出版社
+  volumes:
+  - label: 清华版（严蔚敏、吴伟民）
+    isbn13: '9787302147510'
+  - label: 人民邮电版第2版（严蔚敏、李冬梅、吴伟民）
+    isbn13: '9787115379504'
+  isbn_confidence: medium
+  edition_note: 清华版该 ISBN 的出版年著录矛盾（2018-06？）
+  sources:
+  - https://www.abebooks.co.uk/9787302147510/data-structures-C-language-version-Tsinghua-7302147515/plp
+  - https://product.suning.com/0071615541/12446520509.html
+- id: cs-python-crash
+  title: Python编程：从入门到实践（第3版）
+  authors:
+  - Eric Matthes
+  translators:
+  - 袁国忠
+  publisher: 人民邮电出版社
+  edition: 第3版
+  year: 2023
+  lang: zh
+  subject: cs
+  type: 教材
+  level: 1
+  tier: A
+  goals:
+  - cross_cs
+  - stat_ds
+  - job_direct
+  why: 零基础学 Python 最顺手的一本，后半部分是完整项目
+  best_for: 第一门编程语言
+  search: Python编程 从入门到实践 人民邮电出版社
+  isbn_confidence: low
+  sources:
+  - https://book.douban.com/subject/35196328/
+- id: cs-cppprimer
+  title: C++ Primer 中文版（第5版）
+  authors:
+  - Stanley B. Lippman
+  - Josée Lajoie
+  - Barbara E. Moo
+  translators:
+  - 王刚
+  - 杨巨峰
+  publisher: 电子工业出版社
+  edition: 第5版
+  year: 2013
+  lang: zh
+  subject: cs
+  type: 参考
+  level: 2
+  tier: B
+  goals:
+  - cross_cs
+  why: C++ 的权威教程
+  best_for: 需要系统掌握 C++ 时当参考书
+  caution: 很厚；打算法竞赛只需掌握其中一小部分
+  search: C++ Primer 中文版 第5版 电子工业出版社
+  volumes:
+  - isbn13: '9787121155352'
+    year: 2013
+  original:
+    title: C++ Primer, 5th ed.
+    authors:
+    - Lippman
+    - Lajoie
+    - Moo
+    publisher: Addison-Wesley
+    edition: 5th
+    year: 2012
+    isbn13: '9780321714114'
+  isbn_confidence: medium
+  sources:
+  - https://product.suning.com/0071486797/12424902989.html
+  - https://book.douban.com/subject/24089577/
+- id: ml-zhouzhihua
+  title: 机器学习
+  authors:
+  - 周志华
+  publisher: 清华大学出版社
+  edition: 第1版
+  year: 2016
+  lang: zh
+  subject: ml
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - cross_cs
+  - stat_ds
+  why: 俗称“西瓜书”，中文机器学习入门的首选，覆盖面广
+  best_for: 机器学习第一本书
+  caution: 公式推导较简略，可配合开源的公式推导笔记
+  search: 机器学习 周志华 清华大学出版社
+  volumes:
+  - isbn13: '9787302423287'
+    year: 2016
+  isbn_confidence: medium
+  edition_note: ISBN 出自介绍页（出版日期 2016-01，页面印次 2022-10）
+  sources:
+  - https://book.douban.com/subject/26708119/
+- id: ml-lihang
+  title: 统计学习方法（第2版）
+  authors:
+  - 李航
+  publisher: 清华大学出版社
+  edition: 第2版
+  year: 2019
+  lang: zh
+  subject: ml
+  type: 教材
+  level: 3
+  tier: A
+  goals:
+  - cross_cs
+  - stat_ds
+  why: 每个算法都有完整的数学推导，数学系读起来很对胃口
+  best_for: 想把经典算法的推导弄清楚；面试准备
+  search: 统计学习方法 李航 清华大学出版社
+  isbn_confidence: high
+  volumes:
+  - label: 第2版
+    isbn13: '9787302517276'
+    year: 2019
+  edition_note: 清华社官网、豆瓣、当当一致，2019-05。李航 2022 年的《机器学习方法》（9787302597308）是另一本书。
+  sources:
+  - http://www.tup.tsinghua.edu.cn/Wap/tsxqy.aspx?id=08132901
+  - https://book.douban.com/subject/33437381/
+  - https://product.dangdang.com/29748615.html
+- id: ml-d2l
+  title: 动手学深度学习（PyTorch版）
+  authors:
+  - 阿斯顿·张
+  - 李沐
+  - 扎卡里·C.立顿
+  - 亚历山大·J.斯莫拉
+  publisher: 人民邮电出版社
+  year: 2023
+  lang: zh
+  subject: ml
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - cross_cs
+  why: 代码和讲解一体，官网可免费阅读，并有配套公开课
+  best_for: 深度学习入门，边读边跑代码
+  search: 动手学深度学习 人民邮电出版社
+  free_url: https://zh.d2l.ai
+  free_url_checked: false
+  isbn_confidence: high
+  volumes:
+  - label: 全一册
+    isbn13: '9787115600820'
+    year: 2023
+  edition_note: 豆瓣、京东、当当一致。豆瓣另有一条精装本 9787115600806，仅一个来源，未采用。
+  sources:
+  - https://book.douban.com/subject/36142067/
+  - http://product.m.dangdang.com/product.php?pid=29511471&host=product.dangdang.com
+  - https://item.jd.com/10069927314956.html
+  edition: 第1版
+- id: ml-goodfellow
+  title: 深度学习
+  authors:
+  - Ian Goodfellow
+  - Yoshua Bengio
+  - Aaron Courville
+  translators:
+  - 赵申剑
+  publisher: 人民邮电出版社
+  year: 2017
+  lang: zh
+  subject: ml
+  type: 参考
+  level: 3
+  tier: B
+  goals:
+  - cross_cs
+  why: 俗称“花书”，深度学习的理论参考
+  best_for: 需要查深度学习理论背景时
+  caution: 部分内容已显陈旧，不建议当入门书
+  search: 深度学习 Goodfellow 人民邮电出版社
+  free_url: https://www.deeplearningbook.org
+  free_url_checked: false
+  isbn_confidence: low
+- id: ml-prml
+  title: Pattern Recognition and Machine Learning
+  authors:
+  - Christopher M. Bishop
+  publisher: Springer
+  year: 2006
+  lang: en
+  subject: ml
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - cross_cs
+  - stat_ds
+  why: 贝叶斯视角下的机器学习经典
+  best_for: 准备做机器学习研究
+  caution: 需要扎实的概率和线性代数
+  search: Pattern Recognition and Machine Learning Bishop
+  volumes:
+  - label: hardcover
+    isbn13: '9780387310732'
+    year: 2006
+  isbn_confidence: high
+  edition_note: Springer 与 UT Austin 引文记录一致。只有一版；2016 年的平装重印本是 9781493938438（仅 Springer 一个来源）。
+  sources:
+  - https://link.springer.com/book/9780387310732
+  - https://cs.utexas.edu/~shivaram/readings/b2hd-Bishop2006.html
+  edition: 1st
+- id: ml-mml
+  title: Mathematics for Machine Learning
+  authors:
+  - Marc Peter Deisenroth
+  - A. Aldo Faisal
+  - Cheng Soon Ong
+  publisher: Cambridge University Press
+  year: 2020
+  lang: en
+  subject: ml
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - cross_cs
+  - stat_ds
+  why: 专门梳理机器学习需要的数学，官网免费
+  best_for: 检查自己数学基础和机器学习之间的连接
+  caution: 英文
+  search: Mathematics for Machine Learning
+  volumes:
+  - label: 英文原版
+    year: 2020
+  free_url: https://mml-book.github.io
+  free_url_checked: false
+  isbn_confidence: low
+- id: ml-uml
+  title: 深入理解机器学习：从原理到算法
+  authors:
+  - Shai Shalev-Shwartz
+  - Shai Ben-David
+  translators:
+  - 张文生
+  publisher: 机械工业出版社
+  year: 2016
+  lang: zh
+  subject: ml
+  type: 教材
+  level: 4
+  tier: B
+  goals:
+  - cross_cs
+  - math_academia
+  why: 从 PAC 学习理论讲起，是学习理论的标准入门
+  best_for: 数学系想做机器学习理论的同学
+  search: 深入理解机器学习 从原理到算法 机械工业出版社
+  isbn_confidence: low
+- id: ml-esl
+  title: The Elements of Statistical Learning (2nd ed.)
+  authors:
+  - Trevor Hastie
+  - Robert Tibshirani
+  - Jerome Friedman
+  publisher: Springer
+  edition: 2nd
+  year: 2009
+  lang: en
+  subject: ml
+  type: 参考
+  level: 4
+  tier: A
+  goals:
+  - stat_ds
+  why: 统计学习的权威参考书
+  best_for: 统计、机器学习方向深入
+  caution: 难度高，读 ISLR 之后再看
+  search: The Elements of Statistical Learning
+  volumes:
+  - label: 英文原版
+    year: 2009
+  isbn_confidence: low
+- id: ml-qiuxipeng
+  title: 神经网络与深度学习
+  authors:
+  - 邱锡鹏
+  publisher: 机械工业出版社
+  year: 2020
+  lang: zh
+  subject: ml
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - cross_cs
+  why: 俗称“蒲公英书”，中文深度学习教材里数学讲得最清楚的一本，作者公开了电子版
+  best_for: 深度学习的原理入门
+  search: 神经网络与深度学习 邱锡鹏 机械工业出版社
+  free_url: https://nndl.github.io
+  free_url_checked: false
+  isbn_confidence: low
+- id: fin-hull
+  title: 期权、期货及其他衍生产品（原书第11版）
+  authors:
+  - John C. Hull
+  translators:
+  - 王勇
+  - 索吾林
+  - 张翔
+  publisher: 机械工业出版社
+  edition: 原书第11版
+  year: 2022
+  lang: zh
+  subject: finance
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - quant_finance
+  why: 衍生品的标准入门教材，业界几乎人人读过
+  best_for: 金融工程、量化入门
+  search: 期权 期货及其他衍生产品 Hull 机械工业出版社
+  volumes:
+  - label: 中译本
+    isbn13: '9787111716440'
+    year: 2022
+  - label: 影印版（英文）
+    isbn13: '9787111708759'
+    year: 2022
+  original:
+    title: Options, Futures, and Other Derivatives, 11th ed.
+    author: John C. Hull
+    publisher: Pearson
+    edition: 11th
+    year: 2021
+    isbn13: '9780136939979'
+  isbn_confidence: medium
+  edition_note: ISBN来自CIP页，建议再核对
+  sources:
+  - https://imobile.qq.com/read/1047684131/2
+  - https://opac.uibe.edu.cn/opac/book/2689c4e7d3ad866f79d58aac2d77ed50
+- id: fin-shreve
+  title: 金融随机分析 第2卷 连续时间模型（修订版）
+  authors:
+  - Steven E. Shreve
+  translators:
+  - 陈启宏
+  - 陈迪华
+  publisher: 上海财经大学出版社
+  lang: zh
+  subject: finance
+  type: 教材
+  level: 4
+  tier: A
+  goals:
+  - quant_finance
+  why: 金融随机分析的标准教材，数学系读起来有明显优势
+  best_for: 金融数学读研；量化研究
+  caution: 需要概率论和一点测度论；国内版本信息未核实
+  search: 金融随机分析 Shreve
+  volumes:
+  - label: 第2卷（修订版）
+    isbn13: '9787564221553'
+    year: 2015
+  original:
+    title: 'Stochastic Calculus for Finance II: Continuous-Time Models'
+    author: Steven E. Shreve
+    publisher: Springer
+    edition: 1st
+    year: 2004
+    isbn13: '9780387401010'
+  isbn_confidence: medium
+  sources:
+  - https://book.douban.com/subject/26581576/
+  - https://book.douban.com/subject/3369848/
+  edition_note: 仅豆瓣一个来源：2008-10 初版为 9787564202675，2015-06 出了修订版（陈启宏、陈迪华译）。版次应记为修订版 / 2015。世界图书出版公司另有同名影印本，不是这个译本。
+  edition: 修订版
+  year: 2015
+- id: fin-greenbook
+  title: A Practical Guide To Quantitative Finance Interviews
+  authors:
+  - Xinfeng Zhou
+  publisher: 自出版
+  edition: 2020版
+  year: 2020
+  lang: en
+  subject: finance
+  type: 习题
+  level: 2
+  tier: A
+  goals:
+  - quant_finance
+  why: 俗称“绿皮书”，量化面试题的经典合集
+  best_for: 准备量化实习和校招面试
+  caution: 需买原版
+  search: A Practical Guide To Quantitative Finance Interviews
+  volumes:
+  - label: 英文原版（2020）
+    isbn13: '9781735028804'
+    year: 2020
+  original:
+    title: A Practical Guide To Quantitative Finance Interviews
+    author: Xinfeng Zhou
+    publisher: 自出版
+    edition: '2020'
+    year: 2020
+    isbn13: '9781735028804'
+  isbn_confidence: medium
+  edition_note: 旧版：2008 Lulu 9781435715752；CreateSpace 9781438236667
+  sources:
+  - https://booksrun.com/9781735028804-a-practical-guide-to-quantitative-finance-interviews
+- id: fin-heard
+  title: 'Heard on the Street: Quantitative Questions from Wall Street Job Interviews'
+  authors:
+  - Timothy Falcon Crack
+  publisher: Timothy Falcon Crack（自出版）
+  edition: Revised 26th
+  year: 2025
+  lang: en
+  subject: finance
+  type: 习题
+  level: 2
+  tier: B
+  goals:
+  - quant_finance
+  why: 另一本经典的量化面试题集
+  best_for: 量化面试准备
+  caution: 需买原版
+  search: Heard on the Street Quantitative Questions
+  volumes:
+  - label: 英文原版 26th（2025-09）
+    isbn13: '9781067058326'
+    year: 2025
+  - label: 英文原版 Revised 25th（2024）
+    isbn13: '9781991155481'
+    year: 2024
+  isbn_confidence: medium
+  edition_note: 作者书店列出2025年9月第26版；第25版2024年8月；第26版ISBN仅一处来源
+  sources:
+  - https://www.thriftbooks.com/w/heard-on-the-street-quantitative-questions-from-wall-street-job-interviews-revised-25th_timothy-falcon-crack/53626411
+  - https://readings.com.au/product/9781991155481/heard-on-the-street--timothy-falcon-crack--2024--9781991155481
+- id: fin-xugao
+  title: 金融经济学二十五讲
+  authors:
+  - 徐高
+  publisher: 中国人民大学出版社
+  year: 2018
+  lang: zh
+  subject: finance
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - quant_finance
+  why: 用清晰的逻辑把金融经济学的主线讲明白
+  best_for: 数学系补金融理论基础
+  search: 金融经济学二十五讲 徐高 中国人民大学出版社
+  isbn_confidence: high
+  volumes:
+  - label: 全一册
+    isbn13: '9787300258232'
+    year: 2018
+  edition_note: 豆瓣、当当、京东一致，2018-07。
+  sources:
+  - https://book.douban.com/subject/30296163/
+  - http://product.dangdang.com/25320419.html
+  - https://item.jd.com/31299715813.html
+  edition: 第1版
+- id: econ-wooldridge
+  title: 计量经济学导论：现代观点
+  authors:
+  - Jeffrey M. Wooldridge
+  translators:
+  - 费剑平
+  publisher: 中国人民大学出版社
+  edition: 第六版
+  year: 2018
+  lang: zh
+  subject: finance
+  type: 教材
+  level: 2
+  tier: A
+  goals:
+  - quant_finance
+  - stat_ds
+  why: 计量经济学的标准入门教材
+  best_for: 经济金融方向；需要做实证分析
+  search: 计量经济学导论 现代观点 伍德里奇 中国人民大学出版社
+  volumes:
+  - label: 人大中译本（第六版）
+    year: 2018
+  - label: 清华影印删减版 第7版
+    isbn13: '9787302603771'
+    year: 2022
+  isbn_confidence: low
+  sources:
+  - https://m.bookschina.com/8922802.htm
+- id: econ-varian
+  title: 微观经济学：现代观点（第九版）
+  authors:
+  - Hal R. Varian
+  translators:
+  - 费方域
+  publisher: 格致出版社
+  edition: 第九版
+  year: 2015
+  lang: zh
+  subject: finance
+  type: 教材
+  level: 1
+  tier: B
+  goals:
+  - quant_finance
+  why: 微观经济学的标准中级教材
+  best_for: 跨考经济金融时补基础
+  search: 微观经济学 现代观点 范里安 格致出版社
+  isbn_confidence: low
+  sources:
+  - https://book.douban.com/subject/3930857/
+- id: cu-courant
+  title: 什么是数学：对思想和方法的基本研究（第四版）
+  authors:
+  - R.柯朗
+  - H.罗宾
+  translators:
+  - 左平
+  - 张饴慈
+  publisher: 复旦大学出版社
+  edition: 中文版第四版
+  year: 2017
+  lang: zh
+  subject: culture
+  type: 读物
+  level: 1
+  tier: A
+  goals:
+  - teacher
+  - undecided
+  why: 用高中数学就能读的数学全景，告诉你数学究竟在研究什么
+  best_for: 大一新生；还不确定自己是否喜欢数学的人
+  search: 什么是数学 柯朗 罗宾 复旦大学出版社
+  volumes:
+  - label: 第四版
+    isbn13: '9787309128109'
+    year: 2017
+  isbn_confidence: high
+  sources:
+  - https://book.douban.com/subject/27061912/
+  - https://product.dangdang.com/633095636.html
+  - https://item.jd.com/25568959873.html
+  edition_note: 库里记的是 2005 年增订版（9787309044546）；之后有 2012 年版（9787309086232），目前在售的是 2017-03 的中文版第四版。版次、年份应改为第四版 / 2017，译者左平、张饴慈不变。
+- id: cu-kline
+  title: 古今数学思想（新版，共三册）
+  authors:
+  - 莫里斯·克莱因
+  translators:
+  - 朱学贤
+  - 申又枨
+  publisher: 上海科学技术出版社
+  year: 2013
+  lang: zh
+  subject: culture
+  type: 读物
+  level: 2
+  tier: B
+  goals:
+  - teacher
+  why: 一部按思想发展写成的数学史
+  best_for: 想知道所学的课程是怎么来的
+  caution: 篇幅很大，按专题挑读
+  search: 古今数学思想 克莱因 上海科学技术出版社
+  volumes:
+  - label: 第一册
+    isbn13: '9787547817179'
+    year: 2013
+  - label: 第二册
+    isbn13: '9787547817186'
+    year: 2013
+  - label: 第三册
+    isbn13: '9787547817193'
+    year: 2013
+  isbn_confidence: medium
+  sources:
+  - https://book.douban.com/subject/25809761/
+  - http://www.sstp.cn/science/691.html
+  - https://book.douban.com/subject/25809763/
+  - https://book.douban.com/subject/20286693/
+  edition_note: 库里记的 2002 年版（当时四册）已被 2013 年新版（三册）取代。第一册有上海科技社官网和豆瓣两个来源；第二、三册只有豆瓣，故整体 medium。各册译者不同（张理京、张锦炎、江泽涵等；第一册豆瓣与官网写法还不一致），库里“朱学贤、申又枨”只是其中一部分译者，建议改成“张理京、张锦炎、江泽涵等”并核对版权页。
+  edition: 2013 年新版
+- id: cu-hardy
+  title: 一个数学家的辩白（双语版）
+  authors:
+  - G.H.哈代
+  publisher: 人民邮电出版社
+  edition: 双语版
+  year: 2020
+  lang: zh
+  subject: culture
+  type: 读物
+  level: 1
+  tier: B
+  goals:
+  - undecided
+  why: 一位纯数学家对“为什么做数学”的自白
+  best_for: 想了解数学家的内心
+  caution: 观点很个人化，不必全盘接受
+  search: 一个数学家的辩白 哈代
+  volumes:
+  - label: 双语版
+    isbn13: '9787115523471'
+    year: 2020
+  isbn_confidence: medium
+  edition_note: 其他在售版本：商务印书馆2007 9787100051521；大连理工2009 9787561145760
+  sources:
+  - https://book.douban.com/subject/34954763/
+- id: cu-pcm
+  title: 普林斯顿数学指南
+  authors:
+  - Timothy Gowers
+  publisher: 科学出版社
+  lang: zh
+  subject: culture
+  type: 参考
+  level: 2
+  tier: A
+  goals:
+  - math_academia
+  - undecided
+  why: 数学各分支的权威导览，由众多一流数学家撰写
+  best_for: 选方向前了解各分支在做什么
+  caution: 是大部头，当词典查阅；国内版本信息未核实
+  search: 普林斯顿数学指南
+  volumes:
+  - label: 第一卷
+  - label: 第二卷
+  - label: 第三卷
+  original:
+    title: The Princeton Companion to Mathematics
+    author: Timothy Gowers (ed.)
+    publisher: Princeton University Press
+    edition: 1st
+    year: 2008
+  isbn_confidence: low
+- id: cu-proofs-book
+  title: 数学天书中的证明
+  authors:
+  - Martin Aigner
+  - Günter M. Ziegler
+  translators:
+  - 冯荣权
+  publisher: 高等教育出版社
+  lang: zh
+  subject: culture
+  type: 读物
+  level: 2
+  tier: A
+  goals:
+  - math_academia
+  why: 收集了一批“来自天书”的漂亮证明
+  best_for: 想体会数学之美；找课外读物
+  search: 数学天书中的证明 高等教育出版社
+  original:
+    title: Proofs from THE BOOK, 6th ed.
+    author: Aigner, Ziegler
+    publisher: Springer
+    edition: 6th
+    year: 2018
+    isbn13: '9783662572641'
+  isbn_confidence: low
+  sources:
+  - https://www.springer.com/978-3-662-57264-1
+- id: cu-stewart-letters
+  title: 给年青数学人的信
+  authors:
+  - 伊恩·斯图尔特
+  translators:
+  - 李隆生
+  publisher: 商务印书馆
+  year: 2020
+  lang: zh
+  subject: culture
+  type: 读物
+  level: 1
+  tier: A
+  goals:
+  - undecided
+  - math_academia
+  why: 以书信的形式回答一个数学系学生从入学到成为数学家会遇到的问题
+  best_for: 大一新生；纠结要不要继续读数学
+  search: 给年青数学人的信 伊恩·斯图尔特 商务印书馆
+  volumes:
+  - isbn13: '9787100187541'
+    year: 2020
+  original:
+    title: Letters to a Young Mathematician
+    author: Ian Stewart
+    publisher: Basic Books
+    edition: 1st
+    year: 2006
+    isbn13: '9780465082315'
+  isbn_confidence: high
+  edition_note: 译者是李隆生（非李隽）；商务印书馆2020年9月，新科学人丛书
+  sources:
+  - https://book.douban.com/subject/35245167/
+- id: cu-tao-solving
+  title: 陶哲轩教你学数学
+  authors:
+  - 陶哲轩
+  translators:
+  - 李馨
+  publisher: 人民邮电出版社
+  year: 2017
+  lang: zh
+  subject: culture
+  type: 读物
+  level: 1
+  tier: B
+  why: 陶哲轩少年时写的解题书，展示完整的思考过程
+  best_for: 想看“高手是怎么想题的”
+  search: 陶哲轩教你学数学 人民邮电出版社
+  isbn_confidence: low
+- id: cu-yau
+  title: 我的几何人生：丘成桐自传
+  authors:
+  - 丘成桐
+  - 史蒂夫·纳迪斯
+  publisher: 译林出版社
+  year: 2021
+  lang: zh
+  subject: culture
+  type: 读物
+  level: 1
+  tier: B
+  goals:
+  - math_academia
+  why: 丘成桐的自传，能看到一位数学家的成长和数学界的真实样貌
+  best_for: 对学术道路好奇的同学
+  search: 我的几何人生 丘成桐自传 译林出版社
+  volumes:
+  - label: 成人版（2021）
+    isbn13: '9787544785327'
+    year: 2021
+  - label: 青少版（2022，夏木清译；ISBN来源有冲突）
+    year: 2022
+  isbn_confidence: low
+  sources:
+  - https://product.suning.com/0071615541/12447126465.html
+- id: lm-oakley
+  title: 学习之道
+  authors:
+  - 芭芭拉·奥克利
+  translators:
+  - 教育无边界字幕组
+  publisher: 机械工业出版社
+  edition: 第1版
+  year: 2016
+  lang: zh
+  subject: study_method
+  type: 读物
+  level: 1
+  tier: A
+  why: 作者从数学差生变成工程学教授，讲专注与发散两种模式、组块、如何对付拖延
+  best_for: 觉得自己“不是学数学的料”的同学；大一新生
+  caution: 2016 年版与 2020 年另一本同名书不是一回事，购买时看清作者译者
+  search: 学习之道 芭芭拉·奥克利 机械工业出版社
+  volumes:
+  - isbn13: '9787111552062'
+    year: 2016
+  original:
+    title: A Mind for Numbers
+    author: Barbara Oakley
+    publisher: TarcherPerigee
+    edition: 1st
+    year: 2014
+  isbn_confidence: medium
+  edition_note: 对应2016年版（苏宁页显示后续印次）；2020年另有汪幼枫译9787111632412，是不同的书，勿混淆
+  sources:
+  - https://product.suning.com/0070172873/12450499419.html
+- id: lm-makeitstick
+  title: 认知天性：让学习轻而易举的心理学规律
+  authors:
+  - 彼得·C.布朗
+  - 亨利·L.罗迪格三世
+  - 马克·A.麦克丹尼尔
+  translators:
+  - 邓峰
+  publisher: 中信出版社
+  year: 2018
+  lang: zh
+  subject: study_method
+  type: 读物
+  level: 1
+  tier: A
+  why: 用认知心理学实验说明：主动回忆、间隔练习、穿插练习比反复重读有效得多
+  best_for: 所有人；复习效率低的同学
+  search: 认知天性 中信出版社
+  volumes:
+  - isbn13: '9787508694672'
+    year: 2018
+  isbn_confidence: high
+  sources:
+  - https://book.douban.com/subject/30353486/
+- id: lm-deepwork
+  title: 深度工作
+  authors:
+  - 卡尔·纽波特
+  translators:
+  - 宋伟
+  publisher: 江西人民出版社
+  year: 2017
+  lang: zh
+  subject: study_method
+  type: 读物
+  level: 1
+  tier: A
+  why: 讲如何安排不被打断的长时间专注，数学学习恰恰最需要这个
+  best_for: 被手机和碎片时间困扰的同学
+  search: 深度工作 卡尔·纽波特
+  volumes:
+  - isbn13: '9787210093213'
+    year: 2017
+  isbn_confidence: high
+  edition_note: 2023年民主与建设出版社另有版本 9787513943239
+  sources:
+  - https://book.douban.com/subject/27056409/
+- id: lm-straight-a
+  title: How to Become a Straight-A Student
+  authors:
+  - Cal Newport
+  publisher: Three Rivers Press
+  year: 2006
+  lang: en
+  subject: study_method
+  type: 读物
+  level: 1
+  tier: B
+  why: 来自对高分学生的访谈：时间管理、记笔记、备考的具体做法
+  best_for: 想要一套可照做的学习流程
+  caution: 未见简体中文版
+  search: How to Become a Straight-A Student Cal Newport
+  volumes:
+  - label: 英文原版
+    isbn13: '9780767922715'
+    year: 2006
+  original:
+    title: How to Become a Straight-A Student
+    author: Cal Newport
+    publisher: Three Rivers Press
+    edition: 1st
+    year: 2006
+    isbn13: '9780767922715'
+  isbn_confidence: medium
+  edition_note: 未发现简体中文版
+  sources:
+  - https://book.douban.com/subject/2516411/
+- id: pl-dyl
+  title: 斯坦福大学人生设计课
+  authors:
+  - 比尔·博内特
+  - 戴夫·伊万斯
+  translators:
+  - 周芳芳
+  publisher: 中信出版社
+  year: 2017
+  lang: zh
+  subject: planning
+  type: 读物
+  level: 1
+  tier: A
+  goals:
+  - undecided
+  why: 斯坦福人生设计课的同名书：用设计思维规划人生，核心工具是奥德赛计划和原型验证
+  best_for: 不知道以后做什么、在几条路之间纠结的同学
+  search: 斯坦福大学人生设计课 中信出版社
+  volumes:
+  - isbn13: '9787508677835'
+    year: 2017
+  isbn_confidence: high
+  edition_note: 续作中文版《设计你的工作和人生》中信出版社2021-08，ISBN 9787521733662（来自苏宁页，未交叉核实）
+  sources:
+  - https://book.douban.com/subject/27601926/
+- id: pl-sogood
+  title: 优秀到不能被忽视
+  authors:
+  - 卡尔·纽波特
+  publisher: 北京联合出版公司
+  year: 2016
+  lang: zh
+  subject: planning
+  type: 读物
+  level: 1
+  tier: A
+  goals:
+  - undecided
+  why: 观点鲜明：不要先找“热爱”，先积累稀缺的能力，热爱会随之而来
+  best_for: 纠结“我到底喜不喜欢数学”的同学
+  search: 优秀到不能被忽视 卡尔·纽波特
+  isbn_confidence: high
+  sources:
+  - https://book.douban.com/subject/26781120/
+  - https://product.dangdang.com/23948491.html
+  volumes:
+  - label: 全一册
+    isbn13: '9787550275140'
+    year: 2016
+  edition_note: 豆瓣与当当一致，译者张宝（库里译者为空，应补），湛庐文化出品。
+  edition: 第1版
+- id: pl-measure
+  title: 你要如何衡量你的人生
+  authors:
+  - 克莱顿·克里斯坦森
+  - 詹姆斯·艾伦
+  - 卡伦·迪伦
+  translators:
+  - 丁晓辉
+  publisher: 北京联合出版公司
+  year: 2018
+  lang: zh
+  subject: planning
+  type: 读物
+  level: 1
+  tier: B
+  why: 用管理学理论谈职业、关系与原则的长期选择
+  best_for: 面临重大选择、想跳出眼前得失来看的时候
+  search: 你要如何衡量你的人生 克里斯坦森
+  volumes:
+  - isbn13: '9787559620668'
+    year: 2018
+  isbn_confidence: medium
+  edition_note: 在售为北京联合出版公司（磨铁）2018-07，丁晓辉译
+  sources:
+  - https://book.douban.com/subject/30218245/
+- id: pl-mindset
+  title: 终身成长：重新定义成功的思维模式
+  authors:
+  - 卡罗尔·德韦克
+  translators:
+  - 楚祎楠
+  publisher: 江西人民出版社
+  year: 2017
+  lang: zh
+  subject: planning
+  type: 读物
+  level: 1
+  tier: B
+  why: 成长型思维：把“我不行”换成“我还没学会”
+  best_for: 因为成绩而怀疑自己能力的同学
+  caution: 版本信息未核实
+  search: 终身成长 卡罗尔·德韦克
+  volumes:
+  - isbn13: '9787210096528'
+    year: 2017
+  isbn_confidence: low

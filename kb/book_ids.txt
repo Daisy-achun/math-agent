@@ -1,0 +1,171 @@
+ma-chenjixiu | 数学分析（第三版） | 陈纪修、於崇华、金路 | 高等教育出版社
+ma-changgengzhe | 数学分析教程（第3版） | 常庚哲、史济怀 | 中国科学技术大学出版社
+ma-huashida | 数学分析（第五版） | 华东师范大学数学科学学院 | 高等教育出版社
+ma-zhangzhusheng | 数学分析新讲（重排本） | 张筑生 | 北京大学出版社
+ma-zorich | 数学分析（第7版） | B.A.卓里奇 | 高等教育出版社
+ma-rudin | 数学分析原理（原书第3版） | Walter Rudin | 机械工业出版社
+ma-tao | 陶哲轩实分析（第3版） | 陶哲轩 | 人民邮电出版社
+ma-abbott | Understanding Analysis (2nd ed.) | Stephen Abbott | Springer
+ma-fichtenholz | 微积分学教程（第8版） | Г.М.菲赫金哥尔茨 | 高等教育出版社
+ma-xiehuimin | 数学分析习题课讲义（第2版） | 谢惠民、恽自求、易法槐、钱定边 | 高等教育出版社
+ma-peiliwen | 数学分析中的典型问题与方法（第3版） | 裴礼文 | 高等教育出版社
+ma-demidovich | 数学分析习题集 | Б.П.吉米多维奇 | 高等教育出版社
+ma-meijiaqiang | 数学分析（第二版） | 梅加强 | 高等教育出版社
+ma-chentianquan | 数学分析讲义 | 陈天权 | 北京大学出版社
+ma-khinchin | 数学分析八讲（修订版） | А.Я.辛钦 | 人民邮电出版社
+ma-wanglin | 数学分析中的问题和反例 | 汪林 | 高等教育出版社
+ma-qiminyou | 重温微积分 | 齐民友 | 高等教育出版社
+la-beida | 高等代数（第五版） | 北京大学数学系前代数小组、王萼芳、石生明 | 高等教育出版社
+la-qiuweisheng | 高等代数（第二版）上册、下册 | 丘维声 | 清华大学出版社
+la-qiu-guide | 高等代数学习指导书（第二版）上册、下册 | 丘维声 | 清华大学出版社
+la-lijiongsheng | 线性代数 | 李炯生、查建国、王新茂 | 中国科学技术大学出版社
+la-xieqihong | 高等代数学（第四版） | 谢启鸿、姚慕生、吴泉水 | 复旦大学出版社
+la-xie-whitebook | 高等代数（第四版）学习方法指导书（俗称白皮书） | 谢启鸿、姚慕生 | 复旦大学出版社
+la-lanyizhong | 高等代数简明教程（第2版）上册、下册 | 蓝以中 | 北京大学出版社
+la-xuyichao | 线性代数与矩阵论（第二版） | 许以超 | 高等教育出版社
+la-kostrikin | 代数学引论（第一卷 基础代数、第二卷 线性代数、第三卷 基本结构） | А.И.柯斯特利金 | 高等教育出版社
+la-axler | 线性代数应该这样学（第3版） | Sheldon Axler | 人民邮电出版社
+la-strang | 线性代数（第5版）（Introduction to Linear Algebra 清华影印版） | Gilbert Strang | 清华大学出版社
+la-hoffman | Linear Algebra (2nd ed.) | Kenneth Hoffman、Ray Kunze | Prentice Hall
+la-zhangxianke | 高等代数学（第2版） | 张贤科、许甫华 | 清华大学出版社
+la-treil | Linear Algebra Done Wrong | Sergei Treil | 作者主页免费电子书
+ag-qiuweisheng | 解析几何（第三版） | 丘维声 | 北京大学出版社
+ag-lvlingen | 解析几何（第五版） | 吕林根、许子道 | 高等教育出版社
+pf-velleman | How to Prove It: A Structured Approach (3rd ed.) | Daniel J. Velleman | Cambridge University Press
+pf-hammack | Book of Proof (3rd ed.) | Richard Hammack | 作者自行发布（Virginia Commonwealth University）
+pf-polya | 怎样解题：数学思维的新方法 | G.波利亚 | 上海科技教育出版社
+aa-nie-ding | 代数学引论（第三版） | 聂灵沼、丁石孙 | 高等教育出版社
+aa-fengkeqin | 近世代数引论（第4版） | 冯克勤、李尚志、章璞 | 中国科学技术大学出版社
+aa-qiuweisheng | 抽象代数基础（第二版） | 丘维声 | 高等教育出版社
+aa-yaomusheng | 抽象代数学（第二版） | 姚慕生 | 复旦大学出版社
+aa-artin | 代数（原书第2版） | Michael Artin | 机械工业出版社
+aa-dummit | Abstract Algebra (3rd ed.) | David S. Dummit、Richard M. Foote | Wiley
+aa-xinanhua | 基础代数 | 席南华 | 科学出版社
+aa-liwenwei | 代数学方法（第一卷）基础架构 | 李文威 | 高等教育出版社
+aa-zhaochunlai | 抽象代数 I | 赵春来、徐明曜 | 北京大学出版社
+aa-fraleigh | 抽象代数基础教程 | John B. Fraleigh、Neal Brand | 机械工业出版社
+aa-aluffi | Algebra: Chapter 0 | Paolo Aluffi | AMS (GSM 104)
+aa-judson | Abstract Algebra: Theory and Applications | Thomas W. Judson | University of Puget Sound (开源)
+nt-pan | 初等数论 | 潘承洞、潘承彪 | 北京大学出版社
+nt-min | 初等数论（第四版） | 闵嗣鹤、严士健 | 高等教育出版社
+nt-hua | 数论导引 | 华罗庚 | 科学出版社
+nt-ireland | A Classical Introduction to Modern Number Theory (2nd ed.) | Kenneth Ireland、Michael Rosen | Springer GTM 84
+tp-youchengye | 基础拓扑学讲义 | 尤承业 | 北京大学出版社
+tp-munkres | 拓扑学（原书第2版） | James R. Munkres | 机械工业出版社
+tp-xiongjincheng | 点集拓扑讲义（第五版） | 熊金城 | 高等教育出版社
+tp-armstrong | 基础拓扑学 | M.A. Armstrong | 人民邮电出版社
+tp-hatcher | Algebraic Topology | Allen Hatcher | Cambridge University Press
+ra-zhouminqiang | 实变函数论（第三版） | 周民强 | 北京大学出版社
+ra-xiadaoxing | 实变函数论与泛函分析（第二版修订本） | 夏道行、吴卓人、严绍宗、舒五昌 | 高等教育出版社
+ra-stein | 实分析 | Elias M. Stein、Rami Shakarchi | 机械工业出版社
+ra-royden | 实分析（原书第4版） | H.L. Royden、P.M. Fitzpatrick | 机械工业出版社
+ra-folland | Real Analysis: Modern Techniques and Their Applications (2nd ed.) | Gerald B. Folland | Wiley
+ra-dengdonggao | 实变函数简明教程 | 邓东皋、常心怡 | 高等教育出版社
+ra-zhou-problems | 实变函数解题指南（第二版） | 周民强 | 北京大学出版社
+fr-stein | 傅立叶分析导论（Princeton Lectures in Analysis I，影印） | Elias M. Stein、Rami Shakarchi | 世界图书出版公司
+ca-shijihuai | 复变函数 | 史济怀、刘太顺 | 中国科学技术大学出版社
+ca-zhongyuquan | 复变函数论（第五版） | 钟玉泉 | 高等教育出版社
+ca-tanxiaojiang | 复变函数简明教程 | 谭小江、伍胜健 | 北京大学出版社
+ca-ahlfors | 复分析（原书第3版） | Lars V. Ahlfors | 机械工业出版社
+ca-stein | 复分析 | Elias M. Stein、Rami Shakarchi | 机械工业出版社
+ca-needham | 复分析：可视化方法 | Tristan Needham | 人民邮电出版社
+fa-zhanggongqing | 泛函分析讲义（第二版） | 张恭庆、林源渠 | 北京大学出版社
+fa-xuquanhua | 泛函分析讲义 | 许全华、马涛、尹智 | 高等教育出版社
+fa-kreyszig | Introductory Functional Analysis with Applications | Erwin Kreyszig | Wiley
+fa-conway | A Course in Functional Analysis (2nd ed.) | John B. Conway | Springer GTM 96
+dg-chenweihuan | 微分几何（第二版） | 陈维桓 | 北京大学出版社
+dg-docarmo | 曲线与曲面的微分几何 | Manfredo P. do Carmo | 机械工业出版社
+dg-pengjiagui | 微分几何（第二版） | 彭家贵、陈卿 | 高等教育出版社
+dg-tu | An Introduction to Manifolds (2nd ed.) | Loring W. Tu | Springer Universitext
+dg-lee | Introduction to Smooth Manifolds (2nd ed.) | John M. Lee | Springer GTM 218
+ode-dingtongren | 常微分方程教程 | 丁同仁、李承治 | 高等教育出版社
+ode-wanggaoxiong | 常微分方程（第四版） | 王高雄、周之铭、朱思铭、王寿松 | 高等教育出版社
+ode-arnold | 常微分方程 | V.I.阿诺尔德 | 科学出版社
+ode-hirsch | 微分方程、动力系统与混沌导论（原书第3版） | Morris W. Hirsch、Stephen Smale、Robert L. Devaney | 世界图书出版公司
+pde-guchaohao | 数学物理方程（第三版） | 谷超豪、李大潜、陈恕行、郑宋穆、谭永基 | 高等教育出版社
+pde-jianglishang | 数学物理方程讲义（第三版） | 姜礼尚、陈亚浙、刘西垣、易法槐 | 高等教育出版社
+pde-evans | Partial Differential Equations (2nd ed.) | Lawrence C. Evans | AMS (GSM 19)
+pde-strauss | Partial Differential Equations: An Introduction (2nd ed.) | Walter A. Strauss | Wiley
+pr-lixianping | 概率论基础（第三版） | 李贤平 | 高等教育出版社
+pr-maoshisong | 概率论与数理统计教程（第四版） | 茆诗松、程依明、濮晓龙 | 高等教育出版社
+pr-heshuyuan | 概率论 | 何书元 | 北京大学出版社
+pr-ross | 概率论基础教程（原书第10版） | Sheldon M. Ross | 机械工业出版社
+pr-feller | 概率论及其应用（卷1·第3版） | William Feller | 人民邮电出版社
+pr-durrett | Probability: Theory and Examples (5th ed.) | Rick Durrett | Cambridge University Press
+pr-chung | 概率论教程（A Course in Probability Theory，第3版） | 钟开莱 | 机械工业出版社
+pr-chengshihong | 测度论与概率论基础 | 程士宏 | 北京大学出版社
+pr-blitzstein | Introduction to Probability (2nd ed.) | Joseph K. Blitzstein、Jessica Hwang | CRC Press
+pr-bertsekas | 概率导论（第2版·修订版） | Dimitri P. Bertsekas、John N. Tsitsiklis | 人民邮电出版社
+sp-yingyong | 应用随机过程 | 钱敏平、龚光鲁、陈大岳、章复熹 | 高等教育出版社
+sp-ross | 应用随机过程：概率模型导论（第11版） | Sheldon M. Ross | 人民邮电出版社
+st-chenxiru | 数理统计学教程 | 陈希孺、倪国熙 | 中国科学技术大学出版社
+st-chenxiru-intro | 概率论与数理统计 | 陈希孺 | 中国科学技术大学出版社
+st-weilaisheng | 数理统计（第二版） | 韦来生 | 科学出版社
+st-casella | 统计推断（原书第2版） | George Casella、Roger L. Berger | 机械工业出版社
+st-mao-advanced | 高等数理统计（第二版） | 茆诗松、王静龙、濮晓龙 | 高等教育出版社
+st-islr | 统计学习导论：基于R应用 | Gareth James、Daniela Witten、Trevor Hastie、Robert Tibshirani | 机械工业出版社
+st-wasserman | All of Statistics: A Concise Course in Statistical Inference | Larry Wasserman | Springer
+st-regression | 应用回归分析 | 何晓群、刘文卿 | 中国人民大学出版社
+st-timeseries | 应用时间序列分析 | 王燕 | 中国人民大学出版社
+st-multivariate | 应用多元统计分析 | 高惠璇 | 北京大学出版社
+na-liqingyang | 数值分析（第5版） | 李庆扬、王能超、易大义 | 清华大学出版社
+na-xushufang | 数值线性代数（第二版） | 徐树方、高立、张平文 | 北京大学出版社
+na-trefethen | 数值线性代数 | Lloyd N. Trefethen、David Bau III | 人民邮电出版社
+na-sauer | 数值分析 | Timothy Sauer | 机械工业出版社
+op-wenzaiwen | 最优化：建模、算法与理论 | 刘浩洋、户将、李勇锋、文再文 | 高等教育出版社
+op-boyd | 凸优化 | Stephen Boyd、Lieven Vandenberghe | 清华大学出版社
+op-nocedal | Numerical Optimization (2nd ed.) | Jorge Nocedal、Stephen J. Wright | 科学出版社（影印）
+or-yunchouxue | 运筹学（第5版） | 《运筹学》教材编写组 | 清华大学出版社
+cb-brualdi | 组合数学（原书第5版） | Richard A. Brualdi | 机械工业出版社
+cb-concrete | 具体数学：计算机科学基础（第2版） | Ronald L. Graham、Donald E. Knuth、Oren Patashnik | 人民邮电出版社
+cb-rosen | 离散数学及其应用（原书第8版） | Kenneth H. Rosen | 机械工业出版社
+mm-jiangqiyuan | 数学模型（第六版） | 姜启源、谢金星、叶俊 | 高等教育出版社
+mm-sishoukui | 数学建模算法与应用（第3版） | 司守奎、孙玺菁 | 国防工业出版社
+mm-sishoukui-py | Python数学实验与建模 | 司守奎、孙玺菁 | 科学出版社
+mm-meerschaert | 数学建模方法与分析（原书第4版） | Mark M. Meerschaert | 机械工业出版社
+mm-giordano | 数学建模（原书第5版） | Frank R. Giordano、William P. Fox、Steven B. Horton | 机械工业出版社
+mm-mcm-writing | 正确写作美国大学生数学建模竞赛论文（第2版） | Jay Belanger、王杰 | 高等教育出版社
+mm-latex | LaTeX入门 | 刘海洋 | 电子工业出版社
+mm-pydata | 利用Python进行数据分析（原书第3版） | Wes McKinney | 机械工业出版社
+cs-clrs | 算法导论（原书第4版） | Thomas H. Cormen、Charles E. Leiserson、Ronald L. Rivest、Clifford Stein | 机械工业出版社
+cs-sedgewick | 算法（第4版） | Robert Sedgewick、Kevin Wayne | 人民邮电出版社
+cs-liurujia | 算法竞赛入门经典（第2版） | 刘汝佳 | 清华大学出版社
+cs-jinjie | 算法竞赛进阶指南 | 李煜东 | 河南电子音像出版社
+cs-luoyongjun | 算法竞赛 | 罗勇军、郭卫斌 | 清华大学出版社
+cs-csapp | 深入理解计算机系统（原书第3版） | Randal E. Bryant、David R. O'Hallaron | 机械工业出版社
+cs-dengjunhui | 数据结构（C++语言版）（第3版） | 邓俊辉 | 清华大学出版社
+cs-yanweimin | 数据结构（C语言版） | 严蔚敏、吴伟民 | 清华大学出版社
+cs-python-crash | Python编程：从入门到实践（第3版） | Eric Matthes | 人民邮电出版社
+cs-cppprimer | C++ Primer 中文版（第5版） | Stanley B. Lippman、Josée Lajoie、Barbara E. Moo | 电子工业出版社
+ml-zhouzhihua | 机器学习 | 周志华 | 清华大学出版社
+ml-lihang | 统计学习方法（第2版） | 李航 | 清华大学出版社
+ml-d2l | 动手学深度学习（PyTorch版） | 阿斯顿·张、李沐、扎卡里·C.立顿、亚历山大·J.斯莫拉 | 人民邮电出版社
+ml-goodfellow | 深度学习 | Ian Goodfellow、Yoshua Bengio、Aaron Courville | 人民邮电出版社
+ml-prml | Pattern Recognition and Machine Learning | Christopher M. Bishop | Springer
+ml-mml | Mathematics for Machine Learning | Marc Peter Deisenroth、A. Aldo Faisal、Cheng Soon Ong | Cambridge University Press
+ml-uml | 深入理解机器学习：从原理到算法 | Shai Shalev-Shwartz、Shai Ben-David | 机械工业出版社
+ml-esl | The Elements of Statistical Learning (2nd ed.) | Trevor Hastie、Robert Tibshirani、Jerome Friedman | Springer
+ml-qiuxipeng | 神经网络与深度学习 | 邱锡鹏 | 机械工业出版社
+fin-hull | 期权、期货及其他衍生产品（原书第11版） | John C. Hull | 机械工业出版社
+fin-shreve | 金融随机分析 第2卷 连续时间模型（修订版） | Steven E. Shreve | 上海财经大学出版社
+fin-greenbook | A Practical Guide To Quantitative Finance Interviews | Xinfeng Zhou | 自出版
+fin-heard | Heard on the Street: Quantitative Questions from Wall Street Job Interviews | Timothy Falcon Crack | Timothy Falcon Crack（自出版）
+fin-xugao | 金融经济学二十五讲 | 徐高 | 中国人民大学出版社
+econ-wooldridge | 计量经济学导论：现代观点 | Jeffrey M. Wooldridge | 中国人民大学出版社
+econ-varian | 微观经济学：现代观点（第九版） | Hal R. Varian | 格致出版社
+cu-courant | 什么是数学：对思想和方法的基本研究（第四版） | R.柯朗、H.罗宾 | 复旦大学出版社
+cu-kline | 古今数学思想（新版，共三册） | 莫里斯·克莱因 | 上海科学技术出版社
+cu-hardy | 一个数学家的辩白（双语版） | G.H.哈代 | 人民邮电出版社
+cu-pcm | 普林斯顿数学指南 | Timothy Gowers | 科学出版社
+cu-proofs-book | 数学天书中的证明 | Martin Aigner、Günter M. Ziegler | 高等教育出版社
+cu-stewart-letters | 给年青数学人的信 | 伊恩·斯图尔特 | 商务印书馆
+cu-tao-solving | 陶哲轩教你学数学 | 陶哲轩 | 人民邮电出版社
+cu-yau | 我的几何人生：丘成桐自传 | 丘成桐、史蒂夫·纳迪斯 | 译林出版社
+lm-oakley | 学习之道 | 芭芭拉·奥克利 | 机械工业出版社
+lm-makeitstick | 认知天性：让学习轻而易举的心理学规律 | 彼得·C.布朗、亨利·L.罗迪格三世、马克·A.麦克丹尼尔 | 中信出版社
+lm-deepwork | 深度工作 | 卡尔·纽波特 | 江西人民出版社
+lm-straight-a | How to Become a Straight-A Student | Cal Newport | Three Rivers Press
+pl-dyl | 斯坦福大学人生设计课 | 比尔·博内特、戴夫·伊万斯 | 中信出版社
+pl-sogood | 优秀到不能被忽视 | 卡尔·纽波特 | 北京联合出版公司
+pl-measure | 你要如何衡量你的人生 | 克莱顿·克里斯坦森、詹姆斯·艾伦、卡伦·迪伦 | 北京联合出版公司
+pl-mindset | 终身成长：重新定义成功的思维模式 | 卡罗尔·德韦克 | 江西人民出版社

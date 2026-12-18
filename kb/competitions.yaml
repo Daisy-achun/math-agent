@@ -1,0 +1,921 @@
+meta:
+  updated: "2026-12-15"
+  notes:
+    - 依据 2026-12-14、12-15 两轮核实（docs/research/ 下的报告；多数只看了搜索摘要，没逐页打开原文）和编者对赛事长期规律的了解。第二轮补核了大部分赛事的主办方、官网和最近一届时间线；facts 以外的描述仍有未核实的经验说法
+    - facts 状态：verified=官方来源；secondary=学校转发、媒体或第三方页面；unverified=凭往年经验，转述时须说明“未核实，以官网为准”（其 as_of 只是写入时间）
+    - 网址只收核实过的；official_site.url 为 null 时让学生自己搜索并认准主办方，不要猜网址
+    - 中国高等教育学会竞赛目录（“榜单”）：能查到的最新一版是《2023全国普通高校大学生竞赛分析报告》的目录（84 项，学会 2024-03-22 发布报告）。在目录内的竞赛在各自 facts 里写明；没写的是没核实，不等于不在目录内（美赛、CCPC、CSP 等都没核到）。保研加分、综测认定各校细则不同，一律以本校教务处和学院当年文件为准
+    - value 是编者的经验判断，没有来源：5=该目标下最对口的硬通货，4=明显加分，3=有帮助但不关键，2=帮助有限，1=基本无关
+    - facts 以外出现的月份都是往年规律；合写多项赛事的精简条目，评分对其中每一项都适用
+
+competitions:
+  - id: cmc
+    name: 全国大学生数学竞赛
+    short: CMC
+    aliases: [大数赛, 数竞, 数学专业类]
+    category: math
+    scope: 全国
+    organizer: "中国数学会主办；第十八届由大连理工大学承办"
+    official_site: {name: 大学生数学竞赛网, url: "https://www.cmathc.org.cn/", verified: true}
+    team: 个人赛
+    who: 数学系报数学专业类；学完数学分析、高等代数的大二、大三最合适
+    cycle: 每年一届；学校统一报名，各赛区截止时间不同；初赛近两届在 11 月第二个周六，决赛在次年 3 月底到 4 月
+    format: 闭卷笔试。初赛考数学分析、高等代数、解析几何；决赛分低、高年级组并加考科目（见 facts）
+    awards: 初赛评赛区一、二、三等奖，少数人进决赛；决赛评全国一、二、三等奖
+    workload: 系统备赛 2–3 个月，每周 6–8 小时；进决赛靠长期积累
+    value:
+      math_academia: {score: 5, why: 考的就是数分高代，备赛等于给保研笔试面试和考研打底；赛区一等奖、决赛奖是数学夏令营认的信号}
+      cross_cs: {score: 2, why: 能证明数学功底，但计算机招生看机试和项目}
+      stat_ds: {score: 3, why: 统计、运筹保研也考数分高代，高等级奖是基础扎实的旁证}
+      quant_finance: {score: 3, why: 量化、金工看重数学能力信号，决赛奖才有辨识度}
+      abroad: {score: 2, why: 海外招生方不熟悉，只是简历上一行}
+      job_direct: {score: 2, why: 多数岗位不看}
+      teacher: {score: 3, why: 学科功底的直接证明，应聘重点中学有用；试讲和教资另算}
+    prep:
+      - 先把数分、高代课内学扎实，赛前两三个月再专项刷题
+      - 历届数学专业类初赛真题限时做、逐题订正
+      - 数分用谢惠民或裴礼文补弱项，高代用丘维声指导书或谢启鸿“白皮书”
+    book_ids: [ma-xiehuimin, ma-peiliwen, la-qiu-guide, la-xie-whitebook, ag-qiuweisheng]
+    pitfalls:
+      - 赛区三等奖很常见，说明不了什么；有区分度的是赛区一等奖和决赛奖
+      - 别为刷竞赛题挤掉正课，保研先看排名
+    facts:
+      - {text: "第十八届通知（中国数学会官网）：报名 2026-09-01 至 2026-10-14；初赛 2026-11-14（周六）09:00—11:30；决赛预计 2027 年 4 月在大连理工大学举行", as_of: "2026-12", status: verified, source: "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf"}
+      - {text: "第十八届决赛规模原则上约 1000 人，数学专业类和非数学专业类分别计，具体名额在初赛后确定；决赛具体时间 2027 年 1 月通知", as_of: "2026-12", status: verified, source: "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf"}
+      - {text: "学校转载的 84 项竞赛名单里有“全国大学生数学竞赛”（列第 19 项）；但另一次检索的摘要说目录里只见到数学建模竞赛，两处不一致，是否在中国高等教育学会竞赛目录内需打开学会官网 PDF 确认", as_of: "2026-12", status: secondary, source: "https://jwc.jzmu.edu.cn/info/1207/2099.htm"}
+      - {text: "数学专业类初赛：数学分析约 50%、高等代数约 35%、解析几何约 15%。决赛低年级组（大一、大二）加常微分方程（约 15%）；高年级组（大三、大四）再加实变、复变、抽象代数、数值分析、微分几何、概率论等，选做三门，新增内容不超过 50%", as_of: "2026-12", status: verified, source: "https://www.cmathc.org.cn/tzgg/545.html"}
+      - {text: "第十八届设数学专业类、非数学专业类、高职高专类，前两类各分 A、B 类命题", as_of: "2026-12", status: secondary, source: "https://pec.xjtu.edu.cn/info/1191/5492.htm"}
+      - {text: "A、B 类划分只查到第十六届（2024）经高校转发的表述：有数学一级学科博士点、或最新一轮学科评估数学 B- 以上高校的数学类专业学生只能报数学 A 类，其它学校不限。现行标准看当届通知", as_of: "2026-12", status: secondary, source: "https://info.zzuli.edu.cn/_upload/article/files/5e/c2/5cdaacfb4b9e9af7626f879b66ef/91234ad2-7e09-47df-a764-192c8f059eb8.pdf"}
+      - {text: "检索摘要显示第十八届报名费每人 100 元；出处页面未能对应，各赛区是否一致未确认", as_of: "2026-12", status: secondary, source: "https://www.cmathc.org.cn/sqtz/648.html"}
+      - {text: "第十七届初赛 352138 人报名，1365 人进决赛；决赛 2026-04-17 至 19 日在成都（四川大学、成都理工大学考点）举行", as_of: "2026-12", status: verified, source: "https://www.cmathc.org.cn/xwdt/470.html"}
+      - {text: "据往年经验，赛区奖合计约占参赛人数三成，一等奖不到一成，各赛区自定", as_of: "2026-12", status: unverified, source: null}
+    check_official: [本赛区报名截止和报名费, 本校报 A 类还是 B 类, 决赛通知（通常 1 月发）, 本校推免文件怎么认定, 数学系能否报非数学类（历年不允许）]
+
+  - id: yau_contest
+    name: 丘成桐大学生数学竞赛
+    short: 丘赛
+    aliases: [丘成桐竞赛, 丘成桐数学竞赛]
+    category: math
+    scope: 全国
+    organizer: "丘成桐发起；近一届由清华大学丘成桐数学科学中心与上海数学与交叉学科研究院联合主办"
+    official_site: {name: 自行搜索官网, url: null, verified: false}
+    team: "个人赛为主，另设团体奖（以学校组队）"
+    who: 专业课明显超前、打算读数学博士的学生，一般大三以上才有竞争力
+    cycle: "每年一届；近一届 3 月到 4 月中旬报名，5 月中旬分科笔试（半决赛），6 月决赛面试并颁奖，以当年通知为准"
+    format: "分科笔试（半决赛）加决赛面试，可只报单科；近一届设 6 科：分析与微分方程、几何与拓扑、代数与数论、应用与计算数学、概率与统计、数学物理，每科笔试 2 小时，深度到研究生一年级课程"
+    awards: "设个人单项奖、个人全能奖和团体奖，名额很少（近一届合计 68 项）"
+    workload: 长期积累型，至少提前半年按科目做历届试题
+    value:
+      math_academia: {score: 5, why: 面向基础数学尖子，获奖是顶尖数学院系直博、夏令营最认的竞赛信号；但只有极少数人拿得到}
+      cross_cs: {score: 1, why: 无关}
+      stat_ds: {score: 2, why: 概率统计、计算数学单科对走学术的统计和计算方向有帮助}
+      quant_finance: {score: 2, why: 是强数学信号，但投入产出比不如练编程和概率题}
+      abroad: {score: 3, why: 申请数学博士时，是少数有海外教授了解的国内竞赛}
+      job_direct: {score: 1, why: 无关}
+      teacher: {score: 1, why: 难度与中学教学脱节}
+    prep:
+      - 先学完对应方向课（实变、复变、抽象代数、拓扑、微分几何、概率论）再报该科
+      - 按科目限时做历届试题，做不动就回教材补
+      - 决赛是口试，平时练把题讲清楚
+    book_ids: [ra-stein, ca-stein, aa-dummit, tp-munkres, dg-docarmo, pr-durrett]
+    pitfalls:
+      - 难度远高于 CMC，基础课没学稳就硬上，容易既没成绩又丢绩点
+      - “获奖可直博某校”之类的说法本库没核实，以招生单位当年文件为准
+    facts:
+      - {text: "第十七届（2026 年）时间线：2026-03-10 开始网上注册报名，2026-04-15 截止；半决赛笔试 2026-05-16 至 17 日（转载页标注日期有过更新）；决赛为面试，颁奖典礼在 2026 年 6 月底前举行", as_of: "2026-12", status: secondary, source: "https://www.zizzs.com/gk/kaoyanzhuanqu/217931.html"}
+      - {text: "第十七届半决赛笔试共 6 科，每科 2 小时：分析与微分方程、几何与拓扑、代数与数论、应用与计算数学、概率与统计、数学物理；在中国、美国、俄罗斯、日本、新加坡等地设 20 多个考点", as_of: "2026-12", status: secondary, source: "https://www.zizzs.com/gk/kaoyanzhuanqu/217931.html"}
+      - {text: "团体赛还在：清华大学新闻网报道第十七届共颁出 68 项大奖，其中个人单项奖 58 项、个人全能奖 4 项、团体奖 6 项，清华大学和北京大学两支队伍并列团体金奖", as_of: "2026-12", status: secondary, source: "https://www.tsinghua.edu.cn/info/1176/127108.htm"}
+      - {text: "2027 年（第十八届）的通知到 2026-12-15 没查到；按第十七届的节奏，报名大约在 3 月开始", as_of: "2026-12", status: secondary, source: "https://www.zizzs.com/gk/kaoyanzhuanqu/217931.html"}
+    check_official: [当年科目和大纲, 报名与笔试时间, 参赛资格（年级、是否含研究生）, 报名是否免费]
+
+  - id: alibaba_math
+    name: 阿里巴巴全球数学竞赛
+    short: 阿里数赛
+    aliases: [阿里数学竞赛, 达摩院数学竞赛]
+    category: math
+    scope: 企业
+    organizer: "阿里巴巴公益与阿里巴巴达摩院联合举办"
+    official_site: {name: "达摩院 - 阿里巴巴全球数学竞赛", url: "https://damo.alibaba.com/alibaba-global-mathematics-competition", verified: true}
+    team: 个人赛
+    who: 想免费体验高难度数学题的学生，往届不限专业年级
+    cycle: "2018 年起办到 2024 年（第六届）：春季线上预选赛、6 月决赛。此后没有查到新一届的公告，是否继续举办要看达摩院官方页面"
+    format: "往届预选赛线上开卷 48 小时（可查资料、用编程软件，须独立完成），决赛线上限时，考五个方向的数学基础"
+    awards: 往届设金、银、铜奖和优秀奖并发奖金
+    workload: 不必专门备赛，有竞赛基础的顺手参加预选赛
+    value:
+      math_academia: {score: 2, why: 进决赛能说明解题能力；但不在学科竞赛体系内，保研加分一般不认（以本校文件为准）}
+      cross_cs: {score: 1, why: 无关}
+      stat_ds: {score: 1, why: 无关}
+      quant_finance: {score: 2, why: 进决赛是数学能力信号，但极难}
+      abroad: {score: 1, why: 海外招生方不看}
+      job_direct: {score: 2, why: 名气大，简历上是个话题，但获奖极难}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 做往届预选赛题，挑擅长的方向下手
+      - 按规则独立完成，不与他人讨论
+    book_ids: []
+    pitfalls:
+      - 预选赛开卷，过了预选赛说明不了太多，别在简历上夸大
+    facts:
+      - {text: "能查到的最近一届是 2024 年（第六届）。2025、2026 年没有查到任何官方的报名或赛程公告，达摩院官网的竞赛页面仍停留在 2024 届；也没有查到官方的停办声明。眼下不要把它排进 2027 年的计划，等官方页面更新再说", as_of: "2026-12", status: verified, source: "https://damo.alibaba.com/alibaba-global-mathematics-competition"}
+      - {text: "自媒体文章称 2025 年赛事未举办、就此中断；只是个人说法，官方未证实", as_of: "2026-12", status: secondary, source: "https://www.163.com/dy/article/K3EUGQ7Q0553XRVS.html"}
+      - {text: "2024 年（第六届）安排，供了解赛制：报名 2024-03-14 至 2024-04-11，不设门槛、不收报名费；预选赛 2024-04-13 08:00 至 2024-04-15 08:00（48 小时，开卷，可查资料、可用编程软件）；决赛 2024-06-22，在当天任选连续 8 小时线上作答", as_of: "2026-12", status: verified, source: "https://damo.alibaba.com/alibaba-global-mathematics-competition"}
+      - {text: "2024 年获奖名单 2024-11-03 公布，共 86 人：金奖 5 人（每人 3 万美元）、银奖 10 人（1.5 万美元）、铜奖 20 人（8000 美元）、优秀奖 51 人。当届首次设 AI 赛道；组委会同日通报有指导教师在预选赛中违规帮助学生", as_of: "2026-12", status: secondary, source: "https://www.huxiu.com/article/3645625.html"}
+    check_official: [当年是否举办, 报名入口和预选赛时间, 能否查资料和用 AI 工具]
+
+  - id: imc
+    name: 国际大学生数学竞赛
+    short: IMC
+    aliases: [International Mathematics Competition]
+    category: math
+    scope: 国际
+    organizer: "伦敦大学学院（UCL）组织，近年由保加利亚美国大学承办"
+    official_site: {name: "IMC 官网", url: "https://imc-math.org.uk/", verified: true}
+    team: "个人赛，可按学校组队报名并排团体名次，也接受个人报名"
+    who: 学校有组队传统、数学竞赛基础好的大二到大四学生
+    cycle: 每年一届，往届 7 月底到 8 月初在保加利亚举行；时间、地点、参赛方式以当年通知为准
+    format: 往届为两天英文笔试，考分析、代数、组合等，是竞赛题风格
+    awards: 按分数线评一、二、三等奖和荣誉奖
+    workload: 有 CMC 基础后再集中练 1–2 个月往届题
+    value:
+      math_academia: {score: 3, why: 题目质量高、训练有益；国内保研认不认各校不一（以本校文件为准）}
+      cross_cs: {score: 1, why: 无关}
+      stat_ds: {score: 1, why: 无关}
+      quant_finance: {score: 2, why: 数学能力信号}
+      abroad: {score: 3, why: 欧美数学系教授对它有了解，一等奖可写进申请}
+      job_direct: {score: 1, why: 无关}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 往届试题和解答是公开的，按年份限时做
+      - 补组合和抽象代数题型
+      - 练习用英文写完整证明
+    book_ids: []
+    pitfalls:
+      - 出国参赛的差旅和注册费通常要学校支持，先问学院有没有组队和经费
+    facts:
+      - {text: "IMC 2027（第 34 届）官网首页已挂出日期：2027-08-02 至 2027-08-09；详细日程待定，地点没在摘要里看到", as_of: "2026-12", status: verified, source: "https://imc-math.org.uk/"}
+      - {text: "IMC 2026（第 33 届）于 2026-07-27 至 2026-08-03 在保加利亚布拉戈耶夫格勒举行，由 UCL 与保加利亚美国大学组织", as_of: "2026-12", status: secondary, source: "https://bernoulli.epfl.ch/epfl-students-at-the-2026-international-math-competition-in-bulgaria/"}
+      - {text: "参赛方式：每所大学可派若干学生和一名带队教师，也接受个人报名", as_of: "2026-12", status: verified, source: "https://imc-math.org.uk/"}
+    check_official: [当届时间地点, 报名方式和费用, 本校是否组队]
+
+  - id: cumcm
+    name: 全国大学生数学建模竞赛
+    short: CUMCM
+    aliases: [国赛, 数模国赛, 数学建模国赛, 高教社杯]
+    category: modeling
+    scope: 全国
+    organizer: "中国工业与应用数学学会主办"
+    official_site: {name: "全国大学生数学建模竞赛官网", url: "https://www.mcm.edu.cn/", verified: true}
+    team: 3 人组队
+    who: 大二、大三为主；会 Python 或 MATLAB、能连续三天高强度协作写论文
+    cycle: "每年一届，通常 9 月上中旬的周四 18 时到周日 20 时连续三天；5 月到 9 月初由学校统一报名，多数学校春季到暑假有选拔和集训"
+    format: "本科组从几道题（往年 A、B、C）中选一题，三天内建模、求解并交论文；可查资料、用软件和 AI 工具（须按规定声明并提交使用详情），不得与队外讨论"
+    awards: 先评赛区（省级）奖，再评全国一、二等奖
+    workload: 暑假集训 3–4 周加两三次完整模拟，比赛三天
+    value:
+      math_academia: {score: 3, why: 国奖在多数学校能加推免分（以本校文件为准），应用、计算数学方向认；基础数学导师不太看}
+      cross_cs: {score: 3, why: 国奖帮本校排名（以本校文件为准），也练编程；但强校计算机夏令营更看机试和科研，帮助有限}
+      stat_ds: {score: 4, why: 数据处理、优化、统计建模加论文写作，是统计、数据科学、运筹最对口的综合比赛}
+      quant_finance: {score: 3, why: 金工保研常见加分项（以本校文件为准），量化求职不太看}
+      abroad: {score: 2, why: 海外不了解，只能当项目经历写}
+      job_direct: {score: 3, why: 数据分析岗可当项目讲，关键是说得清自己做了什么}
+      teacher: {score: 3, why: 中学课标强调建模素养，对教学和带学生活动有用}
+    prep:
+      - 建模、编程、写作各有主力，但每人要看得懂另外两块
+      - 优化、回归与分类、时间序列、微分方程、评价模型、图论各做一遍
+      - 精读 3–5 篇往年优秀论文，学结构、摘要和图表
+      - 赛前完整模拟至少两次，跑通排版流程
+    book_ids: [mm-jiangqiyuan, mm-sishoukui, mm-sishoukui-py, mm-latex]
+    pitfalls:
+      - "国奖很少，多数队拿省奖；省奖在外校夏令营分量有限"
+      - "别堆砌“高级算法”，评审先看摘要、假设和结果是否可信"
+      - "用了 AI 不声明、或把没核实过的 AI 输出直接当核心成果交上去，会被取消评奖资格"
+    facts:
+      - {text: "2026 年国赛时间是 2026-09-10（周四）18:00 到 2026-09-13（周日）20:00，赛题在开赛时刻发布在官网", as_of: "2026-12", status: verified, source: "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html"}
+      - {text: "2026 年有 1963 所院校（校区）、89543 队报名，其中本科 80936 队、高职高专 8607 队，共 26 万多人；获奖名单 2026-11-08 至 14 日公示，2026-11-18 正式公布", as_of: "2026-12", status: verified, source: "https://www.mcm.edu.cn/"}
+      - {text: "国赛允许用 AI 工具辅助，但有专门规定（2026 年试行版，自 2026-09-01 起）：论文参考文献之前要写“AI 工具使用声明”（没用也要写明未使用）；用了的要在支撑材料里交一份 AI 工具使用详情 PDF，写清工具名称和版本、用在哪个环节、关键提示与交互示例、对输出的采纳修改和核验情况", as_of: "2026-12", status: verified, source: "https://www.mcm.edu.cn/html_cn/node/eebcfb6dc37fd2de9603dc16026fdf01.html"}
+      - {text: "隐瞒 AI 使用情况、作虚假声明，或把没经过人工审查核实的 AI 生成内容直接当作核心建模与分析成果提交的，取消评奖资格", as_of: "2026-12", status: verified, source: "https://www.mcm.edu.cn/html_cn/node/eebcfb6dc37fd2de9603dc16026fdf01.html"}
+      - {text: "论文格式规范（2026 年修订稿）：第一页承诺书、第二页编号专用页、第三页摘要专用页，正文从第四页开始，不要目录；摘要里称正文不超过 30 页、附录页数不限；论文中不得出现姓名、学校、赛区信息。页数上限请以官网 PDF 原文为准", as_of: "2026-12", status: verified, source: "https://www.mcm.edu.cn/upload_cn/node/775/cQMeL0YY905244c8bd4b9af832f1699446d8385e.pdf"}
+      - {text: "官网写明：从 2019 年起竞赛通常安排在 9 月中上旬，周四 18:00 到周日 20:00。2025 年是 2025-09-04 至 09-07", as_of: "2026-12", status: verified, source: "https://www.mcm.edu.cn/html_cn/block/7d929fc8a4090b9cfbc6687f047bd81c.html"}
+      - {text: "报名和参赛须知（2025 年修订版）：学校注册和学生报名都在 5 月 1 日 09:00 到 9 月 1 日 20:00 之间完成；2025 年通知给的报名系统是 cumcm.cnki.net。2026、2027 年是否相同没核到", as_of: "2026-12", status: verified, source: "https://www.mcm.edu.cn/upload_cn/node/745/ogFWOgXVc36c27bb3ee3adf21e06f53146b03585.pdf"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》竞赛目录内（第 5 项）", as_of: "2026-12", status: verified, source: "https://www.cahe.edu.cn/upload/gdjy/file/20230322/1679458131851033.pdf"}
+      - {text: "据往年经验，本科组全国一等奖不到参赛队的 1%，一、二等奖合计约 3%–4%；省奖比例各赛区自定。2026、2027 年竞赛日期和报名费未核实", as_of: "2026-12", status: unverified, source: null}
+    check_official: [当年竞赛时间, AI 工具使用规定, 本校选拔方式和报名费, 本校推免文件对国奖省奖的认定]
+
+  - id: mcm_icm
+    name: 美国大学生数学建模竞赛
+    short: MCM/ICM
+    aliases: [美赛, MCM, ICM, 数模美赛]
+    category: modeling
+    scope: 国际
+    organizer: "美国 COMAP（数学及其应用联合会）主办"
+    official_site: {name: "COMAP MCM/ICM 竞赛页", url: "https://www.contest.comap.com/undergraduate/contests/mcm/", verified: true}
+    team: "最多 3 人组队，须同校；由指导老师注册并缴费"
+    who: 打过国赛或校赛、能用英文写论文的队伍
+    cycle: 每年一届，通常 1 月底到 2 月初连续约 4 天，正好在寒假；开赛前截止报名
+    format: "MCM（往年 A、B、C 题）和 ICM（往年 D、E、F 题）任选一题，线上交一份英文 PDF 论文，正文限 25 页；用了 AI 要在文末另附 AI 使用报告"
+    awards: 从高到低为 O（Outstanding）、F（Finalist）、M（Meritorious）、H（Honorable Mention）、S（Successful Participant）
+    workload: 赛前 3–4 周备英文模板、读 O 奖论文，比赛约 4 天
+    value:
+      math_academia: {score: 2, why: 与国赛同类，国内认定通常更低或不认（以本校文件为准）}
+      cross_cs: {score: 2, why: 对计算机招生帮助很小}
+      stat_ds: {score: 3, why: 数据题多，M 奖以上对统计、数据科学夏令营有一定说服力}
+      quant_finance: {score: 2, why: 帮助有限}
+      abroad: {score: 3, why: 英文论文是实打实的写作训练，M 奖以上可写进申请；H、S 奖说明不了什么}
+      job_direct: {score: 2, why: 可当项目经历，企业不太看奖}
+      teacher: {score: 2, why: 同国赛，分量更轻}
+    prep:
+      - 精读近三年同类题 O 奖论文，重点学 Summary 和图表
+      - 提前备好英文 LaTeX 模板和常用句式，赛中直接写英文
+      - 复用国赛方法储备，补可视化和敏感性分析
+    book_ids: [mm-mcm-writing, mm-giordano, mm-latex]
+    pitfalls:
+      - H、S 奖占大多数，笼统写“美赛获奖”，招生方和面试官都清楚分量
+      - 报名费谁出、学校认不认，赛前问清
+    facts:
+      - {text: "2027 年美赛：美东时间 2027-01-28（周四）17:00 开赛，2027-02-01（周一）20:00 停止答题，21:00 前交论文。换算成北京时间是 2027-01-29 06:00 开赛、2027-02-02 09:00 停笔、10:00 前提交（北京时间为本库按 EST=UTC-5 换算）", as_of: "2026-12", status: verified, source: "https://www.contest.comap.com/undergraduate/contests/mcm/instructions.php"}
+      - {text: "2027 年美赛报名截止：美东时间 2027-01-28 15:00（北京时间 2027-01-29 04:00）之前必须完成队伍注册；COMAP 写明任何情况下都不接受逾期报名。报名自 2026 年 10 月起已开放", as_of: "2026-12", status: verified, source: "https://www.contest.comap.com/undergraduate/contests/mcm/instructions.php"}
+      - {text: "2027 年美赛报名费每队 100 美元，不退；由指导老师（advisor）在 COMAP 竞赛网站先注册本人、再注册队伍并缴费。每队最多 3 名同校在读学生，本科生和高中生都能报", as_of: "2026-12", status: verified, source: "https://www.contest.comap.com/undergraduate/contests/mcm/instructions.php"}
+      - {text: "美赛允许负责任地使用 AI 工具，但用了就必须在论文末尾加一节 Report on Use of AI，不限页数、不计入 25 页正文；范围包括建模、写代码、写作和把中文翻成英文。论文任何一页不得出现学生、指导老师、学校的名字，只写队伍控制号", as_of: "2026-12", status: verified, source: "https://www.contest.comap.com/undergraduate/contests/mcm/flyer/Contest_AI_Policy.pdf"}
+      - {text: "第三方页面称 2027 年美赛成绩约在 2027 年 5 月上旬公布，这是按 2026 年规律推的，官方未见", as_of: "2026-12", status: secondary, source: "https://internshala.com/competitions/mcm-icm-2027/"}
+    check_official: [比赛时间与报名截止, 报名费, AI 使用与披露规则, 本校是否认定]
+
+  - id: icpc
+    name: 国际大学生程序设计竞赛
+    short: ICPC
+    aliases: [ACM, ACM-ICPC, XCPC, 区域赛]
+    category: programming
+    scope: 国际
+    organizer: ICPC 基金会；亚洲东大陆（Asia EC）各站由高校承办
+    official_site: {name: ICPC 北京总部（Asia EC 各站通知）, url: "https://icpc.pku.edu.cn/", verified: true}
+    team: 3 人同校组队
+    who: 大一就开始学算法、学校有集训队的学生；大二下才起步基本来不及拿牌
+    cycle: 赛季跨年：大陆各站区域赛在 10–12 月，港澳站和 EC-Final 近年在次年 1 月，之后是世界总决赛；名额按学校分配，教练统一报名
+    format: 三人共用一台电脑，5 小时解十余道算法题，按解题数和罚时排名
+    awards: 各站按排名发金、银、铜牌
+    workload: 以年计：1–2 年、每周 15 小时以上持续训练，寒暑假集训
+    value:
+      math_academia: {score: 1, why: 无关，而且严重挤占专业课时间}
+      cross_cs: {score: 5, why: 区域赛奖牌是计算机保研和求职里最硬的算法能力证明，机试基本不用愁}
+      stat_ds: {score: 2, why: 算法能力有用，但投入产出比太低}
+      quant_finance: {score: 4, why: 量化机构招人明显偏好算法竞赛奖牌选手（经验之谈）}
+      abroad: {score: 3, why: 全球性赛事，金银牌海外认，铜牌帮助有限}
+      job_direct: {score: 4, why: 大厂笔试面试考的就是这套，银牌以上优势明显}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 大一上学会 C++，按基础算法、数据结构、图论、动态规划、数论组合的顺序刷题
+      - 尽早进校集训队，跟队训练比自己闷头刷有效
+      - 定期打线上赛并坚持补题
+      - 数学系可主攻数论、组合、概率题，但代码实现不能弱
+    book_ids: [cs-liurujia, cs-jinjie, cs-luoyongjun, cb-concrete]
+    pitfalls:
+      - 投入巨大且结果不确定，想清楚再入坑，定期评估要不要止损
+      - 能否上场取决于学校名额和队内排名，学校没有集训队很难参加
+    facts:
+      - {text: "第 51 届（2026–27 赛季）Asia EC 拟定日程中还没举行的：南昌 2026-12-19~20、香港 2027-01-09~10、EC-Final（杭州）2027-01-26~28。已排过的大陆站：西安 10-17~18、成都 10-24~25、武汉 10-31~11-01、南京 11-07~08、沈阳 11-14~15、上海 12-05~06。官方页面标为“拟定”，是否如期举行未逐场确认", as_of: "2026-12", status: verified, source: "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm"}
+      - {text: "2026/27 赛季资格：2022 年或之后首次进入高等教育，或 2003 年或之后出生，满足其一；年份出自赛区规则页转述，官方规则页未直接核对到。据此 2026 年秋的大一到大四都可参赛", as_of: "2026-12", status: secondary, source: "https://nordic.icpc.io/ncpc2026/compete"}
+      - {text: "全球官网为 icpc.global，区域赛规则在其 regionals/rules 页面", as_of: "2026-12", status: verified, source: "https://icpc.global/regionals/rules"}
+      - {text: "据往年经验，区域赛按正式队伍数约 10%、20%、30% 发金、银、铜牌，未核实", as_of: "2026-12", status: unverified, source: null}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》的竞赛目录（84 项）内。保研、综测怎么认定，仍以本校当年文件为准", as_of: "2026-12", status: verified, source: "https://www.cahe.edu.cn/site/content/17082.html"}
+    check_official: [本校名额和校内选拔时间, 各站邀请函与报名截止, 当年参赛资格, 奖牌比例]
+
+  - id: ccpc
+    name: 中国大学生程序设计竞赛
+    short: CCPC
+    aliases: [XCPC]
+    category: programming
+    scope: 全国
+    organizer: "中国大学生程序设计竞赛组委会主办，各站由高校承办"
+    official_site: {name: "中国大学生程序设计竞赛（CCPC）官网", url: "https://ccpc.io/", verified: true}
+    team: 3 人同校组队（据往年）
+    who: 同 ICPC，通常是同一批队伍在打
+    cycle: "每年秋季先打网络选拔赛，10–11 月有 4 场分站赛、1 场女生专场和 1 场高职专场，总决赛在次年春季；另有邀请赛和省赛，时间各年不同"
+    format: 与 ICPC 类似：三人一机、5 小时、按解题数和罚时排名
+    awards: 各站发金、银、铜牌
+    workload: 与 ICPC 共用一套训练
+    value:
+      math_academia: {score: 1, why: 无关}
+      cross_cs: {score: 5, why: 国内计算机保研和求职对它的认可与 ICPC 区域赛奖牌相当}
+      stat_ds: {score: 2, why: 投入产出比太低}
+      quant_finance: {score: 4, why: 国内量化机构同样认（经验之谈）}
+      abroad: {score: 2, why: 国内赛事，海外认知度低于 ICPC}
+      job_direct: {score: 4, why: 同 ICPC}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 训练方法见 icpc 条目
+      - 省赛和邀请赛名额相对多，适合新队伍第一次上场
+      - 女生可关注女生专场
+    book_ids: [cs-liurujia, cs-jinjie]
+    pitfalls:
+      - 长期投入型比赛，不适合“打一次试试”
+      - 第三方汇总页的赛程互相有出入，以教练拿到的官方通知为准
+    facts:
+      - {text: "官网是 ccpc.io（页面标题即“中国大学生程序设计竞赛(CCPC)-官网”，公告在 ccpc.io/placard，报名系统在 signup.ccpc.io）。另有 www.iccpc.cn（CCPC 简介）和外榜 rank.iccpc.cn；两套域名之间的关系没查清", as_of: "2026-12", status: verified, source: "https://ccpc.io/placard"}
+      - {text: "赛季结构（官网介绍）：秋季学期先打网络选拔赛，然后是 4 场分站赛、1 场女生专场、1 场高职专场，排名靠前的学校参加次年春季的总决赛", as_of: "2026-12", status: verified, source: "https://ccpc.io/"}
+      - {text: "第十二届（2026 赛季）各站在外榜上的比赛日：长春 2026-10-17、女生专场 10-31、乐山 11-07、荆州 11-14、厦门 11-21、高职专场 11-27，均已结束。注意乐山和荆州的先后与库里第三方汇总页的写法（荆州 11-07、乐山 11-14）相反，以外榜为准；外榜只列比赛场次，日期可能是热身赛或正式赛当天", as_of: "2026-12", status: verified, source: "https://rank.iccpc.cn/"}
+      - {text: "第十一届总决赛于 2026 年 4 月在南阳举行，107 所学校的 132 支队伍参加；第十二届总决赛的时间地点还没查到", as_of: "2026-12", status: verified, source: "https://ccpc.io/"}
+      - {text: "奖牌比例只找到旧文件：2021 年广州站参赛手册写按正式有效参赛队伍的 10%、20%、30% 发金、银、铜牌。2026 赛季的章程没查到，是否仍是这个比例不确定", as_of: "2026-12", status: secondary, source: "https://ccpc.io/uploads/20211112/%E5%B9%BF%E5%B7%9E%E7%AB%99%E6%89%8B%E5%86%8C.pdf"}
+      - {text: "2026 年 5 月另有秦皇岛的 CCPC 全国邀请赛暨河北省赛（外榜列出）", as_of: "2026-12", status: verified, source: "https://rank.iccpc.cn/"}
+      - {text: "第十一届总决赛在 2026-04-25 至 26 日（南阳理工学院）举行；第十二届（2026 赛季）总决赛时间地点待定", as_of: "2026-12", status: secondary, source: "https://baike.baidu.com/item/%E7%AC%AC%E5%8D%81%E4%B8%80%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E7%AB%9E%E8%B5%9B%E6%80%BB%E5%86%B3%E8%B5%9B/67548904"}
+      - {text: "第十二届女生专场于 2026-10-31 至 11-01 在成都信息工程大学举行", as_of: "2026-12", status: secondary, source: "https://www.cuit.edu.cn/info/1006/17040.htm"}
+    check_official: [本校名额与选拔, 各站时间和报名截止, 总决赛晋级规则, 现行官网地址]
+
+  - id: lanqiao
+    name: 蓝桥杯全国大学生软件和信息技术大赛
+    short: 蓝桥杯
+    aliases: ["蓝桥杯软件赛", "蓝桥杯全国软件和信息技术专业人才大赛（第十六届及以前的旧称）"]
+    category: programming
+    scope: 全国
+    organizer: "蓝桥杯全国大学生软件和信息技术大赛组委会主办，中国软件行业协会指导，国信蓝桥教育科技股份有限公司承办（第十八届官网通知）"
+    official_site: {name: "蓝桥杯大赛官网", url: "https://dasai.lanqiao.cn/", verified: true}
+    team: 个人赛
+    who: 学完一门编程语言、想找第一场算法比赛练手的大一下到大三学生，不需要学校有集训队
+    cycle: 每年一届；秋季开始报名、年底前后截止，次年 4 月省赛，6 月全国总决赛
+    format: "软件赛按语言（C/C++、Java、Python 等）分科目，再按学校层次分研究生组和大学 A、B、C 组：985、211 本科只能报 A 组及以上，其它本科可报 B 组及以上，高职高专可报 C 组。个人上机 4 小时，按测试点给分；组别与专业无关，语言自选"
+    awards: "省赛评一、二、三等奖，近年规则是原则上约 10%、15%、25%，合计不超过一半，实际以分数线为准；省赛一等奖进全国总决赛"
+    workload: 有语言基础后刷题 2–3 个月、每周 6–8 小时可冲省奖
+    value:
+      math_academia: {score: 1, why: 无关}
+      cross_cs: {score: 3, why: 个人就能报，适合逼自己学完基础算法；省奖获奖面大，强校夏令营基本不看，国赛一等奖才有些分量}
+      stat_ds: {score: 2, why: 顺带练编程，奖项帮助小}
+      quant_finance: {score: 1, why: 无关}
+      abroad: {score: 1, why: 海外不认}
+      job_direct: {score: 3, why: 中小厂、银行科技岗、国企筛简历时算加分项，大厂主要看笔试面试}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 定一门语言（跨保计算机用 C/C++，只练手可用 Python），把语法和标准库用熟
+      - 按专题刷：枚举模拟、排序二分、搜索、基础动态规划、简单图论、数论
+      - 限时做近三年本组别省赛真题；写不出正解也交暴力解拿部分分
+    book_ids: [cs-luoyongjun, cs-liurujia, cs-python-crash]
+    pitfalls:
+      - 省级奖项认可度有限，别当成跨保计算机的主要成果
+      - 报名费常要自理，先问能否报销、本校是否认定（以本校文件为准）
+    facts:
+      - {text: "第十八届个人赛报名时间：2026-10-08 10:00 至 2026-12-18 14:00，在大赛官网在线报名、交费、下载准考证，以学校为单位报名。官网页面针对的是个人赛科目，别的赛项截止时间可能不同；是否延期未见通知", as_of: "2026-12", status: verified, source: "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"}
+      - {text: "个人赛科目报名费 300 元/人，由蓝桥杯大赛组委会收取（出自官网域内的报名页面，摘要没标明具体是哪个科目的页面）", as_of: "2026-12", status: verified, source: "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"}
+      - {text: "大赛正式名称是“蓝桥杯全国大学生软件和信息技术大赛”：官网第十七届竞赛科目通知的标题已用这个名称，第十六届章程还叫“蓝桥杯全国软件和信息技术专业人才大赛”，即从第十七届起改名", as_of: "2026-12", status: verified, source: "https://dasai.lanqiao.cn/notices/845/"}
+      - {text: "软件赛 C/C++、Java、Python 科目设研究生组和大学 A、B、C 组。官网规则：研究生只能报研究生组；985、211 本科生只能报大学 A 组及以上；其它院校本科生可自选大学 B 组及以上；高职高专可报大学 C 组或任意组别。与专业无关（规则出自官网第十七届科目通知和报名页，第十八届是否有调整未逐字核对）", as_of: "2026-12", status: verified, source: "https://dasai.lanqiao.cn/notices/845/"}
+      - {text: "官网竞赛规则：省赛各组别设一、二、三等奖，原则上比例为 10%、15%、25%，总获奖比例不超过 50%；总决赛一、二、三等奖原则上为 10%、25%、40%，总获奖比例不超过 75%。比例只是参考，以组委会划定的最低分数线为准；省赛一等奖进全国总决赛（摘要综合了第十六至十八届的官网规则页，未确认每个科目都一样）", as_of: "2026-12", status: verified, source: "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"}
+      - {text: "第十八届采用校赛、省赛（全国选拔赛）、全国总决赛三级赛制，共六大类赛项，新增人工智能赛道；媒体报道称省赛预计在 2027 年 4 月、全国总决赛预计在 2027 年 6 月中上旬，具体日期以组委会通知为准", as_of: "2026-12", status: secondary, source: "https://www.news.cn/digital/20261010/bdd855071e0c4ab2ae3586fdadf4ab42/c.html"}
+      - {text: "官网在 2026-10-08 发过《关于公布第十八届蓝桥杯大赛省赛比赛时间的通知》，但搜索结果只显示标题、看不到正文，省赛确切日期要自己上官网看", as_of: "2026-12", status: verified, source: "https://dasai.lanqiao.cn/"}
+      - {text: "第十八届省赛在 2027 年 4 月，全国总决赛在 2027 年 6 月中上旬；有高校通知写软件赛省赛为 2027-04-10，以组委会通知为准", as_of: "2026-12", status: secondary, source: "https://cxcy.dlou.edu.cn/2026/1116/c5769a210483/page.htm"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》的竞赛目录（84 项）内（依据是高校转载的名单，未对照学会官网原文）。保研、综测怎么认定，仍以本校当年文件为准", as_of: "2026-12", status: secondary, source: "https://www.cahe.edu.cn/site/content/17082.html"}
+    check_official: [报名是否延期, 省赛确切日期, 本校属于哪个组别, 报名费能否报销]
+
+  - id: ccf_csp
+    name: CCF 计算机软件能力认证
+    short: CSP
+    aliases: [CCF CSP, CSP 认证, CCF 认证]
+    category: certification
+    scope: 认证考试
+    organizer: "中国计算机学会（CCF）"
+    official_site: {name: "CCF CSP 认证官网", url: "https://www.cspro.org/", verified: true}
+    team: 个人
+    who: 想跨保、跨考计算机或人工智能的学生，大二起可考，可多次参加
+    cycle: "近年每年 4 次，大致在 3 月、5–6 月、9 月、12 月的周日下午；报名通知通常在考前一个月左右发在官网，报名窗口约三周"
+    format: 上机编程，往年 5 题、满分 500、约 4 小时，从模拟题递增到较难的算法题
+    awards: 没有奖项，只有总分和各题得分；认多少分由各校自定
+    workload: 有语言基础后刷 2–3 个月可稳住前两三题；高分段需要接近算法竞赛的训练量
+    value:
+      math_academia: {score: 1, why: 无关}
+      cross_cs: {score: 5, why: 分数直接对应机试能力；据经验不少计算机学院的夏令营、预推免、复试把它当参考甚至门槛，个人能考、能重考}
+      stat_ds: {score: 3, why: 数据科学、人工智能方向的考核常带机试，备考直接对口}
+      quant_finance: {score: 2, why: 证明 C++ 和算法基本功，量化开发岗有点用}
+      abroad: {score: 1, why: 海外不认}
+      job_direct: {score: 3, why: 备考就是刷算法题，对笔试有用；企业对成绩单认知一般}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 用 C++；先保证前两题稳定满分，第三题大模拟靠细心，再用第四题拉分
+      - 做历次真题，按考试时长整套模拟
+      - 目标分数按目标院校往年通知倒推
+    book_ids: [cs-liurujia, cs-dengjunhui, cs-cppprimer]
+    pitfalls:
+      - "哪些学校认、认多少分、成绩有效期，各校各年不同；本库没核实到任何一所学校的要求"
+      - "报名通常自费，先问学院有无团报或优惠"
+      - "报名自费（个人报名比团报贵，先问学院有没有校内团报）；交费后不能退"
+    facts:
+      - {text: "2026 年共 4 次认证：第 41 次 2026-03-29、第 42 次 2026-05-31、第 43 次 2026-09-13、第 44 次 2026-12-13（日期出自官网各次报名通知的标题）", as_of: "2026-12", status: verified, source: "https://www.cspro.org/cms/show.action?code=publish_8ac21fad9d27f22a019f7e5a821c0129&siteid=100000&newsid=966abeebc8964b74b59b8fa331155999&channelid=0000000103"}
+      - {text: "最近一次是第 44 次（2026-12-13，13:30–17:30），已考完；报名时间为 2026-11-16 09:00 至 2026-12-06 23:59。成绩约在认证结束一周内出", as_of: "2026-12", status: verified, source: "https://www.cspro.org/cms/show.action?code=publish_8ac21fad9d27f22a019f7e5a821c0129&siteid=100000&newsid=966abeebc8964b74b59b8fa331155999&channelid=0000000103"}
+      - {text: "截至 2026-12-15，官网还没有发 2027 年第一次（第 45 次）认证的通知。参考规律：报名通知一般在考前一个月左右发布（第 43 次的通知发于 2026-08-13，考试在 09-13）", as_of: "2026-12", status: verified, source: "https://cspro.org/cms/show.action?code=publish_4028807662f1ccee0162f55d6aaf0036&siteid=100000&channelid=0000000103"}
+      - {text: "个人报名费：CCF 会员 400 元，非会员 600 元；校内团报、校外团报更便宜（具体金额没查到）。交费成功后不能退费", as_of: "2026-12", status: verified, source: "https://www.cspro.org/cms/show.action?code=publish_8ac21fad9d27f22a019f7e5a821c0129&siteid=100000&newsid=966abeebc8964b74b59b8fa331155999&channelid=0000000103"}
+      - {text: "报名流程：在 cspro.org 用真实姓名和身份证号注册，报名期内选考点、交费，考点审核通过才算报上；准考证在考前 3 个工作日起可下载打印。官网须知写明：用 AI 工具生成代码等无法证实独立完成的情况按违纪处理，成绩记 0 分", as_of: "2026-12", status: verified, source: "https://cspro.org/cms/show.action?code=publish_4028807662f1ccee0162f55d6abc0037&siteid=100000&newsid=677ca1adcdbc4a63b8df662d6d505f64&channelid=0000000106"}
+      - {text: "别和 CSP-J/S 搞混：CSP-J/S 是面向中小学生的另一套认证（在 noi.cn 体系报名，2026 年第一轮在 9 月 19 日），大学生要考的是在 cspro.org 报名的 CCF CSP 认证", as_of: "2026-12", status: verified, source: "https://noi.ccf.org.cn/xw/2026-07-06/908155.shtml"}
+      - {text: "据经验，部分高校计算机学院在夏令营、预推免或复试中参考 CSP 成绩；本库没有任何一所学校的出处，以目标院校当年招生通知为准", as_of: "2026-12", status: unverified, source: null}
+    check_official: [下一次认证日期和报名截止, 报名方式与费用, 目标院校当年对 CSP 的要求]
+
+  - id: gplt
+    name: 团体程序设计天梯赛
+    short: GPLT
+    aliases: [天梯赛, CCCC, 中国高校计算机大赛]
+    category: programming
+    scope: 全国
+    organizer: 中国高校计算机大赛的子赛事（主办方未核实）
+    official_site: {name: "团体程序设计天梯赛官网（竞赛规程）", url: "https://gplt.patest.cn/", verified: true}
+    team: "学校组队，每队最多 10 人，各自独立做题，个人得分计入团队；每队至少 1 名教师教练"
+    who: 学校组织参赛、刚学完数据结构的学生
+    cycle: "每年一届，比赛在春季；报名从前一年 11 月开到当年 3 月，校内选拔后由学校统一报名"
+    format: "3 小时上机，题目分基础、进阶、登顶三个梯级，排个人也排团队；按学校类型分珠峰争鼎、华山论剑、沧海竞舟（专科）三个组；禁止使用大语言模型等辅助工具"
+    awards: 设个人奖和团队奖
+    workload: 有数据结构基础后赛前刷 1–2 个月
+    value:
+      math_academia: {score: 1, why: 无关}
+      cross_cs: {score: 2, why: 认可度低于 ICPC、CCPC 奖牌和 CSP 高分，适合当阶段性检验}
+      stat_ds: {score: 1, why: 无关}
+      quant_finance: {score: 1, why: 无关}
+      abroad: {score: 1, why: 海外不认}
+      job_direct: {score: 2, why: 只能说明有数据结构基础}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 基础级题做到又快又准，这是个人得分的基本盘
+      - 进阶级重点练标准库容器、链表与树、图的基本算法
+      - 按 3 小时整套模拟
+    book_ids: [cs-dengjunhui, cs-yanweimin]
+    pitfalls:
+      - 团队奖依赖学校整体实力；不值得单独长期备赛，和蓝桥杯、CSP 一起准备
+    facts:
+      - {text: "2027 年这一届的报名已经开始：2026-11-20 开启，2027-03-21 截止（官网竞赛规程页），由学校组队报名", as_of: "2026-12", status: verified, source: "https://gplt.patest.cn/regulation"}
+      - {text: "官网规程：每支参赛队最多 10 名队员，须是本校在册本科生或专科生；每队至少 1 名本校正式教师当教练。分三个组：珠峰争鼎、华山论剑（本科生限报这两组）和沧海竞舟（专科组）。比赛 3 小时。明令禁止使用大语言模型等辅助工具，违规取消资格", as_of: "2026-12", status: verified, source: "https://gplt.patest.cn/regulation"}
+      - {text: "天梯赛是“中国高校计算机大赛”的子赛事，大赛总站是 c4best.cn。总站列出：第十一届（2026 年）中国高校计算机大赛总通知发于 4 月 14 日，第十一届天梯赛获奖名单发于 5 月 19 日，所以 2026 年的比赛在 5 月 19 日之前已办完", as_of: "2026-12", status: verified, source: "http://www.c4best.cn/"}
+      - {text: "主办单位：2025 年榜单页列出的主办单位中有全国高等学校计算机教育研究会；完整名单和 2026、2027 年是否相同没查到", as_of: "2026-12", status: secondary, source: "https://static.pintia.cn/assets/gplt/rank-page-archive-2025/school.html"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》的竞赛目录（84 项）内。保研、综测怎么认定，仍以本校当年文件为准", as_of: "2026-12", status: verified, source: "https://www.cahe.edu.cn/site/content/17082.html"}
+    check_official: [本校是否组队及选拔方式, 当年比赛日期和赛制]
+
+  - id: kaggle_tianchi
+    name: Kaggle、天池等数据科学竞赛
+    short: Kaggle/天池
+    aliases: [阿里云天池, 数据竞赛, 机器学习比赛]
+    category: data_ai
+    scope: 国际
+    organizer: Kaggle 是 Google 旗下平台，天池是阿里云的平台；每场比赛由企业或机构出题
+    official_site: {name: "Kaggle；阿里云天池", url: "https://www.kaggle.com/", verified: true}
+    team: 个人或自由组队（上限看每场规则）
+    who: 学过 Python 和机器学习基础、想走数据科学或算法方向的大二下到大四学生
+    cycle: 全年滚动开赛，每场通常 2–3 个月；另有长期开放的入门练习赛
+    format: 线上提交预测结果或代码，按公开榜和最终榜排名；讨论区和公开代码是主要学习资源
+    awards: Kaggle 按排名发金、银、铜牌并累计平台等级；部分比赛有奖金
+    workload: 认真打一场要 1–2 个月、每周 10 小时以上；入门练习赛一两个周末
+    value:
+      math_academia: {score: 1, why: 无关}
+      cross_cs: {score: 3, why: 人工智能方向面试可当项目讲，但替代不了机试和科研}
+      stat_ds: {score: 4, why: 真实数据加完整建模流程；奖牌或讲得清的方案是数据科学申请和求职的有效作品}
+      quant_finance: {score: 3, why: 量化研究看重数据建模能力，金融预测类比赛直接相关}
+      abroad: {score: 3, why: Kaggle 奖牌全球通用，申请数据科学、机器学习项目可写；天池海外认知度低}
+      job_direct: {score: 3, why: 数据、算法岗的简历硬项目；国内企业更熟悉天池}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 先用入门练习赛走通全流程：读数据、做特征、交叉验证、提交
+      - 选一场表格数据正式赛，从复现公开基线开始，再做自己的改进
+      - 认真做本地验证，别只盯公开榜；赛后读前排方案并写复盘
+    book_ids: [mm-pydata, st-islr, ml-lihang, ml-d2l]
+    pitfalls:
+      - 一般不在学校保研加分范围内（以本校文件为准），价值在作品和能力
+      - 只会套公开代码、讲不清原理的铜牌，面试容易被问穿
+    facts:
+      - {text: "两个平台的官网：Kaggle 是 kaggle.com，阿里云天池是 tianchi.aliyun.com（两个域名都直接出现在搜索结果里）", as_of: "2026-12", status: verified, source: "https://tianchi.aliyun.com/specials/promotion/about"}
+    check_official: [每场的截止时间、组队和外部数据规则, 能否用预训练模型或 AI 工具]
+
+  - id: innovation_contest
+    name: 中国国际大学生创新大赛
+    short: 创新大赛
+    aliases: ["互联网+", "互联网+大赛", "国创赛", "中国国际“互联网+”大学生创新创业大赛（2023 年及以前的旧称）"]
+    category: innovation
+    scope: 全国
+    organizer: "教育部牵头，联合十余个中央部委和当年承办地的省级人民政府主办；每年发一份《教育部关于举办中国国际大学生创新大赛（年份）的通知》"
+    official_site: {name: 自行搜索官网, url: null, verified: false}
+    team: 团队项目，需指导教师
+    who: 已有可落地的项目或科研成果、愿花大量时间打磨计划书和路演的团队；数学系多以技术或数据成员加入
+    cycle: "每年一届，全程半年左右；各年起止月份差别不小（近三年有 4–10 月的，也有 7–11 月的），校赛通常早于教育部发文，盯本校创新创业学院或教务处通知"
+    format: 交商业计划书和路演材料，逐级答辩；设多个赛道
+    awards: 校、省、国三级评奖，国赛设金、银、铜奖
+    workload: 核心成员投入半年以上，省赛、国赛前集中数周打磨材料
+    value:
+      math_academia: {score: 2, why: 有的学校推免加分给得高（以本校文件为准），但与数学能力无关，夏令营导师基本不看}
+      cross_cs: {score: 2, why: 项目里有真技术产出才能当项目经历讲}
+      stat_ds: {score: 2, why: 负责数据和模型部分才有内容可讲}
+      quant_finance: {score: 2, why: 金融类硕士面试能讲团队经历，量化不看}
+      abroad: {score: 1, why: 海外理工科申请基本不看}
+      job_direct: {score: 3, why: 带队、路演经历面试有故事可讲，但不代表专业技能}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 先有真东西（技术、数据、用户）再参赛，别先定参赛再凑项目
+      - 找有省赛以上经验的老师或学长学姐带
+      - 把自己负责的模型、算法或数据部分做扎实，能单独讲清楚
+    book_ids: []
+    pitfalls:
+      - 成员排序靠后往往不加分或折算，先看本校文件对排名的规定
+      - 路演和包装占比大，时间投入不可控，容易拖累绩点
+    facts:
+      - {text: "现行正式名称是“中国国际大学生创新大赛（年份）”，不再编届次。2026 年的文件是《教育部关于举办中国国际大学生创新大赛（2026）的通知》（教高函〔2026〕26 号，2026-07-31 发布），大赛定于 2026 年 7 月至 11 月举办，总决赛现场比赛安排在 11 月", as_of: "2026-12", status: verified, source: "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"}
+      - {text: "更名发生在 2024 年：2023 年办的还是“第九届中国国际‘互联网+’大学生创新创业大赛”（教高函〔2023〕6 号），2024 年起改称“中国国际大学生创新大赛（2024）”（教高函〔2024〕9 号）。两份文件这次看到的都是转载版", as_of: "2026-12", status: secondary, source: "https://www.eol.cn/news/yaowen/202405/t20240515_2609628.shtml"}
+      - {text: "2026 年大赛：报名系统 2026-08-10 开放，报名截止 2026-09-25 12:00，在全国大学生创业服务网报名；比往年整体晚了几个月（2024 年是 4–10 月办赛、5 月开放报名）", as_of: "2026-12", status: secondary, source: "https://www.eol.cn/zhengce/wenjian/202607/t20260731_2761810.shtml"}
+      - {text: "2026 年总决赛在南京举办（大赛国际赛道网站的邀请页这样写）；百科称由南京大学和南京市人民政府承办，未见官方通知原文。具体日期和结果没查到", as_of: "2026-12", status: secondary, source: "https://www.pilcchina.org/invitation"}
+      - {text: "往届参照：2024 年总决赛 2024-10-12 至 15 在上海交通大学举行；2025 年总决赛在郑州大学举行", as_of: "2026-12", status: secondary, source: "https://www.eol.cn/news/yaowen/202405/t20240515_2609628.shtml"}
+      - {text: "报名和资料下载的官方渠道是“全国大学生创业服务网”。网址 cy.ncss.cn 出自对教育部 2023 年通知的转述，这次搜索结果的链接里没有直接出现该域名，用前自己搜一下确认", as_of: "2026-12", status: secondary, source: "https://www.eol.cn/zhengce/wenjian/202305/t20230531_2422086.shtml"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》的竞赛目录（84 项）内（依据是高校转载的名单，未对照学会官网原文）。保研、综测怎么认定，仍以本校当年文件为准", as_of: "2026-12", status: secondary, source: "https://www.cahe.edu.cn/site/content/17082.html"}
+    check_official: [当年赛道与参赛资格, 校赛报名时间, 本校推免文件对项目级别和成员排序的规定]
+
+  - id: tiaozhanbei
+    name: “挑战杯”全国大学生系列科技学术竞赛
+    short: 挑战杯
+    aliases: [大挑, 小挑, 课外学术科技作品竞赛, 创业计划竞赛]
+    category: innovation
+    scope: 全国
+    organizer: "共青团中央牵头，联合中国科协、教育部、中国社会科学院、全国学联和承办地省级人民政府等主办（各届名单略有不同）"
+    official_site: {name: 自行搜索官网, url: null, verified: false}
+    team: 个人或团队项目，需指导教师
+    who: 手里已有科研成果、调查报告或创业项目的学生；数学系最对口的是“大挑”的自然科学类学术论文
+    cycle: "“大挑”（课外学术科技作品竞赛）近年在奇数年、“小挑”（创业计划竞赛）在偶数年，各两年一届交替；全国终审决赛近两届都在 10 月底到 11 月初，校内选拔通常提前一年左右启动"
+    format: “大挑”交学术论文、调查报告或科技制作并答辩；“小挑”交创业计划书并路演；逐级校赛、省赛、国赛
+    awards: "主体赛设特等奖和一、二、三等奖；学校层面按团体总分评“挑战杯”和“优胜杯”；近年另设专项赛，奖项单列"
+    workload: 用已有成果参赛，整理材料和答辩准备 1–2 个月；从零做起按一个科研项目的周期算
+    value:
+      math_academia: {score: 3, why: “大挑”学术论文类要有真实科研成果，做出东西后顺手参加是加分；为比赛硬凑不值}
+      cross_cs: {score: 2, why: 招生方更看成果本身}
+      stat_ds: {score: 2, why: 调查报告类用得上统计方法，分量取决于成果质量}
+      quant_finance: {score: 2, why: 帮助有限}
+      abroad: {score: 2, why: 海外不了解这项比赛，背后的科研成果才有用}
+      job_direct: {score: 3, why: 国企和体制内单位对这块牌子较熟悉，答辩经历面试可讲}
+      teacher: {score: 2, why: 可做数学教育类调查研究，帮助有限}
+    prep:
+      - 先通过大创或跟导师做出成果，再拿成果报“大挑”
+      - 盯学院团委的校赛通知，名额逐级推荐
+      - 答辩练到三分钟内讲清做了什么、新在哪里
+    book_ids: []
+    pitfalls:
+      - 为参赛硬凑课题，往往止步校赛还占掉一个学期
+      - 作品署名排序影响认定，组队时说清楚
+    facts:
+      - {text: "2025 年办的是“大挑”：第十九届“挑战杯”全国大学生课外学术科技作品竞赛，终审决赛 2025-10-31 至 11-03 在南京大学举行。主体赛评出特等奖 96 个、一等奖 187 个、二等奖 369 个、三等奖 993 个，另设“人工智能+”专项赛", as_of: "2026-12", status: secondary, source: "https://www.xinhuanet.com/20251104/843a1f024bfc420fa8a58c474abb9e80/c.html"}
+      - {text: "2026 年办的是“小挑”：第十五届“挑战杯”中国大学生创业计划竞赛，终审决赛 2026-10-30 至 11-02 在大连理工大学举行，赛制为校级初赛、省级复赛、全国决赛三级。主体赛评出特等奖 106 个、一等奖 216 个、二等奖 429 个、三等奖 1046 个", as_of: "2026-12", status: secondary, source: "https://www.stdaily.com/web/gdxw/2026-11/03/content_607463.html"}
+      - {text: "2027 年轮到“大挑”，即第二十届“挑战杯”全国大学生课外学术科技作品竞赛。已有高校把 2026 年的校内赛定为第二十届的校级初赛（北京理工大学 2026 年 5 月的章程、首都经济贸易大学 2025 年 10 月的通知），说明校内选拔比全国决赛早一年左右启动。全国组委会的通知和承办高校没查到", as_of: "2026-12", status: secondary, source: "https://smen.bit.edu.cn/docs/2026-05/a2fe3857c3a14867bb6504ac94b24c9a.pdf"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》的竞赛目录（84 项）内（依据是高校转载的名单，未对照学会官网原文）。保研、综测怎么认定，仍以本校当年文件为准", as_of: "2026-12", status: secondary, source: "https://www.cahe.edu.cn/site/content/17082.html"}
+    check_official: [当年办的是哪一项, 校赛时间与作品类别, 本校推免文件的认定级别]
+
+  - id: dachuang
+    name: 大学生创新创业训练计划
+    short: 大创
+    aliases: ["国创计划", "国创项目", "大学生创新训练计划", "本科生科研训练"]
+    category: project
+    scope: 全国
+    organizer: "教育部主管（依据《国家级大学生创新创业训练计划管理办法》，教高函〔2019〕13 号），各高校具体实施"
+    official_site: {name: 看本校教务处通知, url: null, verified: false}
+    team: 几人组队加一位指导教师，人数按本校规定
+    who: 想要第一段科研或项目经历的大一下到大三学生，对保研、出国尤其有用
+    cycle: 每年立项一批；多数学校春季学期申报，周期一到两年，有中期检查和结题；时间由本校教务处定
+    format: 不是比赛。找导师定题、写申报书，学校评审后按校级、省级、国家级立项，再做研究、中期检查、结题
+    awards: 没有奖项，只有立项级别和结题等级
+    workload: 每周 4–6 小时、持续一年左右，寒暑假集中推进
+    value:
+      math_academia: {score: 4, why: 最容易拿到的第一段科研经历：跟导师读文献、做小课题，换来推荐信和面试谈资}
+      cross_cs: {score: 4, why: 跨保计算机要有科研或项目经历，跟计算机或交叉方向老师做大创是数学系最现实的入口}
+      stat_ds: {score: 3, why: 做一个真实数据课题对夏令营面试有用，但不如成绩和建模经历关键}
+      quant_finance: {score: 2, why: 帮助有限，量化更看实习}
+      abroad: {score: 4, why: 出国申请最看科研经历和推荐信，大创是获得导师指导的制度化渠道}
+      job_direct: {score: 2, why: 企业更看实习}
+      teacher: {score: 2, why: 可做数学教育类课题，教育硕士面试能讲}
+    prep:
+      - 大二上先旁听讨论班或读一两篇综述，带着具体想法找老师，而不是问“有没有题目”
+      - 常见做法：跟老师读一本进阶教材或一组论文并写综述，或做一个带数值实验的小课题
+      - 想跨方向就找计算机、统计或交叉学科的老师，把大创当成进组入口
+      - 每两周向导师汇报，留下能展示的报告、代码或海报
+    book_ids: []
+    pitfalls:
+      - 立项级别说明不了什么，面试官问的是你具体做了哪部分、得到什么结果
+      - 挂名或结题前突击的项目，问两句就露馅，不如不写
+    facts:
+      - {text: "国家级项目的官方名称是“国家级大学生创新创业训练计划”，简称“国创计划”；依据是《国家级大学生创新创业训练计划管理办法》（教高函〔2019〕13 号），原则是“兴趣驱动、自主实践、重在过程”，实行项目制管理。校级、省级项目各校各省叫法不一，统称“大创”", as_of: "2026-12", status: verified, source: "https://www.gov.cn/zhengce/zhengceku/2019-07/10/content_5456105.htm"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》的竞赛目录（84 项）内（依据是高校转载的名单，未对照学会官网原文）。保研、综测怎么认定，仍以本校当年文件为准", as_of: "2026-12", status: secondary, source: "https://www.cahe.edu.cn/site/content/17082.html"}
+    check_official: [本校申报时间和限项规定, 经费与结题要求, 本校推免文件是否认定、怎么认定]
+
+  - id: stat_modeling
+    name: 全国大学生统计建模大赛
+    short: 统计建模大赛
+    aliases: [统计建模]
+    category: statistics
+    scope: 全国
+    organizer: "中国统计教育学会主办，每届一所高校承办国赛"
+    official_site: {name: 自行搜索官网, url: null, verified: false}
+    team: "3 人组队（必须满 3 人），不能跨校，本科生与研究生分组"
+    who: 统计、数据科学方向，学过回归分析、多元统计或时间序列的大二下到大三学生
+    cycle: "近两届每年一届：2—3 月发通知并公布当年主题，春季校内报名和校赛，随后省赛、夏季国赛；具体节点各校各赛区不同，以当年通知为准"
+    format: 交一篇用真实数据完成的统计建模论文，国赛可能有答辩；不限时，选题和数据自己找
+    awards: 省赛、国赛分级评奖
+    workload: 从选题到成稿 1–2 个月，每周 6–10 小时
+    value:
+      math_academia: {score: 1, why: 偏应用统计，与基础数学无关}
+      cross_cs: {score: 1, why: 无关}
+      stat_ds: {score: 4, why: 统计专业最对口的论文型比赛，把课上的方法用在真实数据上，夏令营面试能讲}
+      quant_finance: {score: 2, why: 做金融、经济数据选题时有点用}
+      abroad: {score: 2, why: 可当数据分析项目写进文书}
+      job_direct: {score: 3, why: 一份完整的数据分析报告可当求职作品}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 选题小而具体，先确认能拿到可靠的公开数据
+      - 把一两个模型的检验和稳健性分析做完整，比堆模型强
+      - 按学术论文规范写，图表自己画，写清数据来源
+    book_ids: [st-regression, st-multivariate, st-timeseries]
+    pitfalls:
+      - 数据来源不清或结果无法复现是最常见的硬伤
+      - 主题每年变，别套用往年获奖题目
+    facts:
+      - {text: "2027 年（第十三届）的通知和主题到 2026-12-15 还没查到，报名尚未开始。前两届分别在 2025 年 2 月、2026-03-10 启动，可以预期 2027 年 2—3 月出通知", as_of: "2026-12", status: secondary, source: "https://jw.nau.edu.cn/2025/0220/c11189a140843/page.htm"}
+      - {text: "2026 年（第十二届）于 2026-03-10 启动，主题“服务国家战略 创新统计赋能”，围绕主题自拟题目写论文；全程分七个阶段（校赛、省赛、国赛逐级评）", as_of: "2026-12", status: secondary, source: "https://jwc.yznu.edu.cn/_upload/article/files/e4/f8/0822d6bd429fb5b006343639fcec/34e3696b-3cff-4c9b-93ce-c91e08d077f0.doc"}
+      - {text: "2026 年规则：每队必须满 3 人，不能跨校，每人只能报一个队，指导老师 1 人；本科生组和研究生组分开，不能混编；专业不限", as_of: "2026-12", status: secondary, source: "https://jwc.yznu.edu.cn/_upload/article/files/e4/f8/0822d6bd429fb5b006343639fcec/34e3696b-3cff-4c9b-93ce-c91e08d077f0.doc"}
+      - {text: "2026 年论文要求：正文不超过 16000 字符（计空格），查重率不得超过 20%，超过 40% 按学术不端处理；通知附有 AI 工具使用情况表，用了 AI 要填报", as_of: "2026-12", status: secondary, source: "https://jwc.yznu.edu.cn/_upload/article/files/e4/f8/0822d6bd429fb5b006343639fcec/34e3696b-3cff-4c9b-93ce-c91e08d077f0.doc"}
+      - {text: "校赛时间各校自定，2026 年的例子：有学校 3 月中下旬校内报名、5 月初校赛结束，也有学校 6 月上旬校赛评审后推省赛。想参加就在 3 月盯学院通知", as_of: "2026-12", status: secondary, source: "https://gkb.axhu.edu.cn/upload/2026/3/271632175.docx"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》竞赛目录内（第 68 项，2023 年新增）", as_of: "2026-12", status: secondary, source: "https://www.cahe.edu.cn/upload/gdjy/file/20230322/1679458131851033.pdf"}
+      - {text: "往届通知里给出的大赛网站域名是 tjjmds.ai-learning.net（只在高校转发的通知里见到，未确认现在是否仍在用）", as_of: "2026-12", status: secondary, source: "https://jwc.yznu.edu.cn/_upload/article/files/e4/f8/0822d6bd429fb5b006343639fcec/34e3696b-3cff-4c9b-93ce-c91e08d077f0.doc"}
+    check_official: ["当年主题和论文提交截止", "字数和查重上限", "AI 工具使用情况表怎么填", "本校是否组织校赛"]
+
+  - id: market_survey
+    name: 全国大学生市场调查与分析大赛
+    short: 市调大赛
+    aliases: ["正大杯", "益普索杯", "市场调查大赛", "市调"]
+    category: statistics
+    scope: 全国
+    organizer: "中国商业统计学会主办"
+    official_site: {name: "中国商业统计学会（大赛通知栏目）", url: "http://www.china-cssc.org/", verified: true}
+    team: "个人先过网考，再 3–5 人校内组队，配 1–3 名指导教师"
+    who: 偏应用统计、商业分析、市场研究方向，愿意做问卷、访谈和答辩的学生
+    cycle: "跨学年：通常 9 月下旬发通知，10 月底前个人报名，11 月线上知识测试（网考），次年春季校赛、省赛，5 月前后全国总决赛；错过秋季报名和网考就只能等下一届"
+    format: 先过个人线上知识测试，再组队完成市场调查报告（选题、问卷与抽样、数据分析、结论），逐级评审加答辩
+    awards: 校、省、国三级评奖
+    workload: 一个学期，每周 5–8 小时，发问卷和写报告阶段更集中
+    value:
+      math_academia: {score: 1, why: 无关}
+      cross_cs: {score: 1, why: 无关}
+      stat_ds: {score: 3, why: 抽样、问卷、数据分析、报告全流程都练到，但技术深度有限}
+      quant_finance: {score: 1, why: 无关}
+      abroad: {score: 2, why: 申请商业分析、市场类硕士可写}
+      job_direct: {score: 3, why: 市场研究、商业分析、咨询类岗位对口，答辩练表达}
+      teacher: {score: 1, why: 无关}
+    prep:
+      - 抽样设计和问卷信效度是数学、统计背景队员最能出彩的地方
+      - 样本量和抽样方式要经得起追问，别拿随手转发的问卷充数
+      - 提前练答辩
+    book_ids: [st-multivariate, st-regression]
+    pitfalls:
+      - 统计、数据科学保研面试里，它不如一篇扎实的建模论文有说服力
+      - 时间多花在调研执行和包装上，队友不给力时成本很高
+    facts:
+      - {text: "第十七届（2026—2027 学年）本科组报名和网考都已结束：报名截止 2026-10-31（研究生组、在华留学生组到 2026-11-15），知识赛网考 2026-11-01 至 2026-11-20。现在（2026 年 12 月）才想参加的本科生已经报不上这一届", as_of: "2026-12", status: verified, source: "http://www.china-cssc.org/show-304-2179-1.html"}
+      - {text: "第十七届网考只面向本科组和专科组，每人可考 1–2 次取最高分，60 分及以上合格；网考合格才能在校内组队参加实践赛", as_of: "2026-12", status: verified, source: "http://www.china-cssc.org/show-304-2179-1.html"}
+      - {text: "第十七届报名费：本科组、专科组每人 30 元（含网考费），研究生组和在华留学生组每人 20 元。大赛总通知落款 2026-09-20", as_of: "2026-12", status: verified, source: "http://www.china-cssc.org/show-304-2179-1.html"}
+      - {text: "从第十七届起冠名由“正大杯”改为“益普索杯”：学会官网 2026-11-19 的通知标题已用“益普索杯”；媒体报道启动会暨签约仪式在 2026-11-28 举行。搜通知时两个名字都要搜", as_of: "2026-12", status: verified, source: "http://www.china-cssc.org/show-304-2251-1.html"}
+      - {text: "第十七届目前只查到在华留学生组的后续日程：初赛作品提交截止 2027-04-08，决赛 2027-05-15 至 16 日在上海工程技术大学。本科组校赛、省赛、全国总决赛日期没查到", as_of: "2026-12", status: verified, source: "http://www.china-cssc.org/show-304-2251-1.html"}
+      - {text: "参考上一届（第十六届）：高校转发的通知要求本科组校赛在 2026-04-15 前完成评审，本科组全国总决赛由大连理工大学承办；每队 3–5 名学生、1–3 名指导教师，每人只能进一个队（组队人数出自研究生组校赛通知）", as_of: "2026-12", status: secondary, source: "https://tjjy.zjgsu.edu.cn/_upload/article/files/6a/32/339aae184a7c94cc354b8d6cf7e5/9f1dbf12-9e17-4e4d-99f9-01610e870541.docx"}
+      - {text: "大赛有 AI 工具使用规范：作品后要附“AI 附录”，写明工具名称、版本和关键交互记录，禁止用 AI 伪造数据（出自高校转发的第十六届附件）", as_of: "2026-12", status: secondary, source: "https://som.bit.edu.cn/docs/2026-02/9bb53d9725394255850ed8df375e8a45.docx"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》竞赛目录内（第 20 项）", as_of: "2026-12", status: secondary, source: "https://zhuanlan.zhihu.com/p/689215600"}
+    check_official: [知识测试时间和报名截止, 当年选题范围, 本校是否组织校赛]
+
+  - id: provincial_math
+    name: 省级大学生数学竞赛
+    aliases: [省数学竞赛, 省高等数学竞赛, 北京市大学生数学竞赛, 江苏省高等数学竞赛, 浙江省高等数学竞赛]
+    category: math
+    scope: 省级
+    team: 个人赛
+    who: 所在省份有省赛、且设数学专业组的数学系学生
+    cycle: 各省不同：有的与 CMC 初赛合办，一场考试同时评省奖；有的单独举办
+    value:
+      math_academia: {score: 3, why: 内容与 CMC 重合，顺带参加；分量低于 CMC 决赛奖}
+      cross_cs: {score: 1, why: 无关}
+      stat_ds: {score: 2, why: 基础扎实的旁证}
+      quant_finance: {score: 2, why: 同上}
+      abroad: {score: 1, why: 海外不认}
+      job_direct: {score: 1, why: 无关}
+      teacher: {score: 3, why: 在本省应聘时是学科功底的证明}
+    pitfalls:
+      - 有的省赛只面向非数学专业或只考微积分，数学系未必能报
+    facts:
+      - {text: "上海市大学生数学竞赛与 CMC 上海赛区初赛合办（第十八届通知标题用“暨”），山东、广东的通知标题也是如此；评奖办法未查", as_of: "2026-12", status: verified, source: "https://www.cmathc.org.cn/sqtz/645.html"}
+    check_official: [本省省赛是否设数学专业组, 是否与 CMC 初赛合办, 举办时间（北京、江苏、浙江的情况未核实）]
+
+  - id: modeling_others
+    name: 其它数学建模竞赛（MathorCup、华中杯、认证杯、五一赛、电工杯、数维杯、华数杯、深圳杯、亚太杯等）
+    aliases: [妈妈杯, 五一数学建模, APMCM, 泰迪杯, 数据挖掘挑战赛]
+    category: modeling
+    scope: 全国
+    team: 通常 3 人组队
+    who: 准备打国赛或美赛、需要一两场比赛磨合队伍的学生
+    cycle: "已核到三项：五一赛在五一假期（5 月 1 日到 4 日）；泰迪杯 3 月报名、4 月中下旬竞赛、6 月初答辩；数维杯另有 11 月下旬的全英文秋季赛。其余据往年经验（未核实）：MathorCup、华中杯、认证杯在春季，电工杯在 5 月下旬，华数杯在 8 月，深圳杯在夏季，亚太杯（英文论文）在 11 月下旬"
+    value:
+      math_academia: {score: 1, why: 数学导师不看}
+      cross_cs: {score: 1, why: 计算机招生不看}
+      stat_ds: {score: 2, why: 当国赛、美赛的练手和磨合，奖项本身分量轻}
+      quant_finance: {score: 1, why: 无关}
+      abroad: {score: 1, why: 海外不认}
+      job_direct: {score: 1, why: 企业不看}
+      teacher: {score: 1, why: 无关}
+    pitfalls:
+      - 主办方层级不一、获奖面普遍较大，很多学校的加分文件不认或只按低级别认（以本校文件为准）；“国家级”“榜单赛事”之类的宣传别直接信
+      - 一年打一两场练手就够，靠数量堆奖浪费时间和报名费
+      - “华为杯”中国研究生数学建模竞赛只面向研究生
+    facts:
+      - {text: "五一数学建模竞赛：官网 51mcm.cumt.edu.cn（中国矿业大学域名）。2026 年第二十三届报名 2026-04-02 至 2026-04-30，竞赛 2026-05-01 10:00 到 2026-05-04 12:00", as_of: "2026-12", status: verified, source: "https://51mcm.cumt.edu.cn/_upload/article/files/1e/a8/ed8d5e654819a39546373d70ca0b/efe60eb1-e79b-4e08-aa57-f123f54af0bf.pdf"}
+      - {text: "数维杯：媒体称从 2026 年秋季赛起由中国仿真学会与辽宁科技大学联合主办；2026 年秋季赛（第十二届，全英文赛题）在 2026-11-20 09:00 到 2026-11-24 09:00，结果预计 2027 年 1 月中旬公示", as_of: "2026-12", status: secondary, source: "https://m.163.com/dy/article/L3D7H4RM05530N05.html"}
+      - {text: "泰迪杯数据挖掘挑战赛：官网 www.tipdm.org。2026 年第 14 届历时约两个月，2026-06-06 线上答辩，2026-06-08 至 10 日奖项公示", as_of: "2026-12", status: verified, source: "https://www.tipdm.org/dssj14/2532.jhtml"}
+      - {text: "泰迪杯 2025 年（第 13 届）通知：报名 2025-03-01 至 2025-04-11，竞赛 2025-04-12 至 2025-04-25，报名费 200 元/队，收费由广东泰迪智能科技股份有限公司办理（企业参与运营，不是学会单独办赛）", as_of: "2026-12", status: verified, source: "https://www.tipdm.org/u/cms/www/202502/26160358jmqw.pdf"}
+    check_official: [主办单位, 报名费, 当年比赛时间, 本校是否认定]
+
+  - id: pat
+    name: PAT 程序设计能力考试（浙江大学）
+    aliases: [PAT 甲级, PAT 乙级]
+    category: certification
+    scope: 认证考试
+    team: 个人
+    who: 目标院校或企业明确认可 PAT 成绩的学生；否则优先考 CCF CSP
+    cycle: 历史上每年数次，分乙级、甲级、顶级。2025–2026 年是否仍在举办、有无变化，本库没有任何核实信息
+    value:
+      math_academia: {score: 1, why: 无关}
+      cross_cs: {score: 2, why: 历史上有院校和企业认可，现状未核实}
+      stat_ds: {score: 1, why: 无关}
+      quant_finance: {score: 1, why: 无关}
+      abroad: {score: 1, why: 海外不认}
+      job_direct: {score: 2, why: 同上，现状未核实}
+      teacher: {score: 1, why: 无关}
+    pitfalls:
+      - 确认考试仍在举办、目标院校仍认可之前，不要为它专门备考
+    facts:
+      - {text: "PAT 官网 patest.cn 仍在运行，介绍了专家委员会和乙级、甲级、顶级三个级别，并提供真题练习；但搜索结果里看不到 2025、2026 年的考试日期或报名通知，是否还在正常开考没法确认", as_of: "2026-12", status: verified, source: "https://www.patest.cn/"}
+    check_official: [考试是否仍在举办及时间, 目标院校是否认可]
+    official_site: {name: "PAT 官网", url: "https://www.patest.cn/", verified: true}
+
+  - id: baidu_star
+    name: 百度之星程序设计大赛
+    aliases: [百度之星]
+    category: programming
+    scope: 企业
+    team: 个人赛
+    who: 已有算法竞赛基础、想多打一场个人赛的学生
+    cycle: "每年一届，线上初赛加线下决赛；近年时间不固定（2024 年初赛在 6 月，2025 年决赛在 12 月）。2026 年的赛程本库没有查到"
+    value:
+      math_academia: {score: 1, why: 无关}
+      cross_cs: {score: 2, why: 进决赛有分量，但强手多，没有 ICPC 级训练很难}
+      stat_ds: {score: 1, why: 无关}
+      quant_finance: {score: 1, why: 无关}
+      abroad: {score: 1, why: 海外不认}
+      job_direct: {score: 2, why: 名次靠前对互联网求职有用}
+      teacher: {score: 1, why: 无关}
+    pitfalls:
+      - 不适合作为入门比赛
+    facts:
+      - {text: "2025 年照常举办：2025 百度之星程序设计大赛决赛于 2025-12-07 在北京结束，单人赛，5 小时 11 道算法题，现场超过千人，分小星星组、高中组、大学组；报道称这是第 21 年。决赛在 12 月，不是夏天", as_of: "2026-12", status: secondary, source: "https://news.bjd.com.cn/2025/12/08/11450646.shtml"}
+      - {text: "2024 年（第二十届）的做法供参考：初赛分三场线上赛，可选报，每场 3 小时 8 题，在码蹄集平台进行；初赛不限身份，决赛要求是全日制在校生。学校转发材料写官网为 astar.baidu.com，这次搜索结果链接里没有直接出现该域名", as_of: "2026-12", status: secondary, source: "https://jxb.wzut.edu.cn/UploadFile/202405/202405061408597725.pdf"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》的竞赛目录（84 项）内。保研、综测怎么认定，仍以本校当年文件为准", as_of: "2026-12", status: verified, source: "https://www.cahe.edu.cn/site/content/17082.html"}
+    check_official: [当年是否举办, 报名入口和赛程]
+
+  - id: cs_project_contests
+    name: 中国大学生计算机设计大赛等作品类竞赛（另有服务外包创新创业大赛、“中国软件杯”、信息安全竞赛、华为 ICT 大赛）
+    aliases: [4C, 计设, 服创, 软件杯, CISCN, CCF BDCI, 大数据挑战赛]
+    category: project
+    scope: 全国
+    team: 团队作品赛，需指导教师（人数看各赛规则）
+    who: 想做一个完整软件、数据或微课作品的学生；工程类赛事通常要和计算机专业同学组队
+    cycle: "多为每年一届、赛程数月。计算机设计大赛：年初发通知，春季校赛，5–6 月省级赛（或跨省区域赛），7–8 月国赛分决赛区进行。服创：2 月启动，6 月区域赛，8 月全国决赛。软件杯：春季报名，8 月决赛。信息安全竞赛：春季初赛和分区赛，8 月总决赛"
+    value:
+      math_academia: {score: 1, why: 无关}
+      cross_cs: {score: 2, why: 能留下一个可讲的项目；作品赛获奖面大，强校认可度一般}
+      stat_ds: {score: 2, why: 数据类作品可当项目经历}
+      quant_finance: {score: 1, why: 无关}
+      abroad: {score: 1, why: 海外不认}
+      job_direct: {score: 3, why: 完整的工程项目对开发岗求职有用}
+      teacher: {score: 2, why: 计算机设计大赛往年设微课与教学辅助类，做数学微课对师范方向对口（类别以当年为准）}
+    pitfalls:
+      - 奖项区分度有限，重点是作品本身拿不拿得出手；工程量大，数学系单独组队很吃力
+    facts:
+      - {text: "计算机设计大赛（4C）2026 年是第 19 届：正式通知 2026-03-01 发在官网，设 11 个大类（含软件应用与开发、微课与 AI 辅助教学、大数据应用、人工智能应用、数媒游戏与交互设计、计算机音乐创作等），按校级赛、省级赛、国家级赛三级进行，国赛只收省级赛（含西北、中南、粤港澳等相当于省级的赛区）上推的全日制本科生作品", as_of: "2026-12", status: verified, source: "https://jsjds.blcu.edu.cn/info/1042/2294.htm"}
+      - {text: "4C 2026 年时间线（高校转发，标注“以最终通知为准”）：校赛 4 月，省赛 5–6 月，国赛 7–8 月；国赛分决赛区举行，其中杭州决赛区的参赛指南发于 2026-06-18", as_of: "2026-12", status: secondary, source: "https://am.whxy.edu.cn/info/1033/8833.htm"}
+      - {text: "4C 2027 年（第 20 届）的通知截至 2026-12-15 没搜到。官网已发二十周年征文通知，投稿截止 2027-02-28。上一届的节奏是先发预通知、3 月 1 日发正式通知", as_of: "2026-12", status: verified, source: "http://jsjds.blcu.edu.cn/info/1041/2944.htm"}
+      - {text: "服务外包创新创业大赛（服创）：2026 年是第十七届，2 月至 8 月举办；东部区域赛决赛 2026-06-05 至 07 在南京，西部区域赛决赛 06-06 至 07 在西安电子科技大学，全国决赛 8 月在无锡（颁奖典礼 08-22）。通知发在大赛网站 fwwb.org.cn。主办单位没查到", as_of: "2026-12", status: verified, source: "https://www.fwwb.org.cn/attached/file/20260819/20260819111731_218.pdf"}
+      - {text: "“中国软件杯”大学生软件设计大赛：2026 年是第十五届，媒体报道称由工业和信息化部、教育部联合主办；报名 2026-03-24 至 06-30，8 月 24 日落幕", as_of: "2026-12", status: secondary, source: "https://m.voc.com.cn/xhn/news/202608/33604485.html"}
+      - {text: "全国大学生信息安全竞赛（CISCN）：2026 年是第十九届，与“长城杯”网数智安全大赛合办。创新实践能力赛分区半决赛在 3 月 22 日，总决赛 2026-08-29 至 30 在齐鲁工业大学；作品赛决赛 08-20 至 22 在哈尔滨工业大学。主办单位没查到", as_of: "2026-12", status: secondary, source: "https://www.cssn.cn/dfpd/gdjzz/sdjzz/202609/t20260905_6066106.shtml"}
+      - {text: "在中国高等教育学会《2023全国普通高校大学生竞赛分析报告》的竞赛目录（84 项）内（依据是高校转载的名单，未对照学会官网原文）。保研、综测怎么认定，仍以本校当年文件为准", as_of: "2026-12", status: secondary, source: "https://www.cahe.edu.cn/site/content/17082.html"}
+    check_official: [主办单位和当年赛程, 作品类别与组队要求, 本校是否认定]
+    organizer: "计算机设计大赛由大赛组织委员会主办（法人单位北京语言大学）；软件杯由工业和信息化部、教育部主办（据报道）；其余各赛主办方以当年通知为准"
+    official_site: {name: "中国大学生计算机设计大赛官网（北京语言大学）", url: "https://jsjds.blcu.edu.cn/", verified: true}
+
+recommendations:
+  - goal: math_academia
+    summary: 排名和专业课成绩第一；竞赛主攻 CMC 数学专业类，专业课明显超前再碰丘赛，科研入门靠大创或讨论班
+    core:
+      - {id: cmc, when: 大二、大三秋季, why: 备赛即复习数分高代，冲赛区一等奖或决赛}
+      - {id: dachuang, when: 大二下—大三, why: 跟导师读书做小课题，换推荐信}
+    optional:
+      - {id: yau_contest, when: 大三, why: 方向课学完两三门后报单科}
+      - {id: cumcm, when: 大二暑假, why: 应用、计算数学方向可打一次}
+      - {id: imc, when: 学校组队时, why: 题目质量高}
+    skip:
+      - {id: lanqiao, why: 与数学学术无关}
+      - {id: innovation_contest, why: 耗时长，数学导师不看}
+    notes: [保研加分各校细则不同，以本校教务处和学院文件为准, 夏令营更看排名、专业课成绩和面试，竞赛只是加分项]
+
+  - goal: cross_cs
+    summary: 先保住本专业排名拿到推免资格，再用 CSP 证明机试能力、用大创或进组证明科研能力；ICPC、CCPC 只适合大一就入队的人
+    core:
+      - {id: ccf_csp, when: 大二起每次认证都可考, why: 机试能力最直接的证明，可重考}
+      - {id: dachuang, when: 大二下—大三, why: 找计算机或交叉方向老师做项目}
+    optional:
+      - {id: lanqiao, when: 大一下—大二, why: 第一场算法赛练手，省奖别当成果}
+      - {id: icpc, when: 大一入队, why: 奖牌最硬，但要一两年高强度训练}
+      - {id: cumcm, when: 大二暑假, why: 国奖帮本校排名（以本校文件为准）}
+      - {id: kaggle_tianchi, when: 大三, why: 人工智能方向的项目经历}
+    skip:
+      - {id: modeling_others, why: 计算机招生不看}
+      - {id: innovation_contest, why: 耗时长，证明不了编程能力}
+    notes: [机试和面试问数据结构、算法是计算机招生的常态，奖项替代不了当场表现（经验之谈，以目标院校通知为准）, 数学系的短板是计算机核心课和代码量，竞赛之外要补]
+
+  - goal: stat_ds
+    summary: 用国赛练建模和写作，用统计建模大赛或一场数据竞赛留下能展示的作品，同时守住数分高代和概率统计成绩
+    core:
+      - {id: cumcm, when: 大二暑假集训、9 月参赛, why: 最对口的综合比赛}
+      - {id: stat_modeling, when: 大二下或大三下, why: 把回归、多元、时间序列用在真实数据上}
+      - {id: kaggle_tianchi, when: 大三, why: 完整打一场，留下代码和复盘}
+    optional:
+      - {id: mcm_icm, when: 寒假, why: 国赛队伍顺手再打，练英文写作}
+      - {id: cmc, when: 大二秋, why: 夯实保研笔试要考的数分高代}
+      - {id: ccf_csp, when: 目标学院有机试时, why: 数据科学、人工智能方向常考机试}
+      - {id: market_survey, when: 大二, why: 偏商业分析、市场研究时再选}
+    skip:
+      - {id: icpc, why: 投入过大}
+      - {id: modeling_others, why: 最多拿一场练手}
+    notes: [保研加分以本校文件为准；外校夏令营看的是能否讲清模型假设和结果]
+
+  - goal: quant_finance
+    summary: 量化和金工看数学能力信号加编程、数据能力。数学竞赛争取高等级奖，再用数据竞赛或算法训练补编程；走金工保研还要顾排名和实习
+    core:
+      - {id: cmc, when: 大二、大三秋季, why: 数学能力信号，决赛奖有辨识度}
+      - {id: kaggle_tianchi, when: 大三, why: 练数据建模，金融预测类比赛最对口}
+    optional:
+      - {id: ccf_csp, when: 大二—大三, why: 证明 C++ 和算法基本功}
+      - {id: icpc, when: 已在校队时, why: 量化机构最认的竞赛背景之一（经验之谈）}
+      - {id: cumcm, when: 大二暑假, why: 金工保研常见加分项（以本校文件为准）}
+    skip:
+      - {id: market_survey, why: 与量化无关}
+      - {id: modeling_others, why: 奖项分量轻}
+    notes: [精算师资格考试、CFA 等证书不在本库范围，属于库外信息, 量化求职更看学校、实习和面试表现，竞赛只是敲门砖（经验之谈）]
+
+  - goal: abroad
+    summary: 申请看绩点、语言成绩、科研和推荐信，竞赛排在后面；时间先给这四样，竞赛只挑和申请方向直接相关的一两项
+    core:
+      - {id: dachuang, when: 大二—大三, why: 科研经历和推荐信的来源}
+    optional:
+      - {id: mcm_icm, when: 大二或大三寒假, why: 英文论文训练，M 奖以上可写}
+      - {id: yau_contest, when: 大三, why: 申请数学博士时有用}
+      - {id: imc, when: 学校组队时, why: 国际赛事，欧美教授有了解}
+      - {id: kaggle_tianchi, when: 大三, why: 申请数据科学、机器学习可写 Kaggle 成绩}
+    skip:
+      - {id: lanqiao, why: 海外不认}
+      - {id: ccf_csp, why: 海外不认，除非同时准备国内保研}
+      - {id: innovation_contest, why: 海外理工科申请基本不看}
+    notes: [国内奖项写进简历时用一句话说明比赛性质和获奖比例，招生方才看得懂]
+
+  - goal: job_direct
+    summary: 找工作先看实习和技能，竞赛的作用是给简历添一个讲得清的项目；按目标岗位选一项，别铺开
+    core:
+      - {id: lanqiao, when: 大二—大三春, why: 开发、银行科技岗：算法入门加一条简历项}
+      - {id: kaggle_tianchi, when: 大三, why: 数据分析、算法岗：一个完整的数据项目}
+    optional:
+      - {id: ccf_csp, when: 大二—大三, why: 备考等于准备笔试算法题}
+      - {id: cumcm, when: 大二暑假, why: 数据分析岗可当项目经历}
+      - {id: market_survey, when: 大二, why: 市场研究、商业分析岗对口}
+    skip:
+      - {id: yau_contest, why: 与就业无关}
+      - {id: modeling_others, why: 企业不看}
+    notes: [大三暑假的实习比任何竞赛都重要, 公务员、选调主要看笔试面试和报考条件，竞赛基本帮不上（经验之谈，以当年招录公告为准）]
+
+  - goal: teacher
+    summary: 学科功底用数学竞赛证明，建模素养用一次国赛体验；教学技能、教资和实习比竞赛重要
+    core:
+      - {id: cmc, when: 大二、大三秋季, why: 最直接的学科功底证明}
+    optional:
+      - {id: cumcm, when: 大二暑假, why: 体验建模全过程，将来带学生建模活动用得上}
+      - {id: provincial_math, when: 本省举办时, why: 在本省应聘时有用}
+      - {id: cs_project_contests, when: 大二—大三, why: 计算机设计大赛做数学微课，练教学设计}
+      - {id: dachuang, when: 大二下—大三, why: 做数学教育类课题}
+    skip:
+      - {id: icpc, why: 投入巨大，与教师岗位无关}
+      - {id: innovation_contest, why: 耗时长，帮助小}
+    notes: [师范生教学技能比赛、教师资格证考试、教育实习不在本库范围，属于库外信息，请向本校师范学院或教务处确认]
+
+  - goal: undecided
+    summary: 探索期别急着押注。大一、大二用低成本方式把数学竞赛、建模、编程、小课题各试一次，看自己在哪类任务里更投入，再定主攻方向
+    core:
+      - {id: cmc, when: 大一下备考、大二秋参赛, why: 成本最低，和正课同步}
+      - {id: cumcm, when: 大一暑假或大二, why: 先打校内选拔或一场练手赛，体验三天做题写论文}
+      - {id: lanqiao, when: 大一下—大二, why: 学完一门语言后试一次，看自己喜不喜欢写代码}
+    optional:
+      - {id: dachuang, when: 大二, why: 找老师聊一个小课题，体验做研究}
+      - {id: kaggle_tianchi, when: 任意假期, why: 用入门练习赛体验数据分析}
+      - {id: modeling_others, when: 春季, why: 只为练手，一场就够}
+    skip:
+      - {id: innovation_contest, why: 方向没定前别把半年押在一个项目上}
+    notes: [ICPC、CCPC 要大一就决定，晚了基本来不及；先打一次蓝桥杯或校内赛再判断, 每试完一项写几句复盘：做的时候投入吗、哪部分最想继续, 试错期间守住绩点，它对所有路线都通用]
+
+general_advice:
+  - 先定目标再选竞赛；同一个奖对不同目标的价值差别很大，先查各条目的 value
+  - 质量比数量重要：一个高等级奖或一个讲得清的项目，胜过五六个参与奖
+  - 别为竞赛丢绩点；保研先看排名，竞赛加分通常补不回几门专业课的低分（以本校文件为准）
+  - 判断“含金量”看三件事：谁主办、获奖比例多大、目标院校或用人单位认不认；主办方自称“国家级”不算数
+  - 保研加分、综测认定各校细则不同，报名前先读本校教务处和学院当年文件，拿不准就问教务老师或辅导员
+  - 日期、费用、AI 工具规定每年都变，以当年官方通知为准；本库标 unverified 的内容只能当线索
+  - 洛谷、力扣、牛客等在线题库是练习平台，周赛名次一般不算竞赛成绩

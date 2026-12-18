@@ -1,0 +1,144 @@
+<style>
+.wb-bubble { --wb-blue: #6aa2ec; --wb-sky: #a8cffd; --wb-mist: #eef5ff; --wb-cream: #fffaf1; --wb-ink: #2f3e55; --wb-soft: #6b7a90; --wb-green: #8cc9a8;
+  max-width: 520px; margin: 0 auto; color: var(--wb-ink); background: var(--wb-cream); border-radius: 22px; padding: 22px 16px 20px; box-shadow: 0 2px 14px rgba(106,162,236,.12); }
+.wb-bubble * { box-sizing: border-box; }
+.wb-bubble h2 { margin: 0 0 4px; font-size: 1.2rem; text-align: center; }
+.wb-bubble .wb-sub { margin: 0 0 12px; text-align: center; color: var(--wb-soft); font-size: .92rem; }
+.wb-bubble .wb-stats { display: flex; justify-content: space-between; align-items: center; font-size: .92rem; color: var(--wb-soft); margin: 0 4px 10px; }
+.wb-bubble .wb-stats b { color: var(--wb-blue); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.wb-bubble .wb-sheet { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 12px; border-radius: 16px; background: linear-gradient(135deg, #f4f9ff, var(--wb-mist)); border: 1.5px solid #dcebfd; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.wb-bubble .wb-b { appearance: none; -webkit-appearance: none; padding: 0; margin: 0; border: 0; aspect-ratio: 1 / 1; width: 100%; min-height: 40px; border-radius: 50%; cursor: pointer;
+  background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.95) 0 14%, rgba(255,255,255,.35) 26%, rgba(168,207,253,.55) 60%, rgba(106,162,236,.55) 100%);
+  box-shadow: inset 0 -3px 6px rgba(106,162,236,.35), 0 2px 4px rgba(47,62,85,.08); transition: transform .12s ease; }
+.wb-bubble .wb-b:hover { transform: scale(1.04); }
+.wb-bubble .wb-b:focus-visible { outline: 3px solid var(--wb-green); outline-offset: 2px; }
+.wb-bubble .wb-b.wb-pop { cursor: default; transform: scale(.86); background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.4) 0 40%, rgba(168,207,253,.25) 70%, rgba(168,207,253,.15) 100%);
+  box-shadow: inset 0 2px 4px rgba(106,162,236,.25); animation: wbBubblePop .28s ease-out; }
+@keyframes wbBubblePop { 0% { transform: scale(1.12); } 45% { transform: scale(.72); } 100% { transform: scale(.86); } }
+.wb-bubble .wb-msg { text-align: center; min-height: 1.6em; margin: 12px 0 4px; font-size: .98rem; }
+.wb-bubble .wb-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 8px 0 0; }
+.wb-bubble .wb-btn { font: inherit; font-size: 1rem; min-height: 48px; min-width: 120px; padding: 10px 22px; border-radius: 999px; border: 0; background: var(--wb-blue); color: #fff; cursor: pointer; }
+.wb-bubble .wb-btn.wb-ghost { background: #fff; color: var(--wb-ink); border: 1.5px solid var(--wb-sky); }
+.wb-bubble .wb-btn:focus-visible { outline: 3px solid var(--wb-green); outline-offset: 2px; }
+.wb-bubble .wb-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; margin: 12px 0 0; font-size: .88rem; color: var(--wb-soft); }
+.wb-bubble .wb-opts label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
+.wb-bubble .wb-opts input { width: 18px; height: 18px; accent-color: var(--wb-blue); }
+.wb-bubble .wb-close { text-align: center; color: var(--wb-soft); font-size: .9rem; margin: 14px 0 0; }
+.wb-bubble.wb-still .wb-b { transition: none; }
+.wb-bubble.wb-still .wb-b.wb-pop { animation: none; }
+.wb-bubble.wb-still .wb-b:hover { transform: none; }
+.wb-bubble.wb-still .wb-b.wb-pop:hover { transform: scale(.86); }
+@media (prefers-reduced-motion: reduce) { .wb-bubble .wb-b { transition: none; } .wb-bubble .wb-b.wb-pop { animation: none; } }
+@media (min-width: 480px) { .wb-bubble .wb-sheet { grid-template-columns: repeat(7, 1fr); } }
+</style>
+
+<div class="wb-bubble" id="wb-bubble">
+  <h2>捏泡泡纸</h2>
+  <p class="wb-sub">什么都不用想，一个一个捏破它。手指按住滑过去也可以。</p>
+  <div class="wb-stats"><span>这张还剩 <b data-role="left">0</b> 个</span><span>一共捏了 <b data-role="total">0</b> 个</span></div>
+  <div class="wb-sheet" data-role="sheet" role="group" aria-label="泡泡纸"></div>
+  <p class="wb-msg" aria-live="polite" data-role="msg"></p>
+  <div class="wb-row"><button type="button" class="wb-btn" data-role="refill">再来一张</button></div>
+  <div class="wb-opts">
+    <label><input type="checkbox" data-role="sound"> 啵的一声（轻）</label>
+    <label><input type="checkbox" data-role="still"> 静态模式（没有弹跳动画）</label>
+  </div>
+  <p class="wb-close">捏够了？回到聊天里跟 Coco 说说：你现在感觉怎么样？</p>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('wb-bubble');
+  if (!root) return;
+  function $(r) { return root.querySelector('[data-role="' + r + '"]'); }
+
+  var COUNT = 42; // 6 列 × 7 行；宽屏 7 列 × 6 行
+  var sheet = $('sheet'), leftEl = $('left'), totalEl = $('total'), msg = $('msg'), sound = $('sound'), still = $('still');
+  var left = 0, total = 0, sheets = 0, pressing = false;
+  var CHEERS = ['', '', '', '啵。', '继续，不着急。', '手感不错。', '再捏几个。'];
+
+  var reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  still.checked = reduce;
+  function applyStill() { root.classList.toggle('wb-still', still.checked); }
+  still.addEventListener('change', applyStill); applyStill();
+
+  // 很轻的“啵”：一小段经过低通滤波的噪声 + 一个快速下滑的音（默认关闭）
+  var actx = null;
+  function popSound() {
+    if (!sound.checked) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = actx || new AC();
+      var t = actx.currentTime, len = Math.floor(actx.sampleRate * 0.05);
+      var buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      var src = actx.createBufferSource(); src.buffer = buf;
+      var f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1400 + Math.random() * 800;
+      var g = actx.createGain(); g.gain.value = 0.25;
+      src.connect(f); f.connect(g); g.connect(actx.destination); src.start(t);
+      var o = actx.createOscillator(), og = actx.createGain();
+      o.frequency.setValueAtTime(520 + Math.random() * 120, t);
+      o.frequency.exponentialRampToValueAtTime(160, t + 0.06);
+      og.gain.setValueAtTime(0.06, t); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+      o.connect(og); og.connect(actx.destination); o.start(t); o.stop(t + 0.09);
+    } catch (e) {}
+  }
+
+  function updateStats() { leftEl.textContent = left; totalEl.textContent = total; }
+
+  function pop(b) {
+    if (!b || b.classList.contains('wb-pop')) return;
+    b.classList.add('wb-pop');
+    b.setAttribute('aria-pressed', 'true');
+    b.setAttribute('aria-label', '已捏破');
+    left--; total++;
+    popSound();
+    updateStats();
+    if (left === 0) {
+      sheets++;
+      msg.textContent = sheets === 1 ? '整张都捏完了！想再来一张，就点下面的按钮。' : '又捏完一张，这是第 ' + sheets + ' 张了。';
+    } else if (total % 10 === 0) {
+      msg.textContent = CHEERS[Math.floor(Math.random() * CHEERS.length)] || '';
+    }
+  }
+
+  function refill() {
+    sheet.innerHTML = '';
+    for (var i = 0; i < COUNT; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'wb-b';
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', '泡泡');
+      sheet.appendChild(b);
+    }
+    left = COUNT; msg.textContent = '';
+    updateStats();
+  }
+
+  function bubbleAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    return el && el.classList && el.classList.contains('wb-b') && sheet.contains(el) ? el : null;
+  }
+  sheet.addEventListener('pointerdown', function (ev) {
+    pressing = true;
+    var b = bubbleAt(ev.clientX, ev.clientY);
+    if (b) { ev.preventDefault(); pop(b); }
+  });
+  sheet.addEventListener('pointermove', function (ev) {
+    if (!pressing) return;
+    pop(bubbleAt(ev.clientX, ev.clientY));
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) {
+    sheet.addEventListener(n, function () { pressing = false; });
+  });
+  // 键盘：Tab 到泡泡上，按空格或回车
+  sheet.addEventListener('click', function (ev) {
+    if (ev.detail === 0 && ev.target.classList && ev.target.classList.contains('wb-b')) pop(ev.target);
+  });
+
+  $('refill').addEventListener('click', refill);
+  refill();
+})();
+</script>

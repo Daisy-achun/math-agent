@@ -1,0 +1,557 @@
+meta:
+  updated: "2026-12-15"
+  notes:
+  - 2026-12-15 核实了 13 条资源的存在、作者和网址（status: verified，url 有值）；其余 11 条仍是 unverified，凭对这些公开资料的了解写成。
+  - url 为 null 的，推荐时把 how_to_find 里的搜索词给学生，并说明"网址未核实，以搜到的官方或作者页面为准"。key_takeaways 无论是否核实都是概括，没有逐字对照原文。
+  - 带 book_id 的条目，书目信息以 books.yaml 为准。
+  - key_takeaways 是概括，不是原文，不要加引号当原话引用。
+  - by_situation 只讲规划和学习方法。保研、考研、出国的政策和时间点查 pathways.yaml，以学校和官方通知为准。
+resources:
+- id: tao_career_advice
+  title: 陶哲轩的职业建议（Career advice）
+  author: Terence Tao
+  type: 文章合集
+  lang: en
+  url: "https://terrytao.wordpress.com/career-advice/"
+  how_to_find: "陶哲轩博客的 Career advice 页面；搜索 \"Terence Tao career advice\" 也能找到"
+  topics: [学术成长, 数学学习]
+  for_goals: [math_academia, undecided]
+  when_to_recommend: 怀疑自己不够聪明，或想走学术路线、不知道数学怎么学深
+  key_takeaways:
+  - 做数学不需要是天才，长期稳定的努力和好习惯更要紧
+  - 学数学大致三个阶段：先靠直觉，再练严格，最后带着严格回到直觉。本科主要在练严格
+  - 多问"笨问题"；学过的东西换个角度反复重学；别过早只盯一个大难题
+  book_id: null
+  status: verified
+  source: "https://terrytao.wordpress.com/career-advice/"
+- id: hamming_research
+  title: You and Your Research（1986 年演讲）
+  author: Richard Hamming
+  type: 文章
+  lang: en
+  url: "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html"
+  how_to_find: "1986-03-07 在贝尔通信研究所的演讲，J. F. Kaiser 整理的文字稿；多所大学网站有存档，这是弗吉尼亚大学的一份。中文译文搜“你和你的研究”"
+  topics: [科研入门, 学术成长]
+  for_goals: [math_academia, cross_cs, stat_ds]
+  when_to_recommend: 准备进组或读研，想知道"怎样才算做好研究"
+  key_takeaways:
+  - 常问自己：这个领域重要的问题是什么？我为什么没在做？
+  - 知识和产出像复利，每天多投入一点，多年后差距很大
+  - 把成果讲清楚、写清楚，和做出成果一样要紧
+  book_id: null
+  status: verified
+  source: "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html"
+- id: pg_essays
+  title: Paul Graham 的三篇文章（How to Do What You Love / What You'll Wish You'd Known / How to Do Great Work）
+  author: Paul Graham
+  type: 文章合集
+  lang: en
+  url: "https://www.paulgraham.com/articles.html"
+  how_to_find: "Paul Graham 个人网站的文章目录页，按标题找这三篇；中文译文可搜标题"
+  topics: [职业规划, 学术成长]
+  for_goals: [undecided, cross_cs, math_academia]
+  when_to_recommend: 不知道喜欢什么、怕选错，或被"体面"的选项牵着走
+  key_takeaways:
+  - 别太早定终身目标。优先做有难度、让以后选择更多的事；他认为学数学就属于这类
+  - 警惕名声：它会让你误以为自己喜欢某件事
+  - 喜不喜欢要靠动手做出东西来判断，长期做自己的项目
+  book_id: null
+  status: verified
+  source: "https://www.paulgraham.com/articles.html"
+- id: newport_deep_work
+  title: 《深度工作》
+  author: Cal Newport
+  type: 书
+  lang: zh
+  url: null
+  how_to_find: 见书目库。作者博客可搜索 "Cal Newport Study Hacks"
+  topics: [时间管理, 学习方法]
+  for_goals: [math_academia, cross_cs, stat_ds, quant_finance, abroad, job_direct, teacher, undecided]
+  when_to_recommend: 学习总被手机打断，时间花了不少但产出少
+  key_takeaways:
+  - 把无干扰的高专注时间（做证明、难题）和回消息、杂事分开，先保前者
+  - 固定时段、固定地点做深度工作，比临时靠意志力容易
+  - 专注力要练：平时少碎片化刷手机，用时才坐得住
+  book_id: lm-deepwork
+  status: unverified
+  source: null
+- id: newport_straight_a
+  title: How to Become a Straight-A Student
+  author: Cal Newport
+  type: 书
+  lang: en
+  url: null
+  how_to_find: 见书目库。未发现简体中文版
+  topics: [学习方法, 时间管理]
+  for_goals: [math_academia, cross_cs, stat_ds, quant_finance, abroad, job_direct, teacher, undecided]
+  when_to_recommend: 想提绩点，但已经学得很累、成绩不见涨
+  key_takeaways:
+  - 成果大致等于时间乘专注度。提高专注度比拉长时间有效
+  - 复习靠合上书自己讲一遍、做一遍，不靠反复看笔记
+  - 数学这类课以做题为主：攒一份难题清单，考前确保每道都能独立做出
+  book_id: lm-straight-a
+  status: unverified
+  source: null
+- id: newport_so_good
+  title: 《优秀到不能被忽视》
+  author: Cal Newport
+  type: 书
+  lang: zh
+  url: null
+  how_to_find: 见书目库
+  topics: [职业规划]
+  for_goals: [undecided, job_direct, cross_cs, math_academia]
+  when_to_recommend: 纠结"我对数学没热情，是不是该换"，想先找到真爱再努力
+  key_takeaways:
+  - 别等"先找到热情"再开始。对工作的喜欢多半出现在做得好、有自主权之后
+  - 先攒稀缺而有用的技能，再用它换自主和意义
+  book_id: pl-sogood
+  status: unverified
+  source: null
+- id: sjtu_survival_manual
+  title: 《上海交通大学学生生存手册》
+  author: 上海交通大学学生
+  type: 文章合集
+  lang: zh
+  url: "https://survivesjtu.gitbook.io/survivesjtumanual"
+  how_to_find: "在线版在 survivesjtu.gitbook.io；源码在 GitHub 的 SurviveSJTU/SurviveSJTUManual。初版写于 2008 年前后，具体政策已旧，看的是思路"
+  topics: [学习方法, 学术成长]
+  for_goals: [math_academia, cross_cs, stat_ds, quant_finance, abroad, job_direct, teacher, undecided]
+  when_to_recommend: 大一新生不知道大学该怎么过；只盯绩点，或对课程失望
+  key_takeaways:
+  - 大学里没人替你安排，学什么、学到什么程度要自己负责
+  - 绩点是工具不是目的：保研、出国要用，但别只学考点
+  - 写的是交大的情况，政策细节别照搬，看思路
+  book_id: null
+  status: verified
+  source: "https://survivesjtu.gitbook.io/survivesjtumanual"
+- id: csdiy
+  title: CS 自学指南（csdiy）
+  author: PKUFlyingPig 等（开源项目）
+  type: 网站
+  lang: zh
+  url: "https://csdiy.wiki/"
+  how_to_find: "网站 csdiy.wiki；源码在 GitHub 的 PKUFlyingPig/cs-self-learning"
+  topics: [学习方法]
+  for_goals: [cross_cs, stat_ds, quant_finance, job_direct]
+  when_to_recommend: 想转计算机或 AI，不知道学什么、按什么顺序学
+  key_takeaways:
+  - 按主题推荐国外名校公开课，并附一份参考学习路线
+  - 思路是每个主题挑一门好课，把作业和项目做完，而不是看很多视频
+  - 课太多，数学系学生别全学：先编程入门、数据结构与算法，再按目标选
+  book_id: null
+  status: verified
+  source: "https://csdiy.wiki/"
+- id: missing_semester
+  title: The Missing Semester of Your CS Education
+  author: MIT 公开课
+  type: 课程
+  lang: en
+  url: "https://missing.csail.mit.edu/"
+  how_to_find: "课程主页 missing.csail.mit.edu，讲义和录像都在上面；B 站有搬运和中文字幕"
+  topics: [学习方法]
+  for_goals: [cross_cs, stat_ds, quant_finance, job_direct]
+  when_to_recommend: 开始写代码、做建模或进组，却不会用命令行和 Git
+  key_takeaways:
+  - 讲课堂上不教但天天要用的工具：命令行、脚本、编辑器、Git、调试
+  - 每讲有练习，要动手做。和第一门编程课同时学最合适
+  book_id: null
+  status: verified
+  source: "https://missing.csail.mit.edu/"
+- id: career_guide_80k
+  title: 80,000 Hours 职业指南
+  author: 80,000 Hours（非营利组织）
+  type: 网站
+  lang: en
+  url: "https://80000hours.org/career-guide/introduction"
+  how_to_find: "80000hours.org 网站的 Career guide，全文免费在线阅读（英文）"
+  topics: [职业规划]
+  for_goals: [undecided, job_direct]
+  when_to_recommend: 想系统想清"什么样的职业值得做"，英文阅读没问题
+  key_takeaways:
+  - 职业早期先攒技能、人脉和履历，并保持选择余地
+  - 把职业规划当假设检验：列几个方案，用低成本尝试去验证
+  - 立场偏"有效利他主义"，例子多是英美背景，取其思路
+  book_id: null
+  status: verified
+  source: "https://80000hours.org/career-guide/introduction"
+- id: learning_how_to_learn
+  title: Learning How to Learn（课程）与配套书《学习之道》
+  author: Barbara Oakley、Terrence Sejnowski
+  type: 课程
+  lang: en
+  url: null
+  how_to_find: 在 Coursera 搜索课程名。是否仍可免费旁听没核实，以课程页为准。书见书目库
+  topics: [学习方法, 时间管理]
+  for_goals: [math_academia, cross_cs, stat_ds, quant_finance, abroad, job_direct, teacher, undecided]
+  when_to_recommend: 很用功但记不住、不会做题；拖延
+  key_takeaways:
+  - 难题卡住时离开一会儿再回来（专注和发散两种模式交替）
+  - 反复看书会产生"我懂了"的错觉，合上书回忆、自己做题才算数
+  - 对付拖延：只定"先专注二十五分钟"，盯过程不盯结果
+  book_id: lm-oakley
+  status: unverified
+  source: null
+- id: vakil_advice
+  title: Ravi Vakil 给潜在博士生的建议
+  author: Ravi Vakil
+  type: 文章
+  lang: en
+  url: "https://math.stanford.edu/~vakil/potentialstudents"
+  how_to_find: "Ravi Vakil 斯坦福主页上的 \"For potential Ph.D. students\" 页面"
+  topics: [学术成长, 科研入门]
+  for_goals: [math_academia]
+  when_to_recommend: 开始听讨论班和学术报告，觉得完全听不懂
+  key_takeaways:
+  - 听报告做"三件事"练习：每场只求带走三样东西，哪怕是一个定义、一个例子、一个问题
+  - 数学太大，没法学完一门再学下一门。先接触、混个脸熟，以后回头补，反而快
+  - 原文写给代数几何方向的博士生，本科生取其学习方法
+  book_id: null
+  status: verified
+  source: "https://math.stanford.edu/~vakil/potentialstudents"
+- id: advice_young_mathematician
+  title: Advice to a Young Mathematician（《普林斯顿数学指南》中的一节）
+  author: Atiyah、Bollobás、Connes、McDuff、Sarnak
+  type: 文章
+  lang: en
+  url: null
+  how_to_find: 见书目库《普林斯顿数学指南》，也可搜索标题找英文原文
+  topics: [学术成长, 科研入门]
+  for_goals: [math_academia]
+  when_to_recommend: 想走数学学术路线，想听一线数学家怎么看成长
+  key_takeaways:
+  - 五位数学家各写一篇，经历和风格差别很大，没有唯一的成长模板
+  - 共同点：动力来自好奇和想弄懂；卡住是常态；要多和人讨论
+  - 手上放几个难度不同的问题，别只押一个大问题
+  book_id: cu-pcm
+  status: unverified
+  source: null
+- id: thurston_proof_progress
+  title: On Proof and Progress in Mathematics
+  author: William Thurston
+  type: 文章
+  lang: en
+  url: "https://arxiv.org/abs/math/9404236"
+  how_to_find: "arXiv 编号 math/9404236，可免费下载；发表于 Bull. Amer. Math. Soc. 30 (1994) 161–177"
+  topics: [学术成长, 数学学习]
+  for_goals: [math_academia]
+  when_to_recommend: 觉得数学只是"定义、定理、证明"，学得很干
+  key_takeaways:
+  - 数学的目标是让人理解，证明只是其中一部分
+  - 同一个概念有很多种理解方式（他以导数为例），学概念时多找几种看法
+  - 很多理解靠人与人交流传递，光读教材学不全
+  book_id: null
+  status: verified
+  source: "https://arxiv.org/abs/math/9404236"
+- id: gowers_two_cultures
+  title: The Two Cultures of Mathematics
+  author: Timothy Gowers
+  type: 文章
+  lang: en
+  url: "https://www.dpmms.cam.ac.uk/~wtg10/2cultures.pdf"
+  how_to_find: "Gowers 剑桥个人主页上的 PDF"
+  topics: [学术成长]
+  for_goals: [math_academia]
+  when_to_recommend: 选方向时想知道自己适合哪类数学，或觉得"解题型"的数学不够高级
+  key_takeaways:
+  - 数学家大致两种取向：以解决问题为主，和以建立理论为主。两种都出重要数学
+  - 选方向时问自己：更享受攻下一个具体问题，还是把一套理论理顺
+  book_id: null
+  status: verified
+  source: "https://www.dpmms.cam.ac.uk/~wtg10/2cultures.pdf"
+- id: napkin
+  title: An Infinitely Large Napkin
+  author: Evan Chen
+  type: 书
+  lang: en
+  url: "https://web.evanchen.cc/napkin.html"
+  how_to_find: "作者主页 web.evanchen.cc 的 Napkin 页面，可免费下载 PDF（仍在更新的草稿）"
+  topics: [数学学习]
+  for_goals: [math_academia, undecided]
+  when_to_recommend: 选课、选方向前，想快速知道抽象代数、拓扑、数论等分支大概在讲什么
+  key_takeaways:
+  - 一份免费的长篇讲义，用尽量少的预备知识介绍高年级到研究生低年级的各数学分支
+  - 重在动机和全景，当地图翻；不能代替教材和做题
+  book_id: null
+  status: verified
+  source: "https://web.evanchen.cc/napkin.html"
+- id: conrad_blurbs
+  title: Keith Conrad 的专题讲义（expository papers）
+  author: Keith Conrad
+  type: 文章合集
+  lang: en
+  url: "https://kconrad.math.uconn.edu/blurbs"
+  how_to_find: "Keith Conrad 个人主页 kconrad.math.uconn.edu 的 blurbs（Expository papers）栏目，按主题分类"
+  topics: [数学学习]
+  for_goals: [math_academia]
+  when_to_recommend: 学抽象代数、数论、线性代数时，某个知识点教材讲得太简略
+  key_takeaways:
+  - 大量专题短文，覆盖群论、伽罗瓦理论、数论、线性代数等，例子多、动机讲得细
+  - 卡在哪个定理就查哪篇，不必从头读
+  book_id: null
+  status: verified
+  source: "https://kconrad.math.uconn.edu/blurbs"
+- id: three_blue_one_brown
+  title: 3Blue1Brown 数学可视化视频
+  author: Grant Sanderson
+  type: 视频
+  lang: en
+  url: null
+  how_to_find: 搜索 "3Blue1Brown"。B 站有官方账号，账号名和主页没核实，认准平台的官方认证，别点搬运号
+  topics: [数学学习]
+  for_goals: [math_academia, cross_cs, stat_ds, teacher, undecided]
+  when_to_recommend: 线性代数、微积分只会算、脑子里没有图像；想找回兴趣
+  key_takeaways:
+  - 有"线性代数的本质""微积分的本质"等系列，用动画讲概念的几何含义
+  - 用来建立直观，不能代替证明和习题
+  - 对想当老师的同学，也是"怎么把概念讲清楚"的示范
+  book_id: null
+  status: unverified
+  source: null
+- id: mit_ocw
+  title: MIT OpenCourseWare 的 18.06 线性代数（Gilbert Strang）和 18.100 实分析
+  author: MIT
+  type: 课程
+  lang: en
+  url: "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+  how_to_find: "18.06SC 是为自学设计的版本（讲课录像、要点笔记、习题课录像、带解答的习题）；课堂版 18.06（2010 春）在 ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/。18.100 实分析在 ocw.mit.edu 站内搜课号（网址未核实）；B 站有中文字幕搬运"
+  topics: [数学学习]
+  for_goals: [math_academia, cross_cs, stat_ds, quant_finance]
+  when_to_recommend: 本校的课听不懂，想换一种讲法；转 CS、数据方向要补"会用"的线性代数
+  key_takeaways:
+  - 18.06 从矩阵和方程组讲起，重直观和应用，和国内偏抽象的高等代数互补（教材见书目库 la-strang）
+  - 公开课要配着做作业才有用。先定只跟哪几讲，别整门刷
+  book_id: null
+  status: verified
+  source: "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+- id: course_repos
+  title: 高校学生自发整理的课程资料库（GitHub）
+  author: 各校学生
+  type: 网站
+  lang: zh
+  url: null
+  how_to_find: 在 GitHub 搜索 "libpku"（北大）、"USTC-Course"（中科大）、"zju-icicles"（浙大）、"REKCARC-TSC-UHT"（清华，以计算机系课程为主）。仓库名凭记忆，可能已改名或下架
+  topics: [学习方法, 数学学习]
+  for_goals: [math_academia, cross_cs, stat_ds]
+  when_to_recommend: 想找外校同一门课的讲义、作业、往年试题做补充
+  key_takeaways:
+  - 内容是学生上传的笔记、作业、试卷和选课心得，质量参差
+  - 用外校试题检验自己是否真掌握，不是找答案抄；先找本校学长的资料
+  - 注意版权和学术诚信
+  book_id: null
+  status: unverified
+  source: null
+- id: abroad_info
+  title: 出国申请经验（各校"飞跃手册"与一亩三分地）
+  author: 各校学生、论坛用户
+  type: 网站
+  lang: zh
+  url: null
+  how_to_find: 搜索 "本校校名 飞跃手册"（中科大、上交、浙大、南大等校都有学生维护的版本）；北美申请论坛搜索 "一亩三分地"
+  topics: [职业规划]
+  for_goals: [abroad]
+  when_to_recommend: 考虑出国（境）读研读博，想知道背景相近的人申到了哪里
+  key_takeaways:
+  - 飞跃手册是学长学姐的申请总结（背景、选校、结果、时间安排），同校同专业的案例最有参考价值
+  - 有幸存者偏差，录取形势和政策每年变。具体数字回项目官网核对
+  book_id: null
+  status: unverified
+  source: null
+- id: dunlosky_2013
+  title: Improving Students' Learning With Effective Learning Techniques（2013 年综述）
+  author: Dunlosky、Rawson、Marsh、Nathan、Willingham
+  type: 文章
+  lang: en
+  url: null
+  how_to_find: 搜索标题，发表于 Psychological Science in the Public Interest
+  topics: [学习方法]
+  for_goals: [math_academia, cross_cs, stat_ds, quant_finance, abroad, job_direct, teacher, undecided]
+  when_to_recommend: 学生问"什么学习方法真有用"，或一直靠重读、划线复习
+  key_takeaways:
+  - 综述比较了十种常见学习方法的证据
+  - 效用高的是自测（练习测试）和分散练习（隔几天再练）
+  - 效用低的是反复重读、划重点
+  - 用在数学上：合上书重推定理和例题，隔周回做旧题
+  book_id: null
+  status: unverified
+  source: null
+- id: mindset_dweck
+  title: 《终身成长》
+  author: Carol Dweck
+  type: 书
+  lang: zh
+  url: null
+  how_to_find: 见书目库
+  topics: [心理健康, 学习方法]
+  for_goals: [math_academia, cross_cs, stat_ds, quant_finance, abroad, job_direct, teacher, undecided]
+  when_to_recommend: 因为一次考砸或同学太强，认定"我不是学数学的料"
+  key_takeaways:
+  - 固定型思维把成绩当成对天赋的判决，成长型思维把它当成"目前学到哪"的反馈
+  - 把"我不行"换成"我还没学会，下一步练什么"
+  - 这类干预的实际效果有多大，学界有争议。它是一个看问题的角度，不是万能药
+  book_id: pl-mindset
+  status: unverified
+  source: null
+- id: stewart_letters
+  title: 《给年青数学人的信》
+  author: Ian Stewart
+  type: 书
+  lang: zh
+  url: null
+  how_to_find: 见书目库
+  topics: [学术成长, 职业规划]
+  for_goals: [math_academia, teacher, undecided]
+  when_to_recommend: 低年级想知道学数学到底在干什么、数学家怎么工作
+  key_takeaways:
+  - 用写给一位学生的信的形式，从中学一路谈到成为职业数学家
+  - 讲为什么学数学、怎么学、数学家的日常与合作，也谈教学和纯数学、应用数学的关系
+  book_id: cu-stewart-letters
+  status: unverified
+  source: null
+principles:
+- text: 用小实验代替一次大决定。纠结方向时先花两周试一试（一门课、一次聊天、一个小项目），再谈选不选。
+  from: [career_guide_80k, pg_essays]
+- text: 低年级优先做让以后选择更多的事：把数学分析、高等代数、概率、一门编程学扎实，比过早押注一个细方向稳。
+  from: [pg_essays, tao_career_advice]
+- text: 做数学不靠天才。长期稳定的投入和好的学习习惯，比入学时的差距重要。
+  from: [tao_career_advice, advice_young_mathematician, mindset_dweck]
+- text: 复习靠合上书做出来：自测、隔几天再练。重读和划线最省力，也最没用。
+  from: [dunlosky_2013, learning_how_to_learn, newport_straight_a]
+- text: 每天先保住一两段不被打断的整块时间做最难的事，手机放到拿不到的地方。
+  from: [newport_deep_work, newport_straight_a]
+- text: 卡住和听不懂是常态。先接触，带走几样东西就算有收获，以后回头补。
+  from: [vakil_advice, advice_young_mathematician]
+- text: 一个概念多找几种理解：定义、例子、图像、它解决什么问题。只背形式证明学不牢。
+  from: [thurston_proof_progress, three_blue_one_brown, tao_career_advice]
+- text: 热情多半是做出来的。先把一件有价值的事做好，喜欢常常随后才来，别等找到"真爱"再努力。
+  from: [newport_so_good, career_guide_80k]
+- text: 自己对自己的教育负责。课讲得不好就换教材、找公开课、问同学；绩点要用，但不是目的。
+  from: [sjtu_survival_manual, mit_ocw, csdiy]
+- text: 多和人说话：问老师、问学长、去讨论班。很多关键信息和理解不在书上。
+  from: [thurston_proof_progress, hamming_research, advice_young_mathematician]
+- text: 别人的经验要打折看：经验帖有幸存者偏差，政策每年变，具体数字回官网核对。
+  from: [abroad_info, course_repos]
+by_situation:
+- situation: 大一数学分析、高等代数跟不上
+  signals: [上课完全听不懂 ε-δ, 作业不看答案写不出来, 高中数学很好现在怀疑人生]
+  keywords: [跟不上, 听不懂, 学不会, 学不懂, 看不懂, 做不出来, 不会做题, 写不出来, 数分, 高代, 太难, 吃力, 证明题]
+  advice:
+  - 这是从"会算"到"会证"的转换期，第一学期不适应很常见，不说明你不适合学数学。
+  - 换学法：每个定义配一个正例、一个反例；每个定理合上书自己重证，证不出再看。
+  - 每周定两个不带手机的整块时间只做作业。先独立想二十分钟再去问，并固定每周找一次助教或老师答疑。
+  - 换一种讲法对照：换一本讲得更慢的教材（查书目库），或看公开课。期中后仍跟不上，尽早找任课老师和辅导员谈。
+  resource_ids: [tao_career_advice, learning_how_to_learn, dunlosky_2013, mit_ocw, three_blue_one_brown]
+  lifedesign_tool_ids: [failure_reframe, gravity_anchor_problems]
+- situation: 觉得自己不如同学聪明，想转专业
+  signals: [身边全是竞赛大佬, 我是不是不适合学数学, 想转专业又不知道转去哪]
+  keywords: [不适合, 转专业, 不够聪明, 天赋, 大佬, 自卑, 很菜, 太菜, 差距, 智商, 放弃, 学不下去, 怀疑自己, 比不过, 同辈压力]
+  advice:
+  - 把两件事分开："比不过某些同学"多半是事实，"不适合学数学"是推论。
+  - 竞赛和提前学带来的领先，到高年级往往不再那么明显。决定去留的是你愿不愿意继续学，不是排名。
+  - 记一两周美好时光日志，看耗你的到底是数学内容，还是比较和排名。
+  - 转之前先做原型：旁听目标专业一门核心课，找一位转过去的学长聊。转专业的时间和条件看本校教务处通知。
+  resource_ids: [tao_career_advice, mindset_dweck, advice_young_mathematician]
+  lifedesign_tool_ids: [gravity_anchor_problems, good_time_journal, prototyping]
+- situation: 不知道读数学以后能干什么
+  signals: [数学系出来是不是只能当老师, 学这些抽象的东西有什么用, 亲戚问我以后干嘛我答不上来]
+  keywords: [迷茫, 出路, 就业, 前景, 能干什么, 能干嘛, 有什么用, 方向, 没有目标, 未来, 去向]
+  advice:
+  - 先看全有哪些去向：继续读数学、转计算机或 AI、统计与数据科学、金融量化与精算、当老师、直接就业等，细节查 pathways。
+  - 大一大二不用定终身。把数学分析、高等代数、概率和一门编程学扎实，这几样对几乎所有去向都有用。
+  - 写三个奥德赛计划，各列出要回答的问题。
+  - 这学期约两次原型对话：一位读研的学长，一位已工作的校友，问他们一天怎么过。
+  resource_ids: [pg_essays, stewart_letters, napkin, career_guide_80k]
+  lifedesign_tool_ids: [odyssey_plans, mind_mapping, prototyping]
+- situation: 绩点一般还想保研
+  signals: [排名在中间还有希望吗, 大一考砸了后面能补回来吗]
+  keywords: [绩点, GPA, 排名, 保研, 推免, 成绩一般, 考砸, 均分]
+  advice:
+  - 先查清规则：本校本专业的推免办法怎么算排名、看哪几个学期、有没有加分项。问教务或辅导员，别听传言。
+  - 已出的成绩改不了。能动的是后面学期的课，以及保研之外的路。
+  - 之后每门专业课用"合上书自测、隔周回做旧题"的方式学，不靠考前突击。
+  - 同时准备第二方案（考研、申请境外硕士），写进奥德赛计划。大三上学期末按排名重新评估主攻哪条。
+  resource_ids: [newport_straight_a, dunlosky_2013, newport_deep_work]
+  lifedesign_tool_ids: [gravity_anchor_problems, odyssey_plans]
+- situation: 大二想转计算机，不知道从哪开始
+  signals: [想转码但只会一点 C, 要学的东西太多不知道先学哪个, 数学系跨保 CS 现实吗]
+  keywords: [转码, 转计算机, 跨保, 跨考, CS, 计算机, 编程, 写代码, 程序员, 人工智能, AI]
+  advice:
+  - 先做两周原型：选一门编程入门课，把作业全做完，再问自己还想不想往下写。
+  - 顺序：一门语言 → 数据结构与算法 → 按目标再选（机器学习、系统或刷题）。别一上来铺开十门课。
+  - 学编程的同时学会命令行和 Git。
+  - 别丢数学：概率统计、线性代数、最优化是你相对计算机系学生的长处。
+  - 找一位跨保成功的学长，问清他大二、大三各做了什么。具体要求查 pathways 和目标院校通知。
+  resource_ids: [csdiy, missing_semester, mit_ocw]
+  lifedesign_tool_ids: [prototyping, odyssey_plans]
+- situation: 想进组做科研，不知道怎么联系老师
+  signals: [怎么给老师发邮件, 老师会不会嫌我什么都不会, 本科生能做什么科研]
+  keywords: [科研, 进组, 导师, 套磁, 联系老师, 发邮件, 本科生科研, 论文, 读书班]
+  advice:
+  - 选两三位上过课或方向感兴趣的老师，先看他们主页上的研究方向和近期论文题目。
+  - 邮件写短：我是谁（年级、相关课程成绩）、为什么找您（具体到哪门课或哪个方向）、想做什么（参加讨论班、跟读一本书或一篇论文）、每周能投入多少时间。附成绩单。
+  - 从讨论班、读书班开始，不必一上来就要课题。一周没回复可以礼貌再问一次或课后当面问；被拒很正常，换一位。
+  - 把进组头两个月当原型：记下读论文、卡住时的投入度和精力，再决定要不要继续。
+  resource_ids: [vakil_advice, hamming_research, advice_young_mathematician]
+  lifedesign_tool_ids: [prototyping, build_team, good_time_journal]
+- situation: 拖延、手机上瘾、学习效率低
+  signals: [一学习就想刷手机, 图书馆坐一天其实没学多少, 总拖到截止前一晚]
+  keywords: [拖延, 手机, 效率, 自律, 专注, 分心, 刷视频, 时间管理, 摆烂, 熬夜, 作息, 静不下心]
+  advice:
+  - 先记三天时间流水账，看时间到底去哪了。
+  - 学习时手机放到拿不到的地方（柜子、书包底），不是扣在桌上。
+  - 用"先专注二十五分钟"启动，只管开始。每天定一两个整块时间做最难的事。
+  - 把复习从"看"换成"做"：合上书自测，隔几天再练。
+  - 如果同时长期失眠、情绪低落、对什么都没兴趣，这可能不是自律问题，去学校心理咨询中心聊一次。
+  resource_ids: [newport_deep_work, newport_straight_a, learning_how_to_learn, dunlosky_2013]
+  lifedesign_tool_ids: [life_dashboard, good_time_journal]
+- situation: 考研和工作之间纠结
+  signals: [不知道该考研还是直接找工作, 怕考不上又错过秋招, 读研到底值不值]
+  keywords: [考研, 读研, 就业, 找工作, 秋招, 二战, 值不值, 工作]
+  advice:
+  - 先问清读研图什么：目标岗位的硬门槛、想换方向、想做研究，还是只是不想现在工作。
+  - 把"考研""工作""先工作再读"写成三个奥德赛计划。
+  - 做两个原型：找一位在读研究生聊日常；看二十条目标岗位的招聘要求，数一数多少条要硕士。
+  - 定一个决定日期，到期用 choosing 定下来，之后不再反复。考研和秋招的时间安排查 pathways。
+  resource_ids: [newport_so_good, career_guide_80k]
+  lifedesign_tool_ids: [workview_lifeview, odyssey_plans, prototyping, choosing]
+- situation: 大三了才发现什么准备都没做
+  signals: [别人都有竞赛和科研我什么都没有, 现在开始还来得及吗, 感觉大学白读了]
+  keywords: [大三, 来不及, 没有准备, 没有竞赛, 没有科研, 白读, 一事无成, 太晚, 焦虑]
+  advice:
+  - 先盘点手里实际有什么：排名、学过的课、会的工具、做过的项目或家教。通常比"什么都没有"多。
+  - 过去两年改不了。把问题改写成"从现在到毕业，时间够做成哪一件事"。
+  - 只选一条主线（考研、就业、出国之一），其余放掉。按主线倒排时间表，时间点查 pathways，本周做第一步。
+  - 找一位去年处境相近的学长，问他最后怎么走的。
+  resource_ids: [sjtu_survival_manual, newport_deep_work]
+  lifedesign_tool_ids: [gravity_anchor_problems, odyssey_plans, failure_reframe]
+- situation: 想出国但家里条件一般
+  signals: [想出国读研但家里拿不出那么多钱, 听说读博有奖学金是真的吗, 不敢跟爸妈提]
+  keywords: [出国, 留学, 申请, 奖学金, 读博, 全奖, 费用, 托福, GRE, 海外]
+  advice:
+  - 家庭收入是处境，改不了。能行动的问题是"有哪些花钱少的路，我够不够得上"。
+  - 一般来说，带全额资助的博士项目和公派项目花费低，授课型硕士多数自费。各项目每年不同，以项目官网为准。
+  - 在本校飞跃手册里找背景相近、拿到资助的案例，记下他们的成绩、科研、语言考试和申请时间。
+  - 同时写一个"先在国内读研"的方案放进奥德赛计划对比。早点把想法和估算讲给父母听。
+  resource_ids: [abroad_info, tao_career_advice]
+  lifedesign_tool_ids: [gravity_anchor_problems, odyssey_plans, build_team]
+- situation: 同时想做的事情太多
+  signals: [竞赛科研实习双学位都想要, 每样做一点每样都没做好, 怕放弃了以后后悔]
+  keywords: [太多, 取舍, 都想要, 兼顾, 双学位, 辅修, 精力, 顾不过来, 贪多]
+  advice:
+  - 把在做和想做的事全列出来，每件写上每周实际花的小时数。加起来超过可用时间，就必须砍。
+  - 对照目标逐件问：它是硬条件、加分项，还是只是别人都在做？竞赛值不值得参加查 competitions。
+  - 一学期只留一条主线加一件副线，其余写进"这学期不做"清单。
+  - 划掉时很舍不得的，记下来，下学期再评估。
+  resource_ids: [newport_deep_work, hamming_research]
+  lifedesign_tool_ids: [life_dashboard, workview_lifeview, choosing]
+- situation: 挂科、竞赛失利或保研没成，觉得自己完了
+  signals: [我挂科了是不是没救了, 准备半年什么奖都没有, 夏令营全拒不知道怎么办]
+  keywords: [挂科, 失利, 没拿奖, 失败, 被拒, 全拒, 没保上, 崩溃, 完了, 重修, 补考, 考砸]
+  advice:
+  - 先听他把事情说完，不急着分析。
+  - 用 failure_reframe 把这件事拆成失误、弱点、成长机会，只对成长机会定一条改动。
+  - 查清实际后果：补考或重修怎么办，对推免资格和毕业有什么影响。问教务，不靠猜。
+  - 把之后的路写出来（考研、就业、申请境外硕士），各自最近的一步是什么。
+  - 持续吃不下、睡不着或觉得没有出路，尽快联系学校心理咨询中心或辅导员。
+  resource_ids: [mindset_dweck, tao_career_advice]
+  lifedesign_tool_ids: [failure_reframe, gravity_anchor_problems, odyssey_plans]

@@ -1,0 +1,13 @@
+# 数学系学习助手的依赖。开发与测试时用的是下面这些版本（Python 3.13）。
+anthropic>=2.20        # Claude（官方 SDK）
+openai>=3.69           # OpenAI 兼容接口（DeepSeek、通义千问、豆包、智谱、Kimi、自建网关……）
+fastapi>=0.168
+uvicorn>=0.57
+pydantic>=2.14
+httpx>=0.29
+sympy>=1.14            # math_compute 工具（精确计算与验算）
+PyYAML>=6.0            # 读知识库
+
+# 可选：让服务端自己用无头浏览器运行并检查模型生成的交互页面。
+# 不装也能用——界面开着时页面在界面的 iframe 里自检；跑评测脚本（没有界面）时才需要它。
+#   pip install playwright && playwright install chromium
