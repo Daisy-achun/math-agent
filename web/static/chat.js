@@ -1,7 +1,7 @@
 /* Coco · 正式产品页（桌面网页）
  *
  * 与调试台共用同一套后端（/api/chat 等），区别只在呈现：
- *   - 不展示工具调用、token、思考过程；它们变成 Coco（猫头鹰）的动作和名牌下面的一行小字；
+ *   - 不展示工具调用、token、思考过程；它们变成 Coco（小兔团子）的动作和名牌下面的一行小字；
  *   - 回复按“空行分段”拆成多条气泡，一条一条“打”出来；回复末尾的 [选项] 行变成可以点的按钮；
  *   - “主聊天”是和 Coco 的一条长期对话（第一次见面的招呼、专注都发在这里），“旁聊”是按话题另开的对话；
  *   - 请求里带 channel: "app"，后端会追加 prompts/channels/app.md 的说话风格。
@@ -92,9 +92,9 @@
 
   // ================================================================== Coco
   // 样子见 pets.js（候选形象在 /pets 里挑）；状态 class 挂在 .pet 上，动作见 pet.css
-  function owl(el) { KP.render(el); return el; }
-  const pets = [owl($('#pet')), owl($('#hero-pet'))];
-  owl($('.nav-logo'));
+  function petIcon(el) { KP.render(el); return el; }
+  const pets = [petIcon($('#pet')), petIcon($('#hero-pet'))];
+  petIcon($('.nav-logo'));
   const MOODS = ['idle', 'listening', 'thinking', 'working', 'talking', 'sleepy', 'focus'];
   const Pet = {
     mood: 'idle',
@@ -1076,7 +1076,7 @@
     if (S.tab === 'chat') {
       const side = (st.conversations || []).filter((c) => c.id !== S.mainId && hit(c.title))
         .sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || '')));
-      const mini = owl(h('span', { class: 'mini pet idle' }));
+      const mini = petIcon(h('span', { class: 'mini pet idle' }));
       // 旁聊按时间分组：今天 / 昨天 / 近 7 天 / 更早
       const groups = [['今天', []], ['昨天', []], ['近 7 天', []], ['更早', []]];
       side.forEach((c) => { const d = daysSince(c.updated); groups[d <= 0 ? 0 : d === 1 ? 1 : d < 7 ? 2 : 3][1].push(c); });
@@ -1122,7 +1122,7 @@
     const days = first ? Math.max(1, Math.round((Date.now() - new Date(first).getTime()) / 864e5) + 1) : 0;
     const look = window.KP && KP.CHARS[KP.current()];  // 当前选的形象（pets.js），简介跟着变
     const stat = (n, label) => h('div', { class: 'x-stat' }, h('b', { text: String(n) }), h('span', { text: label }));
-    const avatar = owl(h('div', { class: 'x-avatar pet idle', title: '戳一下 Coco' }));
+    const avatar = petIcon(h('div', { class: 'x-avatar pet idle', title: '戳一下 Coco' }));
     avatar.addEventListener('click', () => { avatar.classList.remove('poke'); void avatar.offsetWidth; avatar.classList.add('poke'); activity(); Pet.flash('happy', 900); });
     return [
       h('div', { class: 'x-card' },

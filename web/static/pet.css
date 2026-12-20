@@ -39,6 +39,10 @@
 .kp .p-steam path { fill: none; stroke: #d3dbe8; stroke-width: 2; stroke-linecap: round; opacity: 0; }
 
 /* 形象各自的小细节 */
+.kp-bunny .o-tuft-l { transform-origin: 60% 95%; animation-duration: 6s; }
+.kp-bunny .o-tuft-r { transform-origin: 40% 95%; animation-duration: 6s; }
+.kp-bunny .o-wing-l { transform-origin: 85% 15%; }
+.kp-bunny .o-wing-r { transform-origin: 15% 15%; }
 .kp-cat .o-tuft-l { transform-origin: 60% 90%; }
 .kp-cat .o-tuft-r { transform-origin: 40% 90%; }
 .kp-cat .o-sway { transform-origin: 0% 100%; animation: o-tail 3.2s ease-in-out infinite; }
@@ -63,9 +67,6 @@
 .pet.thinking .o-eyes { animation: o-scan 2.6s ease-in-out infinite; }
 .pet.thinking .o-all { animation: o-read 5.2s ease-in-out infinite; }
 .pet.thinking .o-wing, .pet.focus .o-wing { opacity: 0; }
-.pet.thinking .kp-owl .o-wing, .pet.focus .kp-owl .o-wing { opacity: 1; }
-.pet.thinking .kp-owl .o-wing-l, .pet.focus .kp-owl .o-wing-l { transform: rotate(-22deg) translate(6px, 2px); }
-.pet.thinking .kp-owl .o-wing-r, .pet.focus .kp-owl .o-wing-r { transform: rotate(22deg) translate(-6px, 2px); }
 
 /* ---------------------------------------------------------------- 在忙（查资料、算、做页面）：拿笔记 */
 .pet.working .p-pencil { opacity: 1; animation: o-scribble .5s ease-in-out infinite alternate; }

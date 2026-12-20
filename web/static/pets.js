@@ -8,16 +8,20 @@
  *
  * 选定之后改 DEFAULT；产品页地址加 ?pet=cat 可以临时换上某一款试试（记在 localStorage，?pet=default 换回）。 */
 (function () {
-  const DEFAULT = 'owl';
+  const DEFAULT = 'bunny';
 
   const DEFS = `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="kp-defs"><defs>
-  <radialGradient id="kp-owl-body" cx="38%" cy="28%" r="78%"><stop offset="0" stop-color="#e6f2ff"/><stop offset=".42" stop-color="#a8cffd"/><stop offset="1" stop-color="#6aa2ec"/></radialGradient>
-  <linearGradient id="kp-owl-tuft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f97e6"/><stop offset="1" stop-color="#86b8f5"/></linearGradient>
-  <radialGradient id="kp-owl-disc" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f1f7ff"/><stop offset="1" stop-color="#d9e9fd"/></radialGradient>
-  <radialGradient id="kp-owl-belly" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#f6e6cc"/></radialGradient>
-  <linearGradient id="kp-owl-wing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dbdf7"/><stop offset="1" stop-color="#5d93e0"/></linearGradient>
-  <linearGradient id="kp-owl-beak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcd6b"/><stop offset="1" stop-color="#f7a43a"/></linearGradient>
+  <filter id="kp-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  <filter id="kp-blur-s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.3"/></filter>
+  <radialGradient id="kp-bun-body" cx="36%" cy="26%" r="84%"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#fdf9f7"/><stop offset=".74" stop-color="#efe5e7"/><stop offset="1" stop-color="#d9cbd4"/></radialGradient>
+  <linearGradient id="kp-bun-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#b9a6bd" stop-opacity="0"/><stop offset="1" stop-color="#b9a6bd" stop-opacity=".32"/></linearGradient>
+  <radialGradient id="kp-bun-belly" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="kp-bun-ear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f6eef0"/><stop offset="1" stop-color="#dccdd6"/></linearGradient>
+  <linearGradient id="kp-bun-ear-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3dd"/><stop offset="1" stop-color="#ffa6bb"/></linearGradient>
+  <radialGradient id="kp-bun-paw" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f5ecee"/><stop offset="1" stop-color="#d8c9d2"/></radialGradient>
+  <radialGradient id="kp-bun-eye" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#4d4262"/><stop offset=".55" stop-color="#2a2236"/><stop offset="1" stop-color="#17121f"/></radialGradient>
+  <radialGradient id="kp-bun-nose" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffc2cf"/><stop offset="1" stop-color="#f27f9a"/></radialGradient>
 
   <radialGradient id="kp-mochi-body" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#e2eeff"/><stop offset="1" stop-color="#a9cbf7"/></radialGradient>
 
@@ -93,36 +97,54 @@
 
   // ---------------------------------------------------------------- 形象
   const CHARS = {
-    owl: {
-      name: '猫头鹰', tag: '博学学长',
-      blurb: '戴圆眼镜的蓝色小猫头鹰，名字来自柯西。夜里也醒着，最懂熬夜赶 ddl 的你。',
-      paw: '#86b8f5', pawLine: '#5d93e0', line: '#1d2433',
-      feet: '<g class="o-feet" fill="#f7ad45"><ellipse cx="85" cy="179" rx="9" ry="5"/><ellipse cx="115" cy="179" rx="9" ry="5"/></g>',
+    bunny: {
+      name: '小兔团子', tag: '软萌搭子',
+      blurb: '圆滚滚的奶白小兔，耳朵一抖一抖的。你做题它就安静陪着，做出来了比你还开心。',
+      paw: '#fbf5f6', pawLine: '#e3d4da', line: '#2a2236',
+      feet: `
+<g class="o-feet">
+  <ellipse cx="80" cy="181" rx="14" ry="8" fill="url(#kp-bun-paw)"/><ellipse cx="120" cy="181" rx="14" ry="8" fill="url(#kp-bun-paw)"/>
+  <ellipse cx="80" cy="183" rx="5" ry="3" fill="#ffc3d0" opacity=".85"/><ellipse cx="120" cy="183" rx="5" ry="3" fill="#ffc3d0" opacity=".85"/>
+</g>`,
       arms: `
-<g class="o-wing o-wing-l" fill="url(#kp-owl-wing)"><path d="M42 104C24 116 22 146 40 160c11-9 14-32 8-56z"/></g>
-<g class="o-wing o-wing-r" fill="url(#kp-owl-wing)"><path d="M158 104c18 12 20 42 2 56-11-9-14-32-8-56z"/></g>`,
+<g class="o-wing o-wing-l">
+  <ellipse cx="39" cy="146" rx="11" ry="14" fill="url(#kp-bun-paw)" transform="rotate(24 39 146)"/>
+  <ellipse cx="35" cy="140" rx="3.6" ry="2.6" fill="#fff" opacity=".9" filter="url(#kp-blur-s)"/>
+</g>
+<g class="o-wing o-wing-r">
+  <ellipse cx="161" cy="146" rx="11" ry="14" fill="url(#kp-bun-paw)" transform="rotate(-24 161 146)"/>
+  <ellipse cx="157" cy="140" rx="3.6" ry="2.6" fill="#fff" opacity=".9" filter="url(#kp-blur-s)"/>
+</g>`,
       body: `
-<path class="o-tuft-l" fill="url(#kp-owl-tuft)" d="M58 68c-7-16-5-34 4-46 6 13 16 24 25 29z"/>
-<path class="o-tuft-r" fill="url(#kp-owl-tuft)" d="M142 68c7-16 5-34-4-46-6 13-16 24-25 29z"/>
-<path fill="url(#kp-owl-body)" d="M100 38c38 0 64 28 64 74 0 42-28 66-64 66s-64-24-64-66c0-46 26-74 64-74z"/>
-<ellipse fill="url(#kp-owl-belly)" cx="100" cy="152" rx="38" ry="25"/>
-<path d="M85 143q3.5 3 7 0M96.5 143q3.5 3 7 0M108 143q3.5 3 7 0M91 151q3.5 3 7 0M102 151q3.5 3 7 0" fill="none" stroke="#ecd6b2" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
-<circle fill="url(#kp-owl-disc)" cx="78" cy="102" r="29"/><circle fill="url(#kp-owl-disc)" cx="122" cy="102" r="29"/>
-<ellipse class="o-blush" cx="56" cy="124" rx="9" ry="5.5"/><ellipse class="o-blush" cx="144" cy="124" rx="9" ry="5.5"/>
+<g class="o-tuft-l">
+  <ellipse cx="74" cy="38" rx="15" ry="30" fill="url(#kp-bun-ear)" transform="rotate(-16 74 38)"/>
+  <ellipse cx="75" cy="41" rx="7" ry="20" fill="url(#kp-bun-ear-in)" transform="rotate(-16 75 41)"/>
+  <ellipse cx="68" cy="24" rx="3" ry="7" fill="#fff" opacity=".85" filter="url(#kp-blur-s)" transform="rotate(-16 68 24)"/>
+</g>
+<g class="o-tuft-r">
+  <ellipse cx="126" cy="38" rx="15" ry="30" fill="url(#kp-bun-ear)" transform="rotate(16 126 38)"/>
+  <ellipse cx="125" cy="41" rx="7" ry="20" fill="url(#kp-bun-ear-in)" transform="rotate(16 125 41)"/>
+</g>
+<path fill="url(#kp-bun-body)" d="M100 50c44 0 66 34 66 78 0 34-26 54-66 54s-66-20-66-54c0-44 22-78 66-78z"/>
+<path fill="url(#kp-bun-shade)" d="M100 50c44 0 66 34 66 78 0 34-26 54-66 54s-66-20-66-54c0-44 22-78 66-78z"/>
+<ellipse cx="100" cy="156" rx="38" ry="24" fill="url(#kp-bun-belly)" opacity=".5"/>
+<ellipse cx="70" cy="80" rx="17" ry="9" fill="#fff" filter="url(#kp-blur)" transform="rotate(-34 70 80)"/>
+<ellipse cx="64" cy="88" rx="4" ry="2.4" fill="#fff" transform="rotate(-34 64 88)"/>
+<ellipse class="o-blush" cx="65" cy="130" rx="11" ry="6.5" filter="url(#kp-blur-s)"/><ellipse class="o-blush" cx="135" cy="130" rx="11" ry="6.5" filter="url(#kp-blur-s)"/>
 <g class="o-eyes">
-  <g class="o-eye-open" fill="#1d2433">
-    <ellipse cx="78" cy="103" rx="10.5" ry="11.5"/><ellipse cx="122" cy="103" rx="10.5" ry="11.5"/>
-    <circle class="o-hi" cx="82" cy="98" r="4"/><circle class="o-hi" cx="126" cy="98" r="4"/>
-    <circle class="o-hi2" cx="74.5" cy="108" r="1.8"/><circle class="o-hi2" cx="118.5" cy="108" r="1.8"/>
+  <g class="o-eye-open">
+    <ellipse cx="80" cy="114" rx="9" ry="10.5" fill="url(#kp-bun-eye)"/><ellipse cx="120" cy="114" rx="9" ry="10.5" fill="url(#kp-bun-eye)"/>
+    <ellipse cx="80" cy="120.5" rx="5" ry="2.4" fill="#8b7fb8" opacity=".55"/><ellipse cx="120" cy="120.5" rx="5" ry="2.4" fill="#8b7fb8" opacity=".55"/>
+    <circle class="o-hi" cx="83.5" cy="109" r="3.6"/><circle class="o-hi" cx="123.5" cy="109" r="3.6"/>
+    <circle class="o-hi2" cx="76.5" cy="118" r="1.6"/><circle class="o-hi2" cx="116.5" cy="118" r="1.6"/>
   </g>
-  <path class="o-eye-happy" d="M68 107q10-13 20 0M112 107q10-13 20 0"/>
-  <path class="o-eye-shut" d="M68 103q10 8 20 0M112 103q10 8 20 0"/>
+  <path class="o-eye-happy" d="M71 118q9-11 18 0M111 118q9-11 18 0"/>
+  <path class="o-eye-shut" d="M71 114q9 7 18 0M111 114q9 7 18 0"/>
 </g>
-<g fill="rgba(255,255,255,.12)" stroke="#2f3d58" stroke-width="3">
-  <circle cx="78" cy="102" r="19"/><circle cx="122" cy="102" r="19"/><path d="M97 100q3-4 6 0" fill="none"/>
-</g>
-<ellipse class="o-mouth" fill="#a2462a" cx="100" cy="125" rx="4" ry="3.2"/>
-<path fill="url(#kp-owl-beak)" d="M92.5 117.5q7.5-6 15 0-3.5 9-7.5 11.5-4-2.5-7.5-11.5z"/>`,
+<path fill="url(#kp-bun-nose)" d="M96 124.5q4-2.4 8 0 .6 1.2-.6 2.4l-2.4 2.2q-1 .9-2 0l-2.4-2.2q-1.2-1.2-.6-2.4z"/>
+<ellipse cx="98.6" cy="125.2" rx="1.3" ry=".8" fill="#fff" opacity=".8"/>
+<ellipse class="o-mouth" fill="#e0607e" cx="100" cy="134" rx="4" ry="3.4"/>
+<path d="M100 129.5v1.2M100 130.7q-2.6 3-5.4 1M100 130.7q2.6 3 5.4 1" fill="none" stroke="#6b5570" stroke-width="1.8" stroke-linecap="round"/>`,
     },
 
     mochi: {
