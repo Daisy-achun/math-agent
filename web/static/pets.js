@@ -8,7 +8,7 @@
  *
  * 选定之后改 DEFAULT；产品页地址加 ?pet=cat 可以临时换上某一款试试（记在 localStorage，?pet=default 换回）。 */
 (function () {
-  const DEFAULT = 'bunny';
+  const DEFAULT = 'coco3d';
 
   const DEFS = `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="kp-defs"><defs>
@@ -97,6 +97,14 @@
 
   // ---------------------------------------------------------------- 形象
   const CHARS = {
+    coco3d: {
+      name: 'Coco', tag: '3D 手办搭子',
+      blurb: '奶黄毛衣、浅蓝围巾、星星发夹的 3D 小女孩 Coco，抱着书安安静静陪你一起学。',
+      paw: '#f3c6a5', pawLine: '#dd9c78', line: '#3a2c28',
+      img: true, feet: '', arms: '',
+      body: `<image class="o-img" href="/static/coco.png" x="48" y="2" width="104" height="196" preserveAspectRatio="xMidYMax meet"/>`,
+    },
+
     bunny: {
       name: '小兔团子', tag: '软萌搭子',
       blurb: '圆滚滚的奶白小兔，耳朵一抖一抖的。你做题它就安静陪着，做出来了比你还开心。',
@@ -276,22 +284,79 @@
     if (document.getElementById('kp-defs')) return;
     document.body.insertAdjacentHTML('afterbegin', DEFS);
   }
+  // 3D 照片形象专用特效位置(贴着人物头两侧),viewBox 裁紧到人物身上后用
+  const FX_IMG = `
+<g class="o-zz"><text x="128" y="36">z</text><text x="139" y="22">z</text><text x="150" y="10">z</text></g>
+<g class="o-spark">
+  <path d="M44 44l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
+  <path d="M154 66l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z"/>
+  <path d="M146 20l1.6 3.8 3.8 1.6-3.8 1.6-1.6 3.8-1.6-3.8-3.8-1.6 3.8-1.6z"/>
+</g>`;
+
   function svg(id) {
     const c = CHARS[id] || CHARS[DEFAULT];
-    return `<svg class="kp kp-${CHARS[id] ? id : DEFAULT}" viewBox="0 0 200 200" aria-hidden="true" style="--paw:${c.paw};--paw-line:${c.pawLine};--line:${c.line}">` +
-      '<ellipse class="o-shadow" cx="100" cy="188" rx="46" ry="6"/>' +
-      `<g class="o-all">${FX}${c.back || ''}${c.feet || ''}${c.arms}<g class="o-body">${c.body}</g>${PENCIL}${BOOK}</g>${DESK}</svg>`;
+    const view = c.img ? '35 0 130 200' : '0 0 200 200';
+    const fx = c.img ? FX_IMG : FX;
+    const props = c.img ? '' : `${PENCIL}${BOOK}`;
+    const desk = c.img ? '' : DESK;
+    return `<svg class="kp kp-${CHARS[id] ? id : DEFAULT}" viewBox="${view}" aria-hidden="true" style="--paw:${c.paw};--paw-line:${c.pawLine};--line:${c.line}">` +
+      `<ellipse class="o-shadow" cx="100" cy="190" rx="${c.img ? 34 : 46}" ry="6"/>` +
+      `<g class="o-all">${fx}${c.back || ''}${c.feet || ''}${c.arms}<g class="o-body">${c.body}</g>${props}</g>${desk}</svg>`;
   }
   /** 当前用哪一款：?pet= 优先（并记住），其次 localStorage，最后默认 */
   function current() {
     let want = null;
     try { want = new URLSearchParams(location.search).get('pet'); } catch (e) { /* ignore */ }
-    if (want === 'default') { localStorage.removeItem('ma_pet'); want = null; }
-    if (want && CHARS[want]) localStorage.setItem('ma_pet', want);
-    const id = (want && CHARS[want]) ? want : localStorage.getItem('ma_pet');
+    if (want === 'default') { localStorage.removeItem('ma_pet_v2'); want = null; }
+    if (want && CHARS[want]) localStorage.setItem('ma_pet_v2', want);
+    const id = (want && CHARS[want]) ? want : localStorage.getItem('ma_pet_v2');
     return CHARS[id] ? id : DEFAULT;
   }
-  function render(el, id) { mountDefs(); el.innerHTML = svg(id || current()); return el; }
+  const VIDEO_STATES = {
+    idle: '/static/coco/idle.mp4',
+    happy: '/static/coco/happy.mp4',
+    sleepy: '/static/coco/sleepy.mp4',
+    thinking: '/static/coco/thinking.mp4',
+    talking: '/static/coco/talking.mp4',
+    focus: '/static/coco/focus.mp4',
+  };
+
+  function pickVideoKey(el) {
+    const cl = el.classList;
+    if (cl.contains('happy')) return 'happy';
+    if (cl.contains('sleepy')) return 'sleepy';
+    if (cl.contains('talking')) return 'talking';
+    if (cl.contains('thinking')) return 'thinking';
+    if (cl.contains('focus') || cl.contains('working')) return 'focus';
+    return 'idle';
+  }
+
+  function syncVideo(el) {
+    const v = el.querySelector('video.kp-vid');
+    if (!v) return;
+    const key = pickVideoKey(el);
+    if (v.dataset.state === key) return;
+    v.dataset.state = key;
+    v.src = VIDEO_STATES[key];
+    v.play().catch(() => {});
+  }
+
+  function render(el, id) {
+    mountDefs();
+    const useId = id || current();
+    const isSmall = el.classList.contains('mini') || el.classList.contains('nav-logo');
+    if (useId === 'coco3d' && !isSmall) {
+      el.innerHTML = '<div class="kp-vid-wrap"><video class="kp-vid" autoplay loop muted playsinline poster="/static/coco.png"></video></div>';
+      syncVideo(el);
+      if (!el._kpObs) {
+        el._kpObs = new MutationObserver(() => syncVideo(el));
+        el._kpObs.observe(el, { attributes: true, attributeFilter: ['class'] });
+      }
+      return el;
+    }
+    el.innerHTML = svg(useId);
+    return el;
+  }
 
   window.KP = { DEFAULT, CHARS, ids: Object.keys(CHARS), current, render, svg, mountDefs };
 })();

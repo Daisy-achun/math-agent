@@ -39,6 +39,12 @@
 .kp .p-steam path { fill: none; stroke: #d3dbe8; stroke-width: 2; stroke-linecap: round; opacity: 0; }
 
 /* 形象各自的小细节 */
+.kp-coco3d .o-img { filter: drop-shadow(0 4px 9px rgba(58, 44, 40, .20)); }
+.kp-coco3d .o-spark path { filter: drop-shadow(0 1px 2px rgba(255, 178, 31, .45)); }
+.kp-vid-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.kp-vid { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; pointer-events: none; display: block; }
+.pet.poked .kp-vid-wrap { animation: o-squish .5s cubic-bezier(.34, 1.45, .64, 1) 1; }
+
 .kp-bunny .o-tuft-l { transform-origin: 60% 95%; animation-duration: 6s; }
 .kp-bunny .o-tuft-r { transform-origin: 40% 95%; animation-duration: 6s; }
 .kp-bunny .o-wing-l { transform-origin: 85% 15%; }
