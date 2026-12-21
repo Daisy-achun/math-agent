@@ -341,17 +341,21 @@
     v.play().catch(() => {});
   }
 
+  function mountVideo(el, wrapClass) {
+    el.innerHTML = `<div class="${wrapClass}"><video class="kp-vid${wrapClass === 'kp-avatar-circle' ? ' kp-avatar-vid' : ''}" autoplay loop muted playsinline poster="/static/coco.png"></video></div>`;
+    syncVideo(el);
+    if (!el._kpObs) {
+      el._kpObs = new MutationObserver(() => syncVideo(el));
+      el._kpObs.observe(el, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
   function render(el, id) {
     mountDefs();
     const useId = id || current();
-    const isSmall = el.classList.contains('mini') || el.classList.contains('nav-logo');
-    if (useId === 'coco3d' && !isSmall) {
-      el.innerHTML = '<div class="kp-vid-wrap"><video class="kp-vid" autoplay loop muted playsinline poster="/static/coco.png"></video></div>';
-      syncVideo(el);
-      if (!el._kpObs) {
-        el._kpObs = new MutationObserver(() => syncVideo(el));
-        el._kpObs.observe(el, { attributes: true, attributeFilter: ['class'] });
-      }
+    if (useId === 'coco3d') {
+      if (el.id === 'hero-pet' || el.id === 'pet') { mountVideo(el, 'kp-avatar-circle'); return el; }
+      el.innerHTML = '<div class="kp-avatar-circle"><img class="kp-avatar-img" src="/static/coco.png" alt="Coco"></div>';
       return el;
     }
     el.innerHTML = svg(useId);
